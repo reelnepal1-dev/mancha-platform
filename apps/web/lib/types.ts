@@ -38,6 +38,17 @@ export type Venue = {
   city: string;
 };
 
+export type VenueDetail = Venue & {
+  name_ne: string | null;
+  type: string;
+  district: string | null;
+  phone: string | null;
+  website_url: string | null;
+  booking_url: string | null;
+  latitude: number | null;
+  longitude: number | null;
+};
+
 export type TicketTier = {
   id: string;
   tier_name: string;

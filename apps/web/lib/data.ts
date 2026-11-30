@@ -1,6 +1,6 @@
 import { supabase } from "./supabase";
 import { todayNPT } from "./playStatus";
-import type { EventItem, Movie, Play, Review } from "./types";
+import type { EventItem, Movie, Play, Review, VenueDetail } from "./types";
 
 // All fetchers degrade to empty results so the static build never fails
 // when Supabase is unreachable or env vars are missing.
@@ -80,4 +80,16 @@ export async function getReviews(kind: "movie" | "play" | "event", id: string): 
     .order("created_at", { ascending: false })
     .limit(50);
   return (data as unknown as Review[] | null) ?? [];
+}
+
+export async function getTheatres(): Promise<VenueDetail[]> {
+  if (!supabase) return [];
+  const { data, error } = await supabase
+    .from("venues")
+    .select("id,name,name_ne,type,address,city,district,phone,website_url,booking_url,latitude,longitude")
+    .eq("type", "theatre")
+    .order("city")
+    .order("name");
+  if (error) console.warn("getTheatres:", error.message);
+  return (data as VenueDetail[] | null) ?? [];
 }

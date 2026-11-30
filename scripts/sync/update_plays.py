@@ -33,7 +33,7 @@ PLAY_FIELDS = [
     "cast_members", "crew", "start_date", "end_date", "show_times", "duration_minutes",
     "poster_url", "booking_url",
 ]
-VENUE_FIELDS = ["name_ne", "address", "district", "latitude", "longitude", "website_url", "booking_url"]
+VENUE_FIELDS = ["name_ne", "address", "district", "latitude", "longitude", "phone", "website_url", "booking_url", "image_url"]
 
 
 def env(name: str) -> str:
@@ -82,7 +82,7 @@ def main() -> None:
 
     venue_ids: dict[str, str] = {}
     for v in data.get("venues", []):
-        row = {"name": v["name"], "city": v.get("city", "Kathmandu"), "type": "theatre"}
+        row = {"name": v["name"], "city": v.get("city", "Kathmandu"), "type": v.get("type", "theatre")}
         row.update({k: v[k] for k in VENUE_FIELDS if k in v})
         res = sb.table("venues").upsert(row, on_conflict="name,city").execute()
         venue_ids[v["name"]] = res.data[0]["id"]
