@@ -22,6 +22,9 @@ export default async function StagePage() {
           <Link href="/stage/theatres/" className="rounded-full bg-card px-3 py-1.5 text-text ring-1 ring-line hover:ring-primary">
             Theatres by city →
           </Link>
+          <Link href="/stage/learn/" className="rounded-full bg-card px-3 py-1.5 text-text ring-1 ring-line hover:ring-primary">
+            Learn acting →
+          </Link>
         </div>
       </div>
       <StageBrowser plays={plays} />
