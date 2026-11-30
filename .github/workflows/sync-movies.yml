@@ -1,4 +1,4 @@
-name: Sync movies (TMDB + OMDb)
+name: Sync movies, plays & events
 
 on:
   schedule:
@@ -61,6 +61,13 @@ jobs:
           SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
           SUPABASE_SECRET_KEY: ${{ secrets.SUPABASE_SECRET_KEY }}
         run: python scripts/sync/update_plays.py
+
+      - name: Sync events (data/events.json + date-based status)
+        if: always() && steps.deps.outcome == 'success'
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SECRET_KEY: ${{ secrets.SUPABASE_SECRET_KEY }}
+        run: python scripts/sync/update_events.py
 
       - name: Trigger Cloudflare Pages rebuild
         if: always() && steps.deps.outcome == 'success'

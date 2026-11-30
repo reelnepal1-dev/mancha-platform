@@ -46,3 +46,27 @@ export const STATUS_LABEL: Record<string, string> = {
   upcoming: "Upcoming",
   running: "Running Now",
 };
+
+/** Event when-line: date only for all-day items (00:00 NPT), a range for multi-day runs. */
+export const formatEventWhen = (start: string, end?: string | null) => {
+  const timeNPT = new Intl.DateTimeFormat("en-GB", { timeZone: "Asia/Kathmandu", hour: "2-digit", minute: "2-digit", hour12: false }).format(new Date(start));
+  const allDay = timeNPT === "00:00";
+  const dayKey = (iso: string) => new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Kathmandu" }).format(new Date(iso));
+  const d = (iso: string) => formatDate(iso, { weekday: "short", year: undefined });
+  if (end && dayKey(end) !== dayKey(start)) return `${d(start)} – ${d(end)}`;
+  return allDay ? d(start) : formatDateTime(start);
+};
+
+export const EVENT_CATEGORY_LABEL: Record<string, string> = {
+  concert: "Concert",
+  festival: "Festival",
+  comedy: "Comedy",
+  cultural: "Culture",
+  sports: "Sports",
+  workshop: "Workshop",
+  exhibition: "Exhibition",
+  expo: "Expo",
+  literature: "Literature",
+  book_fair: "Book fair",
+  other: "Other",
+};

@@ -88,7 +88,8 @@ export type Play = {
 export type EventItem = {
   id: string;
   title: string;
-  category: "concert" | "festival" | "comedy" | "cultural" | "sports" | "workshop" | "other";
+  category: string;
+  organizer?: string | null;
   description: string | null;
   performers: string[];
   starts_at: string;

@@ -55,15 +55,16 @@ export async function getPlay(id: string): Promise<Play | null> {
   return (data as unknown as Play | null) ?? null;
 }
 
-export async function getUpcomingEvents(limit = 100): Promise<EventItem[]> {
+export async function getUpcomingEvents(limit = 300): Promise<EventItem[]> {
   if (!supabase) return [];
   const { data, error } = await supabase
     .from("events")
     .select(
-      "id,title,category,description,performers,starts_at,ends_at,is_free,price_min_npr,price_max_npr,poster_url,booking_url,venue:venues(id,name,address,city)",
+      "id,title,category,description,performers,organizer,starts_at,ends_at,is_free,price_min_npr,price_max_npr,poster_url,booking_url,venue:venues(id,name,address,city)",
     )
-    .in("status", ["upcoming", "ongoing"])
-    .gte("starts_at", new Date(Date.now() - 24 * 3600 * 1000).toISOString())
+    .neq("status", "cancelled")
+    // Still running (ends later) or started within the last day.
+    .or(`ends_at.gte.${new Date().toISOString()},starts_at.gte.${new Date(Date.now() - 24 * 3600 * 1000).toISOString()}`)
     .order("starts_at", { ascending: true })
     .limit(limit);
   if (error) console.warn("getUpcomingEvents:", error.message);

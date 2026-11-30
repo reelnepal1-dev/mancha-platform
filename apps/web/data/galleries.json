@@ -1,0 +1,87 @@
+{
+ "as_of": "2026-11-30",
+ "galleries": [
+  {
+   "name": "Siddhartha Art Gallery",
+   "address": "Baber Mahal Revisited",
+   "city": "Kathmandu",
+   "website": "https://www.siddharthaartgallery.com/",
+   "hours": "Sun–Fri 11:00–17:00; Sat 12:00–17:00"
+  },
+  {
+   "name": "Kathmandu Art Gallery",
+   "address": "Baber Mahal Revisited",
+   "city": "Kathmandu",
+   "website": "https://www.siddharthaartgallery.com/kag-exhibition-events/ongoing/"
+  },
+  {
+   "name": "Nepal Art Council",
+   "address": "Madan Bhandari Road, Babarmahal",
+   "city": "Kathmandu",
+   "website": "http://www.nepalartcouncil.org.np/",
+   "hours": "Sun–Thu 10:00–17:00; Fri 10:00–16:00; Sat closed"
+  },
+  {
+   "name": "Taragaon Next",
+   "address": "Boudhanath Road, next to Hyatt Regency",
+   "city": "Kathmandu",
+   "website": "https://taragaonnext.com/",
+   "hours": "Daily 10:00–17:30; entry Rs 300 (students Rs 200)"
+  },
+  {
+   "name": "Museum of Nepali Art (MoNA)",
+   "address": "KGH Courtyard (Kathmandu Guest House), Thamel",
+   "city": "Kathmandu",
+   "website": "https://www.mona.com.np/",
+   "hours": "Daily 10:00–18:00; ticket Rs 500, 50% off with student ID"
+  },
+  {
+   "name": "Gallery 108",
+   "address": "Durbar Marg-1",
+   "city": "Kathmandu",
+   "hours": "11:00–19:00 during 'The Confluence'; Mondays by appointment"
+  },
+  {
+   "name": "Photo.Circle",
+   "address": "Naxal",
+   "city": "Kathmandu"
+  },
+  {
+   "name": "Russian House in Kathmandu",
+   "city": "Kathmandu"
+  },
+  {
+   "name": "Patan Museum",
+   "address": "Keshav Narayan Chowk, Patan Durbar Square",
+   "city": "Lalitpur",
+   "website": "http://patanmuseum.gov.np/",
+   "hours": "Official page (dated 2023): galleries 08:00–18:30, winter 08:00–17:30; Sundari Chowk galleries closed Wednesdays. Entry Rs 30 Nepali, Rs 1,000 foreign"
+  },
+  {
+   "name": "Purna Museum of Newa Art and Bodhisattva Gallery",
+   "address": "Kupandole",
+   "city": "Lalitpur",
+   "hours": "12:00–19:00 daily during current show"
+  },
+  {
+   "name": "Park Gallery",
+   "address": "Pulchowk",
+   "city": "Lalitpur"
+  },
+  {
+   "name": "Bikalpa Art Center",
+   "address": "Pulchowk",
+   "city": "Lalitpur"
+  },
+  {
+   "name": "Image Ark",
+   "address": "Kupondole",
+   "city": "Lalitpur"
+  },
+  {
+   "name": "Alliance Francaise Kathmandu",
+   "address": "Jhamsikhel",
+   "city": "Lalitpur"
+  }
+ ]
+}

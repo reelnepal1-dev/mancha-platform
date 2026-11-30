@@ -1,4 +1,4 @@
-import { formatDateTime } from "@/lib/format";
+import { EVENT_CATEGORY_LABEL, formatEventWhen } from "@/lib/format";
 import type { EventItem } from "@/lib/types";
 
 import { BookButton } from "./BookButton";
@@ -13,14 +13,15 @@ export function EventCard({ event }: { event: EventItem }) {
       </div>
       <div className="flex min-w-0 flex-1 flex-col gap-1.5">
         <div className="flex flex-wrap items-center gap-2">
-          <span className="text-[11px] font-semibold uppercase tracking-wide text-primary">{event.category}</span>
+          <span className="text-[11px] font-semibold uppercase tracking-wide text-primary">{EVENT_CATEGORY_LABEL[event.category] ?? event.category}</span>
           <PriceBadge isFree={event.is_free} min={event.price_min_npr} max={event.price_max_npr} />
         </div>
         <h3 className="text-base font-semibold text-text">{event.title}</h3>
         <p className="text-xs text-muted">
-          {formatDateTime(event.starts_at)}
+          {formatEventWhen(event.starts_at, event.ends_at)}
           {event.venue ? ` · ${event.venue.name}, ${event.venue.city}` : ""}
         </p>
+        {event.description && <p className="line-clamp-2 text-xs text-muted">{event.description}</p>}
         {event.performers.length > 0 && (
           <ul className="flex flex-wrap gap-1.5">
             {event.performers.map((p) => (

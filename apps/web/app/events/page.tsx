@@ -1,12 +1,14 @@
 import type { Metadata } from "next";
 
-import { EventCard } from "@/components/EventCard";
+import Link from "next/link";
+
+import { EventsBrowser } from "@/components/EventsBrowser";
 import { getUpcomingEvents } from "@/lib/data";
 
 export const metadata: Metadata = {
-  title: "Upcoming Concerts, Festivals & Comedy Shows in Nepal",
+  title: "Concerts, Exhibitions, Expos & Festivals in Nepal",
   description:
-    "Concerts, festivals, comedy nights and cultural events coming up in Kathmandu and across Nepal — performers, free or NPR prices, and ticket links.",
+    "Concerts, art exhibitions, expos, literature festivals and more in Kathmandu, Pokhara and across Nepal — dates, NPR prices and ticket links.",
   alternates: { canonical: "/events/" },
 };
 
@@ -41,17 +43,14 @@ export default async function EventsPage() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <div>
         <h1 className="text-3xl font-bold text-text">Events</h1>
-        <p className="mt-1 text-muted">Concerts, festivals and comedy shows coming up in Nepal.</p>
-      </div>
-      {events.length === 0 ? (
-        <p className="rounded-xl bg-card p-6 text-sm text-muted ring-1 ring-line">No upcoming events listed yet.</p>
-      ) : (
-        <div className="grid gap-4 md:grid-cols-2">
-          {events.map((e) => (
-            <EventCard key={e.id} event={e} />
-          ))}
+        <p className="mt-1 text-muted">Concerts, exhibitions, expos and festivals across Nepal.</p>
+        <div className="mt-3 flex flex-wrap gap-2 text-sm">
+          <Link href="/events/galleries/" className="rounded-full bg-card px-3 py-1.5 text-text ring-1 ring-line hover:ring-primary">
+            Art galleries & museums →
+          </Link>
         </div>
-      )}
+      </div>
+      <EventsBrowser events={events} />
     </div>
   );
 }

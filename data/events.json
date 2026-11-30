@@ -1,0 +1,899 @@
+{
+ "_doc": "Curated Nepal events. scripts/sync/update_events.py upserts these (match: title + start date). Categories: concert, festival, comedy, cultural, sports, workshop, exhibition, expo, literature, book_fair, other.",
+ "events": [
+  {
+   "title": "Jamesy & Pariwartan Live at Chitwan Music Fest Vol. 2 (Narayani Mahotsav)",
+   "category": "concert",
+   "venue": "Narayani Kinar (riverbank), Narayangarh",
+   "city": "Bharatpur",
+   "starts_at": "2026-11-30T00:00:00+05:45",
+   "performers": [
+    "Jamesy",
+    "Pariwartan"
+   ],
+   "organizer": "Red Rock Events",
+   "is_free": false,
+   "description": "Rapper Jamesy and band Pariwartan headline the music stage of the 2nd Narayani Mahotsav on Mangsir 14. Start time and entry price not announced.",
+   "poster_url": "https://res.cloudinary.com/dxcbenm3i/image/upload/c_limit,w_1600,f_auto,q_auto/v1794710941/katajaam/admin/bwdy3cf3dv4jnpvgtjsb.jpg",
+   "booking_url": "https://katajaam.com/events/4y0e3FnJFNH48ZUSTMGI",
+   "sources": [
+    "https://katajaam.com/events/4y0e3FnJFNH48ZUSTMGI",
+    "https://www.chitwanpost.com.np/20261129-62050"
+   ]
+  },
+  {
+   "title": "World AIDS Day Concert 2026",
+   "category": "concert",
+   "venue": "Bhrikutimandap",
+   "city": "Kathmandu",
+   "starts_at": "2026-12-01T16:00:00+05:45",
+   "performers": [
+    "Purna Rai & Daju Bhai Haru",
+    "The Elements"
+   ],
+   "is_free": true,
+   "description": "Free open concert marking World AIDS Day.",
+   "poster_url": "https://res.cloudinary.com/dxcbenm3i/image/upload/c_limit,w_1600,f_auto,q_auto/v1795443686/katajaam/admin/rmdrzxrbgdoxseofe8qz.jpg",
+   "booking_url": "https://katajaam.com/events/lLa7UQIfqK5Xlvxz1khe",
+   "sources": [
+    "https://katajaam.com/events/concerts"
+   ]
+  },
+  {
+   "title": "KK Tribute Night with Bishwa Nepali & The Band",
+   "category": "concert",
+   "venue": "Bhumi Restaurant and Bar, Lazimpat",
+   "city": "Kathmandu",
+   "starts_at": "2026-12-02T18:00:00+05:45",
+   "performers": [
+    "Bishwa Nepali & The Band"
+   ],
+   "is_free": false,
+   "description": "Tribute night to singer KK. Price not listed.",
+   "poster_url": "https://res.cloudinary.com/dxcbenm3i/image/upload/c_limit,w_1600,f_auto,q_auto/v1795952148/katajaam/admin/ozaxsyyye6vaxybv589o.jpg",
+   "booking_url": "https://katajaam.com/events/laMQOyaGVS0Bo96i4RdJ",
+   "sources": [
+    "https://katajaam.com/events/concerts"
+   ]
+  },
+  {
+   "title": "Bikash Rai Live at Attic, Gyaneshwor",
+   "category": "concert",
+   "venue": "Attic Restaurant & Bar, Gyaneshwor",
+   "city": "Kathmandu",
+   "starts_at": "2026-12-04T18:00:00+05:45",
+   "performers": [
+    "Bikash Rai"
+   ],
+   "is_free": false,
+   "description": "Live set by Bikash Rai. Price not listed.",
+   "poster_url": "https://res.cloudinary.com/dxcbenm3i/image/upload/c_limit,w_1600,f_auto,q_auto/v1795952104/katajaam/admin/bd0eu0pxo6oec8x3dlse.jpg",
+   "booking_url": "https://katajaam.com/events/2T6RuyUv7Rq59pu3zdm2",
+   "sources": [
+    "https://katajaam.com/events/concerts"
+   ]
+  },
+  {
+   "title": "Yabesh Thapa: Ghaam Chhaya Nepal Tour 2026 – Butwal",
+   "category": "concert",
+   "venue": "Venue TBA",
+   "city": "Butwal",
+   "starts_at": "2026-12-05T17:00:00+05:45",
+   "performers": [
+    "Yabesh Thapa"
+   ],
+   "is_free": false,
+   "price_min_npr": 800,
+   "description": "Butwal stop of Yabesh Thapa's Ghaam Chhaya tour; sold on Khalti.",
+   "poster_url": "https://res.cloudinary.com/dxcbenm3i/image/upload/c_limit,w_1600,f_auto,q_auto/v1794199285/katajaam/admin/xevbb3nkjvist26bxrcw.jpg",
+   "booking_url": "https://katajaam.com/events/fNYxngynbeKQJ5Y8dmoS",
+   "sources": [
+    "https://katajaam.com/events/concerts",
+    "https://katajaam.com/tickets"
+   ]
+  },
+  {
+   "title": "Arthur Gunn Live in Nepal",
+   "category": "concert",
+   "venue": "Club NOVA",
+   "city": "Kathmandu",
+   "starts_at": "2026-12-05T19:00:00+05:45",
+   "performers": [
+    "Arthur Gunn"
+   ],
+   "is_free": false,
+   "price_min_npr": 799,
+   "description": "Arthur Gunn (Dibesh Pokharel) live; tickets on Khalti (event ET26BVQGGWPV).",
+   "poster_url": "https://res.cloudinary.com/dxcbenm3i/image/upload/c_limit,w_1600,f_auto,q_auto/v1794182421/katajaam/ingested/if9axkfsp4fz3dj55fjh.jpg",
+   "booking_url": "https://katajaam.com/events/khalti_ET26BVQGGWPV",
+   "sources": [
+    "https://katajaam.com/events/concerts",
+    "https://katajaam.com/tickets"
+   ]
+  },
+  {
+   "title": "Dhvani Baithak – Episode 16: Classical Concert",
+   "category": "concert",
+   "venue": "Department of Plant Resources",
+   "city": "Kathmandu",
+   "starts_at": "2026-12-06T17:00:00+05:45",
+   "performers": [
+    "Manasukh Dhvani"
+   ],
+   "is_free": true,
+   "description": "Free classical music baithak.",
+   "poster_url": "https://res.cloudinary.com/dxcbenm3i/image/upload/c_limit,w_1600,f_auto,q_auto/v1794665207/katajaam/organizers/V4ffs6DWi3g0I0YOVsdHRTkWWh42/q4thq00tzkaydvmdv1zv.jpg",
+   "booking_url": "https://katajaam.com/events/4VI1i1yY239dwGZk2Jza",
+   "sources": [
+    "https://katajaam.com/events/concerts"
+   ]
+  },
+  {
+   "title": "Yabesh Thapa: Ghaam Chhaya Nepal Tour 2026 – Itahari",
+   "category": "concert",
+   "venue": "Venue TBA",
+   "city": "Itahari",
+   "starts_at": "2026-12-12T17:00:00+05:45",
+   "performers": [
+    "Yabesh Thapa"
+   ],
+   "is_free": false,
+   "price_min_npr": 800,
+   "description": "Itahari stop of the Ghaam Chhaya tour; sold on Khalti.",
+   "poster_url": "https://res.cloudinary.com/dxcbenm3i/image/upload/c_limit,w_1600,f_auto,q_auto/v1794199285/katajaam/admin/xevbb3nkjvist26bxrcw.jpg",
+   "booking_url": "https://katajaam.com/events/104D4usexx7Kb4gPAQRP",
+   "sources": [
+    "https://katajaam.com/events/concerts",
+    "https://katajaam.com/tickets"
+   ]
+  },
+  {
+   "title": "The Sound of Heritage: Coco Beach Grand Opening",
+   "category": "concert",
+   "venue": "Coco Beach",
+   "city": "Pokhara",
+   "starts_at": "2026-12-13T17:00:00+05:45",
+   "performers": [
+    "Kutumba",
+    "Rockheads"
+   ],
+   "is_free": false,
+   "price_min_npr": 500,
+   "description": "Venue launch concert with folk instrumental band Kutumba and Rockheads; sold on Khalti.",
+   "poster_url": "https://res.cloudinary.com/dxcbenm3i/image/upload/c_limit,w_1600,f_auto,q_auto/v1794787219/katajaam/ingested/pbikp5cvl11s7o2vubkp.jpg",
+   "booking_url": "https://katajaam.com/events/khalti_ET266HV5ZKSJ",
+   "sources": [
+    "https://katajaam.com/events/concerts",
+    "https://katajaam.com/events/nepal"
+   ]
+  },
+  {
+   "title": "Yabesh Thapa: Ghaam Chhaya Nepal Tour 2026 – Pokhara",
+   "category": "concert",
+   "venue": "Venue TBA",
+   "city": "Pokhara",
+   "starts_at": "2026-12-18T17:00:00+05:45",
+   "performers": [
+    "Yabesh Thapa"
+   ],
+   "is_free": false,
+   "price_min_npr": 800,
+   "description": "Pokhara stop of the Ghaam Chhaya tour; sold on Khalti.",
+   "poster_url": "https://res.cloudinary.com/dxcbenm3i/image/upload/c_limit,w_1600,f_auto,q_auto/v1794199285/katajaam/admin/xevbb3nkjvist26bxrcw.jpg",
+   "booking_url": "https://katajaam.com/events/V8FvT8j41UnVUFEP7SBS",
+   "sources": [
+    "https://katajaam.com/events/concerts",
+    "https://katajaam.com/tickets"
+   ]
+  },
+  {
+   "title": "10th Deep Saanjh: A Decade of Music in Deep",
+   "category": "concert",
+   "venue": "Deep",
+   "city": "Pokhara",
+   "starts_at": "2026-12-19T00:00:00+05:45",
+   "performers": [
+    "Deep Saanjh"
+   ],
+   "is_free": false,
+   "description": "Tenth edition of the Deep Saanjh music evening in Pokhara. Time and price not listed.",
+   "poster_url": "https://res.cloudinary.com/dxcbenm3i/image/upload/c_limit,w_1600,f_auto,q_auto/v1795444361/katajaam/admin/vwql4slxpdhqbupw0bws.jpg",
+   "booking_url": "https://katajaam.com/events/VPBkMdFDvpbIb54PRlwZ",
+   "sources": [
+    "https://katajaam.com/events/concerts"
+   ]
+  },
+  {
+   "title": "Atif Aslam Live in Nepal: Subah Aye Na Tour",
+   "category": "concert",
+   "venue": "Itahari Stadium",
+   "city": "Itahari",
+   "starts_at": "2026-12-19T18:00:00+05:45",
+   "performers": [
+    "Atif Aslam"
+   ],
+   "organizer": "Jay Media Management",
+   "is_free": false,
+   "price_min_npr": 4000,
+   "description": "Pakistani star Atif Aslam's Nepal show; Khalti is official ticketing partner. NPR 4,000 is the listed price; other tiers not shown.",
+   "poster_url": "https://res.cloudinary.com/dxcbenm3i/image/upload/c_limit,w_1600,f_auto,q_auto/v1793059228/katajaam/ingested/yvwvsdkbmw7s1ptjv0la.jpg",
+   "booking_url": "https://events.khalti.com/events/ET26BJD3F93W",
+   "sources": [
+    "https://katajaam.com/events/khalti_ET26BJD3F93W",
+    "https://www.tourismmail.com/news/detail/112452/"
+   ]
+  },
+  {
+   "title": "Bipul Chettri: Pravah Nepal Tour – Kathmandu",
+   "category": "concert",
+   "venue": "Venue TBA",
+   "city": "Kathmandu",
+   "starts_at": "2026-12-24T00:00:00+05:45",
+   "performers": [
+    "Bipul Chettri & The Travelling Band",
+    "Takshak Entertainment",
+    "Project Studio"
+   ],
+   "is_free": false,
+   "description": "Final Nepal stop of the Pravah tour. Venue, time and prices not yet announced; pre-sale via organiser's Instagram.",
+   "poster_url": "https://res.cloudinary.com/dxcbenm3i/image/upload/c_limit,w_1600,f_auto,q_auto/v1793535384/katajaam/admin/ifdcp8uktgvnslvavnji.jpg",
+   "booking_url": "https://instagram.com/takshakent",
+   "sources": [
+    "https://katajaam.com/events/Ux6RWIKneCcZYUaEAhLX",
+    "https://www.bipulchettri.com/"
+   ]
+  },
+  {
+   "title": "Yabesh Thapa: Ghaam Chhaya Nepal Tour 2026 – Kathmandu",
+   "category": "concert",
+   "venue": "Venue TBA",
+   "city": "Kathmandu",
+   "starts_at": "2026-12-24T17:00:00+05:45",
+   "performers": [
+    "Yabesh Thapa"
+   ],
+   "is_free": false,
+   "price_min_npr": 500,
+   "description": "Rescheduled Kathmandu stop of the tour; sold on eTicketNepal/Khalti.",
+   "poster_url": "https://res.cloudinary.com/dxcbenm3i/image/upload/c_limit,w_1600,f_auto,q_auto/v1793071231/katajaam/admin/obyeebofjn5vmqoi23qd.jpg",
+   "booking_url": "https://katajaam.com/events/eticketnepal_794",
+   "sources": [
+    "https://katajaam.com/events/concerts",
+    "https://katajaam.com/tickets"
+   ]
+  },
+  {
+   "title": "Holly Jolly Christmas with Anuprastha",
+   "category": "concert",
+   "venue": "The Malla Hotel",
+   "city": "Kathmandu",
+   "starts_at": "2026-12-25T00:00:00+05:45",
+   "performers": [
+    "Anuprastha"
+   ],
+   "is_free": true,
+   "description": "Free Christmas show by Anuprastha.",
+   "poster_url": "https://res.cloudinary.com/dxcbenm3i/image/upload/c_limit,w_1600,f_auto,q_auto/v1795785456/katajaam/admin/ebhgbol4gcx5u1p2bkpi.jpg",
+   "booking_url": "https://katajaam.com/events/M1QPQq8aKeWHiS7BSFbg",
+   "sources": [
+    "https://katajaam.com/events/concerts"
+   ]
+  },
+  {
+   "title": "Karma Band Live in Butwal",
+   "category": "concert",
+   "venue": "BICC (Butwal International Convention Centre)",
+   "city": "Butwal",
+   "starts_at": "2026-12-25T18:00:00+05:45",
+   "performers": [
+    "Karma Band"
+   ],
+   "is_free": false,
+   "price_min_npr": 500,
+   "description": "Karma Band concert; tickets on Thuprai.",
+   "poster_url": "https://media.thuprai.com/__sized__/event/featured_image/karma-band-live-in-butwal-thumbnail-960x480-70.jpg",
+   "booking_url": "https://thuprai.com/event/karma-band-live-in-butwal/",
+   "sources": [
+    "https://thuprai.com/event",
+    "https://katajaam.com/events/concerts"
+   ]
+  },
+  {
+   "title": "Jamesy Live at Club Catwalk",
+   "category": "concert",
+   "venue": "Club Catwalk",
+   "city": "Pokhara",
+   "starts_at": "2026-12-26T22:00:00+05:45",
+   "performers": [
+    "Jamesy"
+   ],
+   "is_free": false,
+   "price_min_npr": 1000,
+   "description": "Late-night club show by rapper Jamesy; tickets from organiser.",
+   "poster_url": "https://res.cloudinary.com/dxcbenm3i/image/upload/c_limit,w_1600,f_auto,q_auto/v1795444567/katajaam/admin/rzla3e1hopebzv89yfeb.jpg",
+   "booking_url": "https://katajaam.com/events/zqwe9jpLLplkNUQbBBrW",
+   "sources": [
+    "https://katajaam.com/events/concerts",
+    "https://katajaam.com/tickets"
+   ]
+  },
+  {
+   "title": "Trishna Gurung & The Collab: Live in Pokhara",
+   "category": "concert",
+   "venue": "Rolling Stones Rock Bar",
+   "city": "Pokhara",
+   "starts_at": "2026-12-30T20:00:00+05:45",
+   "performers": [
+    "Trishna Gurung & The Collab"
+   ],
+   "is_free": false,
+   "description": "Ticketed on eTicketNepal; price not shown.",
+   "poster_url": "https://res.cloudinary.com/dxcbenm3i/image/upload/c_limit,w_1600,f_auto,q_auto/v1795651233/katajaam/ingested/vp35wpqj2kbf2gsywbac.jpg",
+   "booking_url": "https://katajaam.com/events/eticketnepal_837",
+   "sources": [
+    "https://katajaam.com/events/concerts",
+    "https://katajaam.com/tickets"
+   ]
+  },
+  {
+   "title": "New Year's Eve Edition 2026 ft. Swar and Sabin Rai & The Pharaoh",
+   "category": "concert",
+   "venue": "The Malla Hotel",
+   "city": "Kathmandu",
+   "starts_at": "2026-12-31T16:00:00+05:45",
+   "performers": [
+    "Swar",
+    "Sabin Rai & The Pharaoh"
+   ],
+   "is_free": false,
+   "price_min_npr": 1000,
+   "description": "NYE concert; sold on Khalti.",
+   "poster_url": "https://res.cloudinary.com/dxcbenm3i/image/upload/c_limit,w_1600,f_auto,q_auto/v1795132838/katajaam/ingested/fwejnbxiof4rapfmppwz.jpg",
+   "booking_url": "https://katajaam.com/events/khalti_ET268Y9DHRKD",
+   "sources": [
+    "https://katajaam.com/events/concerts",
+    "https://katajaam.com/tickets"
+   ]
+  },
+  {
+   "title": "New Year's Eve 2026: Rachana Dahal & VZN Live",
+   "category": "concert",
+   "venue": "Campachaur",
+   "city": "Bharatpur",
+   "starts_at": "2026-12-31T17:00:00+05:45",
+   "performers": [
+    "Rachana Dahal",
+    "VZN"
+   ],
+   "is_free": false,
+   "price_min_npr": 700,
+   "description": "NYE open-ground concert in Chitwan.",
+   "poster_url": "https://res.cloudinary.com/dxcbenm3i/image/upload/c_limit,w_1600,f_auto,q_auto/v1795351335/katajaam/admin/wi8ul2er7unxd75l8v8n.jpg",
+   "booking_url": "https://katajaam.com/events/zPOaRiDnttUiVjHHepvv",
+   "sources": [
+    "https://katajaam.com/events/concerts",
+    "https://katajaam.com/events/nepal"
+   ]
+  },
+  {
+   "title": "Narayani Mahotsav 2083 (2nd edition)",
+   "category": "festival",
+   "venue": "Narayani riverbank, Narayangadh",
+   "city": "Bharatpur",
+   "starts_at": "2026-11-19T00:00:00+05:45",
+   "ends_at": "2026-12-04T00:00:00+05:45",
+   "performers": [
+    "Red Rock Events & Management",
+    "co-"
+   ],
+   "organizer": "NEFIN Chitwan",
+   "is_free": false,
+   "description": "Riverbank festival with nightly concerts by national artists, cultural shows, 395+ stalls and hot-air balloon rides. Runs Mangsir 3–18, 2083 (Gregorian dates converted, see notes).",
+   "sources": [
+    "https://www.chitwanpost.com.np/20261129-62050",
+    "https://www.chitwanpost.com.np/20261125-61828",
+    "https://katajaam.com/events/4y0e3FnJFNH48ZUSTMGI"
+   ]
+  },
+  {
+   "title": "Kirtipur Street Fest 2083",
+   "category": "festival",
+   "venue": "Nagaun Dobato",
+   "city": "Kirtipur",
+   "starts_at": "2026-12-04T00:00:00+05:45",
+   "is_free": true,
+   "description": "Free street festival in Kirtipur.",
+   "poster_url": "https://res.cloudinary.com/dxcbenm3i/image/upload/c_limit,w_1600,f_auto,q_auto/v1794111934/katajaam/admin/kmstjcqgxdbht9sca4oo.jpg",
+   "booking_url": "https://katajaam.com/events/TKjmZn6JFYpDBq5ebTN9",
+   "sources": [
+    "https://katajaam.com/events/music-festivals",
+    "https://katajaam.com/events/expos-kathmandu"
+   ]
+  },
+  {
+   "title": "Prestival 2026 with The Elements",
+   "category": "festival",
+   "venue": "Presidential Graduate School",
+   "city": "Kathmandu",
+   "starts_at": "2026-12-04T09:00:00+05:45",
+   "performers": [
+    "The Elements"
+   ],
+   "is_free": true,
+   "description": "College music festival day headlined by The Elements; free.",
+   "poster_url": "https://res.cloudinary.com/dxcbenm3i/image/upload/c_limit,w_1600,f_auto,q_auto/v1795785591/katajaam/admin/gkb9rbvea09bv1ezesqd.jpg",
+   "booking_url": "https://katajaam.com/events/1nXRtMj7c5hlVlKvrSTi",
+   "sources": [
+    "https://katajaam.com/events/concerts",
+    "https://katajaam.com/events/music-festivals"
+   ]
+  },
+  {
+   "title": "Pre-Christmas Music Festival 2026",
+   "category": "festival",
+   "venue": "Bridge Church, Tarakeshwor",
+   "city": "Kathmandu",
+   "starts_at": "2026-12-05T14:00:00+05:45",
+   "performers": [
+    "Bridge Church"
+   ],
+   "is_free": false,
+   "description": "Pre-Christmas music festival. Price not listed.",
+   "poster_url": "https://res.cloudinary.com/dxcbenm3i/image/upload/c_limit,w_1600,f_auto,q_auto/v1795443760/katajaam/admin/vgbdngfubwfyxp6rd7ge.jpg",
+   "booking_url": "https://katajaam.com/events/1Ls1LqnobonwL5meEJTh",
+   "sources": [
+    "https://katajaam.com/events/concerts",
+    "https://katajaam.com/events/music-festivals"
+   ]
+  },
+  {
+   "title": "Coca-Cola Momo Jatra 2026",
+   "category": "festival",
+   "venue": "Sallaghari Ground",
+   "city": "Bhaktapur",
+   "starts_at": "2026-12-12T10:00:00+05:45",
+   "performers": [
+    "Coca-Cola Nepal",
+    "Rekha Bhardwaj",
+    "Deepak Bajracharya & The Rhythm Band",
+    "Kutumba",
+    "ASM",
+    "Kamal Khatri",
+    "Asmita Adhikari",
+    "Birat Tamang"
+   ],
+   "is_free": true,
+   "description": "Momo food festival with 25+ stalls and a full day of live music. Listed free; entry needs registration and a Coca-Cola 500 ml bottle label.",
+   "poster_url": "https://res.cloudinary.com/dxcbenm3i/image/upload/c_limit,w_1600,f_auto,q_auto/v1795687961/katajaam/admin/solltwgel3sjvmc3q7ht.jpg",
+   "booking_url": "https://katajaam.com/events/5lm60KEolu3TczS2TWaN",
+   "sources": [
+    "https://katajaam.com/events/5lm60KEolu3TczS2TWaN",
+    "https://katajaam.com/events/eticketnepal_841"
+   ]
+  },
+  {
+   "title": "Royal Enfield HunterHood Kathmandu",
+   "category": "festival",
+   "venue": "Bhrikuti Mandap",
+   "city": "Kathmandu",
+   "starts_at": "2026-12-12T14:00:00+05:45",
+   "performers": [
+    "Royal Enfield"
+   ],
+   "is_free": false,
+   "price_min_npr": 350,
+   "description": "Street-culture festival: music, art, skateboarding, fashion. Rescheduled to 12 Dec; earlier tickets valid. Prices 'start at Rs 350'.",
+   "poster_url": "https://res.cloudinary.com/dxcbenm3i/image/upload/c_limit,w_1600,f_auto,q_auto/v1788194497/katajaam/ingested/kysiwhwzlnlcx0sbbn54.jpg",
+   "booking_url": "https://events.khalti.com/events/ET26FYHVHNBK",
+   "sources": [
+    "https://katajaam.com/events/khalti_ET26FYHVHNBK",
+    "https://nepalautomart.com/news/royal-enfield-to-host-hunterhood-festival-in-kathmandu-on-december-12"
+   ]
+  },
+  {
+   "title": "28th Pokhara Street Festival",
+   "category": "festival",
+   "venue": "Lakeside (approx. 3.5 km of Lakeside Road)",
+   "city": "Pokhara",
+   "starts_at": "2026-12-28T00:00:00+05:45",
+   "ends_at": "2027-01-01T00:00:00+05:45",
+   "performers": [
+    "Restaurant and Bar Association Nepal (REBAN) Pokhara",
+    "coordinator Yogesh Bhattarai"
+   ],
+   "is_free": false,
+   "description": "Car-free New Year street party along Lakeside with food stalls, live bands and cultural shows. REBAN set it for Poush 13–17, 2083.",
+   "sources": [
+    "https://abcnews.com.np/%e0%a4%aa%e0%a5%8b%e0%a4%96%e0%a4%b0%e0%a4%be-%e0%a4%b8%e0%a4%a1%e0%a4%95-%e0%a4%ae%e0%a4%b9%e0%a5%8b%e0%a4%a4%e0%a5%8d%e0%a4%b8%e0%a4%b5%e0%a4%95%e0%a5%8b-%e0%a4%b8%e0%a4%82%e0%a4%af%e0%a5%8b/",
+    "https://beautifulnepal.com/whats-happening/pokhara-street-festival-2026"
+   ]
+  },
+  {
+   "title": "Nepal Pack Print International Expo 2026",
+   "category": "expo",
+   "venue": "Bhrikutimandap Exhibition Hall",
+   "city": "Kathmandu",
+   "starts_at": "2026-11-30T00:00:00+05:45",
+   "ends_at": "2026-12-02T00:00:00+05:45",
+   "is_free": false,
+   "description": "Packaging and printing industry trade show (biennial).",
+   "sources": [
+    "https://www.expoxxx.com/en/country/np",
+    "https://www.eventseye.com/fairs/c1_trade-shows_nepal.html"
+   ]
+  },
+  {
+   "title": "11th Nepal International Trade Fair 2026",
+   "category": "expo",
+   "venue": "Bhrikutimandap Exhibition Hall",
+   "city": "Kathmandu",
+   "starts_at": "2026-12-03T00:00:00+05:45",
+   "ends_at": "2026-12-07T00:00:00+05:45",
+   "performers": [
+    "FNCCI",
+    "co-"
+   ],
+   "organizer": "Lalitpur Chamber of Commerce & Industry, Federation of Handicraft Associations of Nepal",
+   "is_free": true,
+   "description": "200+ stalls with exhibitors from Nepal, China, India, Pakistan, Bangladesh and Bhutan. Opens 10 AM per public listing.",
+   "poster_url": "https://res.cloudinary.com/dxcbenm3i/image/upload/c_limit,w_1600,f_auto,q_auto/v1795564833/katajaam/ingested/yeu2hwrroadpgbbii43x.jpg",
+   "sources": [
+    "https://fncci.org/events/trade-fair.php",
+    "http://tourismmail.com/news/detail/112382/",
+    "https://palharu.com/11th-nepal-international-trade-fair-kathmandu-december-2026/"
+   ]
+  },
+  {
+   "title": "Science and IT Exhibition 2083",
+   "category": "expo",
+   "venue": "Texas Education Network premises, Mitrapark",
+   "city": "Kathmandu",
+   "starts_at": "2026-12-09T00:00:00+05:45",
+   "ends_at": "2026-12-11T00:00:00+05:45",
+   "performers": [
+    "Texas Education Network"
+   ],
+   "is_free": false,
+   "description": "70+ student projects with live robotics and AI demos; open 9 AM–4 PM daily. Runs Mangsir 23–25.",
+   "sources": [
+    "https://www.niguro.com/news/kathmandu-texas-science-it-exhibition"
+   ]
+  },
+  {
+   "title": "Nepal Consumer Electronics & Home Appliances Expo 2026",
+   "category": "expo",
+   "venue": "Bhrikutimandap Exhibition Hall",
+   "city": "Kathmandu",
+   "starts_at": "2026-12-18T00:00:00+05:45",
+   "ends_at": "2026-12-20T00:00:00+05:45",
+   "is_free": false,
+   "description": "Annual consumer electronics and home appliances fair.",
+   "sources": [
+    "https://exposale.net/en-us/exhibitions/all/51/all",
+    "http://www.eventseye.com/fairs/cy1_trade-shows-kathmandu.html"
+   ]
+  },
+  {
+   "title": "Nepal Mobile International Expo 2026",
+   "category": "expo",
+   "venue": "Bhrikutimandap Exhibition Hall",
+   "city": "Kathmandu",
+   "starts_at": "2026-12-18T00:00:00+05:45",
+   "ends_at": "2026-12-20T00:00:00+05:45",
+   "is_free": false,
+   "description": "Mobile phones and accessories trade fair.",
+   "sources": [
+    "https://exposale.net/en-us/exhibitions/all/51/all"
+   ]
+  },
+  {
+   "title": "5th Nepal Electric, Power and Lights International Expo 2026",
+   "category": "expo",
+   "venue": "Bhrikutimandap Exhibition Hall",
+   "city": "Kathmandu",
+   "starts_at": "2026-12-18T10:00:00+05:45",
+   "ends_at": "2026-12-20T18:00:00+05:45",
+   "is_free": true,
+   "description": "Electric, power, lighting and renewable-energy trade show; free entry, 10 AM–6 PM.",
+   "sources": [
+    "https://www.linkedin.com/posts/nepalpowerelec_nepalpowerelecexpo2026-electricalindustry-activity-7528046274634362880-AYiA",
+    "https://nepalautomart.com/events"
+   ]
+  },
+  {
+   "title": "Nepal Pharma & Health International Expo 2026",
+   "category": "expo",
+   "venue": "Bhrikutimandap Exhibition Hall",
+   "city": "Kathmandu",
+   "starts_at": "2026-12-19T00:00:00+05:45",
+   "ends_at": "2026-12-21T00:00:00+05:45",
+   "is_free": false,
+   "description": "Pharma and health industry trade fair.",
+   "sources": [
+    "https://exposale.net/en-us/exhibitions/all/51/all",
+    "https://www.expoxxx.com/en/country/np"
+   ]
+  },
+  {
+   "title": "5th National Ghar Nirman Fest 2083",
+   "category": "expo",
+   "venue": "Bhrikutimandap Exhibition Hall",
+   "city": "Kathmandu",
+   "starts_at": "2026-12-24T10:30:00+05:45",
+   "performers": [
+    "Ghar Nirman Foundation"
+   ],
+   "is_free": false,
+   "description": "Home-building and construction expo: builders, architects, materials and interiors. Price not announced; end date not listed.",
+   "poster_url": "https://res.cloudinary.com/dxcbenm3i/image/upload/c_limit,w_1600,f_auto,q_auto/v1793836820/katajaam/ingested/arqkzikm85oaa6pzav9e.jpg",
+   "booking_url": "https://eticketnepal.com/events/5th-national-ghar-nirman-fest-2083-811",
+   "sources": [
+    "https://katajaam.com/events/eticketnepal_811"
+   ]
+  },
+  {
+   "title": "Nepal Fitness Expo",
+   "category": "expo",
+   "venue": "The Malla Hotel",
+   "city": "Kathmandu",
+   "starts_at": "2026-12-26T09:00:00+05:45",
+   "is_free": true,
+   "description": "Fitness industry expo (rescheduled); free.",
+   "poster_url": "https://res.cloudinary.com/dxcbenm3i/image/upload/c_limit,w_1600,f_auto,q_auto/v1788194210/katajaam/ingested/cmk35dnnp82z11sauzny.jpg",
+   "booking_url": "https://katajaam.com/events/eticketnepal_662",
+   "sources": [
+    "https://katajaam.com/events/expos-kathmandu"
+   ]
+  },
+  {
+   "title": "Himalayan Green Energy Expo 2027 (5th)",
+   "category": "expo",
+   "venue": "Bhrikutimandap Exhibition Hall",
+   "city": "Kathmandu",
+   "starts_at": "2027-01-17T00:00:00+05:45",
+   "ends_at": "2027-01-19T00:00:00+05:45",
+   "performers": [
+    "Event Solution Pvt Ltd & IPPAN"
+   ],
+   "is_free": true,
+   "description": "Hydro, solar, wind, EV and green-hydrogen expo with conference, B2B meetings and startup hub; 100+ stalls targeted; free entry.",
+   "poster_url": "https://i0.wp.com/www.nepalenergyforum.com/wp-content/uploads/2026/11/Himalayan-expo.png?resize=696%2C392",
+   "sources": [
+    "http://www.nepalenergyforum.com/himalayan-green-energy-expo-2027-to-connect-nepals-energy-sector-with-global-investors/"
+   ]
+  },
+  {
+   "title": "12th Nepal Wood International Expo 2027",
+   "category": "expo",
+   "venue": "Bhrikutimandap Exhibition Hall",
+   "city": "Kathmandu",
+   "starts_at": "2027-01-28T00:00:00+05:45",
+   "ends_at": "2027-01-31T00:00:00+05:45",
+   "is_free": false,
+   "description": "Woodworking machinery, furniture hardware, plywood and laminates; free trade-visitor registration.",
+   "booking_url": "https://nepalwood.com.np/",
+   "sources": [
+    "https://nepalwood.com.np/",
+    "https://www.linkedin.com/posts/nepalwoodexpo_nepalwoodexpo2027-72daystogo-woodworkingindustry-activity-7528439297646108672-8udh"
+   ]
+  },
+  {
+   "title": "Nepal International Furniture & Home Decor Expo 2027",
+   "category": "expo",
+   "venue": "Bhrikutimandap Exhibition Hall",
+   "city": "Kathmandu",
+   "starts_at": "2027-01-29T00:00:00+05:45",
+   "ends_at": "2027-01-31T00:00:00+05:45",
+   "is_free": false,
+   "description": "Furniture, furnishings and home decor trade fair.",
+   "sources": [
+    "https://www.eventseye.com/fairs/c1_trade-shows_nepal.html",
+    "https://www.expoxxx.com/en/country/np"
+   ]
+  },
+  {
+   "title": "Embodied Enlightenment: A Decade Later",
+   "category": "exhibition",
+   "venue": "Purna Museum of Newa Art and Bodhisattva Gallery, Kupandole",
+   "city": "Lalitpur",
+   "starts_at": "2026-11-16T00:00:00+05:45",
+   "ends_at": "2026-12-27T23:59:00+05:45",
+   "organizer": "Artist Samundra Man Singh Shrestha; presented by Bodhisattva International",
+   "is_free": false,
+   "price_min_npr": 200,
+   "description": "Anniversary show tracing a decade of Shrestha's work; revisits his 2016 exhibition with earlier and never-shown pieces. Ticket proceeds go to the Prime Minister's Disaster Relief Fund. Open 12:00-19:00 daily.",
+   "poster_url": "https://english.onlinekhabar.com/wp-content/uploads/2026/11/WhatsApp-Image-2026-11-16-at-1.31.41-PM-7.jpeg",
+   "booking_url": "https://english.onlinekhabar.com/himani-shah-inaugurates-exhibition-embodied-enlightenment-a-decade-later-by-artist-samundra-man-singh-shrestha.html",
+   "sources": [
+    "https://english.onlinekhabar.com/himani-shah-inaugurates-exhibition-embodied-enlightenment-a-decade-later-by-artist-samundra-man-singh-shrestha.html",
+    "https://thehimalayantimes.com/kathmandu/former-crown-princess-himani-inaugurates-art-exhibition-in-kathmandu",
+    "https://www.risingnepaldaily.com/news/88699"
+   ]
+  },
+  {
+   "title": "The Confluence: Fine, Folk and Traditional Art - Interweaving Diverse Artistic Voices",
+   "category": "exhibition",
+   "venue": "Gallery 108, Durbar Marg-1",
+   "city": "Kathmandu",
+   "starts_at": "2026-11-20T00:00:00+05:45",
+   "ends_at": "2026-12-20T23:59:00+05:45",
+   "organizer": "Hema Das, Mukti Singh Thapa, Rakhi Karn, Surya Dutraj (name as rendered in Nepali source), Uma Shrestha, Umesh Shrestha",
+   "is_free": true,
+   "description": "Six-artist group show bringing fine art, folk art and traditional art together in one space. Open 11:00-19:00; Mondays by prior appointment only.",
+   "poster_url": "https://www.digitalkhabar.com/wp-content/uploads/2026/11/The-confluance.jpg",
+   "booking_url": "https://www.digitalkhabar.com/2026/11/24/44668/",
+   "sources": [
+    "https://www.digitalkhabar.com/2026/11/24/44668/"
+   ]
+  },
+  {
+   "title": "Kangchenjunga Through the Lens (photography)",
+   "category": "exhibition",
+   "venue": "Nepal Art Council, Babarmahal",
+   "city": "Kathmandu",
+   "starts_at": "2026-11-23T00:00:00+05:45",
+   "ends_at": "2026-11-30T23:59:00+05:45",
+   "organizer": "Samriddha Pahad with UNESCO Kathmandu; Vittorio Sella (1899 expedition), Alpine Club, Keith Partridge, competition entrants",
+   "is_free": false,
+   "description": "More than a century of Kangchenjunga photographs on heritage, biodiversity, conservation and climate threats. Closes today.",
+   "poster_url": "https://icn.news/_next/image?url=https%3A%2F%2Fahtorfmlyxpknjndeoqo.supabase.co%2Fstorage%2Fv1%2Fobject%2Fpublic%2Fmedia%2F2026%2F7b77d0c7-43dc-416b-8fc2-38b615c57368.jpg&w=1920&q=75",
+   "booking_url": "https://diplomatnepal.com/news/kangchenjunga-through-the-lens-calls-for-global-action-to-protect-nepals-mountains/",
+   "sources": [
+    "https://diplomatnepal.com/news/kangchenjunga-through-the-lens-calls-for-global-action-to-protect-nepals-mountains/",
+    "https://www.b360nepal.com/detail/30727/kangchenjunga-photo-exhibition-highlights-conservation-unesco-recognition-efforts",
+    "https://thehimalayantimes.com/lifestyle/photo-exhibition-highlights-kangchenjungas-heritage-and-climate-threats",
+    "https://icn.news/culture"
+   ]
+  },
+  {
+   "title": "Entanglements: Marriott Charity Art Festival 2026",
+   "category": "exhibition",
+   "venue": "Koshi Room, Kathmandu Marriott Hotel, Naxal",
+   "city": "Kathmandu",
+   "starts_at": "2026-11-28T00:00:00+05:45",
+   "ends_at": "2026-11-30T23:59:00+05:45",
+   "organizer": "Curated by Sujan Shrestha; Kathmandu Marriott Hotel with Poshon, Artistic Art Gallery and Bottega. 18 artists incl. Asha Dangol, Kapil Mani Dixit, Hitesh Vaidya, Ragini Upadhyay Grela, Sunil Harijan, Shubha Joshi",
+   "is_free": false,
+   "description": "Three-day charity group show on our relationships with the more-than-human world. Closes today. Open 10:00-19:00 daily.",
+   "poster_url": "https://res.cloudinary.com/dxcbenm3i/image/upload/c_limit,w_1600,f_auto,q_auto/v1795351101/katajaam/admin/xafyalnbtcmee5vgoham.jpg",
+   "booking_url": "https://katajaam.com/events/g8oTObFBbG57BQhreGu7",
+   "sources": [
+    "https://katajaam.com/events/g8oTObFBbG57BQhreGu7"
+   ]
+  },
+  {
+   "title": "What Empire Took, What Empire Left: Museums, Borders and the Politics of Return in South Asia",
+   "category": "exhibition",
+   "venue": "Taragaon Next, Boudhanath Road",
+   "city": "Kathmandu",
+   "starts_at": "2026-08-23T00:00:00+05:45",
+   "ends_at": "2026-11-30T23:59:00+05:45",
+   "organizer": "Taragaon Next",
+   "is_free": false,
+   "price_min_npr": 300,
+   "description": "Exhibition on museums, borders and repatriation in South Asia. Last day today. Open 10:00-17:30 daily (venue hours).",
+   "poster_url": "https://taragaonnext.com/wp-content/uploads/2026/06/Website-Image-100-768x768.jpg",
+   "booking_url": "https://taragaonnext.com/events/what-empire-took-what-empire-left/",
+   "sources": [
+    "http://www.taragaonnext.com/",
+    "https://taragaonnext.com/visit-us/"
+   ]
+  },
+  {
+   "title": "Metamorphosis: from waste to art",
+   "category": "exhibition",
+   "venue": "Taragaon Next, Boudhanath Road",
+   "city": "Kathmandu",
+   "starts_at": "2026-05-18T00:00:00+05:45",
+   "ends_at": "2028-12-31T23:59:00+05:45",
+   "organizer": "Artist Saurab Koirala (named in the related learning programme)",
+   "is_free": false,
+   "price_min_npr": 300,
+   "description": "Long-running show of sculptures made from scrap metal and plastic shaped into animals, birds and insects. Open 10:00-17:30 daily (venue hours).",
+   "poster_url": "https://taragaonnext.com/wp-content/uploads/2026/01/ARS9_SaurabKoirala_-274-768x512.jpg",
+   "booking_url": "https://taragaonnext.com/events/metamorphosis-from-waste-to-art/",
+   "sources": [
+    "http://www.taragaonnext.com/",
+    "https://taragaonnext.com/visit-us/"
+   ]
+  },
+  {
+   "title": "Maxime Touroute at Alliance Francaise: Video Mapping Workshop + Painting Mirror installation",
+   "category": "exhibition",
+   "venue": "Alliance Francaise, Jhamsikhel",
+   "city": "Lalitpur",
+   "starts_at": "2026-12-01T00:00:00+05:45",
+   "ends_at": "2026-12-01T23:59:00+05:45",
+   "organizer": "French artist Maxime Touroute; Alliance Francaise Kathmandu (Novembre Numerique)",
+   "is_free": true,
+   "description": "Intro to projection mapping, then an interactive installation where AI redraws your phone photo in the style of famous and Nepali artists. Free on registration via AF's Instagram bio. Open 16:00 workshop; 17:00 Painting Mirror installation.",
+   "poster_url": "https://res.cloudinary.com/dxcbenm3i/image/upload/c_limit,w_1600,f_auto,q_auto/v1795444222/katajaam/admin/t0ow5zdtzq9g6rwiozzl.jpg",
+   "booking_url": "https://katajaam.com/events/ar5GhPoaZXbTFa7NpnS3",
+   "sources": [
+    "https://katajaam.com/events/ar5GhPoaZXbTFa7NpnS3"
+   ]
+  },
+  {
+   "title": "Let's Draw: Interactive Projection Mapping by Maxime Touroute at Kathmandu Durbar Square",
+   "category": "exhibition",
+   "venue": "Gaddi Baithak, Kathmandu (Hanuman Dhoka) Durbar Square",
+   "city": "Kathmandu",
+   "starts_at": "2026-12-02T00:00:00+05:45",
+   "ends_at": "2026-12-02T23:59:00+05:45",
+   "organizer": "Maxime Touroute; Alliance Francaise Kathmandu",
+   "is_free": true,
+   "description": "Outdoor projection of the public's phone drawings onto Gaddi Baithak. Open 18:00.",
+   "poster_url": "https://res.cloudinary.com/dxcbenm3i/image/upload/c_limit,w_1600,f_auto,q_auto/v1795688647/katajaam/admin/gixjxjmbvwonjjf1pdvm.jpg",
+   "booking_url": "https://katajaam.com/events/NbNwbpo5hbXr9k5yUEVG",
+   "sources": [
+    "https://katajaam.com/events/category/art"
+   ]
+  },
+  {
+   "title": "Canvas Ko Katha: More Than Art",
+   "category": "exhibition",
+   "venue": "Kathmandu Guest House, Thamel",
+   "city": "Kathmandu",
+   "starts_at": "2026-12-05T00:00:00+05:45",
+   "ends_at": "2026-12-06T23:59:00+05:45",
+   "organizer": "Project Karma, with Kathmandu Art House",
+   "is_free": false,
+   "description": "Art to view and buy, plus poetry recitations, interactive sessions, games and a handmade-goods market corner. Open 11:00-16:00 both days.",
+   "poster_url": "https://res.cloudinary.com/dxcbenm3i/image/upload/c_limit,w_1600,f_auto,q_auto/v1795499051/katajaam/admin/itbafvwcxi35hajy63u6.jpg",
+   "booking_url": "https://www.instagram.com/p/Dfr-0KqSTtp/",
+   "sources": [
+    "https://katajaam.com/events/VC7ZOFfhO8MLhNKDKtDl"
+   ]
+  },
+  {
+   "title": "Magar Literature Festival 2026 (2nd edition)",
+   "category": "literature",
+   "venue": "Butwal Multiple College, Golpark",
+   "city": "Butwal",
+   "starts_at": "2026-12-12T00:00:00+05:45",
+   "ends_at": "2026-12-13T23:59:00+05:45",
+   "organizer": "Nepal Magar Women's Association, Rupandehi; festival director Shankar Gaha Magar; coordinator Nirmala Thapa Magar",
+   "is_free": false,
+   "description": "Festival on Magar language, oral history, literature and identity; 24+ delegates, 5+ book launches.",
+   "poster_url": "https://res.cloudinary.com/dmdjusrr9/image/upload/v1788189604/thegemstech-cms/mlf.com/media/1788189602464-WhatsApp_Image_2026-08-31_at_3.26.18_PM.jpg",
+   "booking_url": "https://mlfnepal.com/",
+   "sources": [
+    "https://mlfnepal.com/"
+   ]
+  },
+  {
+   "title": "Sudurpaschim Literature Festival 2026",
+   "category": "literature",
+   "venue": "Kailali Multiple Campus",
+   "city": "Dhangadhi",
+   "starts_at": "2026-12-12T00:00:00+05:45",
+   "ends_at": "2026-12-13T23:59:00+05:45",
+   "organizer": "Nepal Academy (coordinator Deepak Sapkota); speakers include Narayan Dhakal, Mahesh Bikram Shah, Keshav Dahal, Gopal Hamal",
+   "is_free": false,
+   "description": "18+ sessions on Sudurpaschim literature, folk culture and history, a poetry and ghazal evening, Hudkeli/Deuda performances, workshops and book launches.",
+   "poster_url": "https://risingnepaldaily.com/storage/media/112760/Untitled-1.jpg",
+   "booking_url": "https://risingnepaldaily.com/news/89032",
+   "sources": [
+    "https://risingnepaldaily.com/news/89032",
+    "https://abcnews.com.np/nepal-academy-to-host-sudurpaschim-literature-festival-in-dhangadhi/"
+   ]
+  },
+  {
+   "title": "Shangri-La Literature Festival (inaugural edition)",
+   "category": "literature",
+   "venue": "Hotel Himalaya",
+   "city": "Lalitpur",
+   "starts_at": "2026-12-26T00:00:00+05:45",
+   "ends_at": "2026-12-27T23:59:00+05:45",
+   "organizer": "Kathmandu Shangrila Foundation; festival director Ken Subedi; Indian guest authors incl. Manu Joseph, Ruchir Joshi, Jerry Pinto, Satish Padmanabhan",
+   "is_free": true,
+   "description": "Two-day festival of panels on literature, visual and performing arts, books, film and society, plus performances and book signings.",
+   "booking_url": "https://kathmandupost.com/art-culture/2026/11/28/shangri-la-literature-festival-to-bring-writers-and-artists-to-lalitpur",
+   "sources": [
+    "https://kathmandupost.com/art-culture/2026/11/28/shangri-la-literature-festival-to-bring-writers-and-artists-to-lalitpur",
+    "https://www.risingnepaldaily.com/news/88372",
+    "https://icn.news/culture"
+   ]
+  }
+ ]
+}
