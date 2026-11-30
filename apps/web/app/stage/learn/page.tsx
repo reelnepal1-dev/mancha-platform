@@ -77,7 +77,7 @@ export default function LearnPage() {
                     </dl>
                     <div className="mt-auto flex flex-wrap gap-3 pt-2 text-sm">
                       {c.apply_url && <a href={c.apply_url} target="_blank" rel="noopener" className="rounded-full bg-primary px-3 py-1 font-semibold text-bg">Apply / details</a>}
-                      {c.phone && <a href={`tel:${c.phone.split(/[,/]/)[0].replace(/[^\d+]/g, "")}`} className="py-1 text-primary">Call</a>}
+                      {c.phone && c.phone.replace(/[^\d]/g, "").length > 5 && <a href={`tel:${c.phone.split(/[,/]/)[0].replace(/[^\d+]/g, "")}`} className="py-1 text-primary">Call</a>}
                       {c.email && <a href={`mailto:${c.email}`} className="py-1 text-primary">Email</a>}
                     </div>
                   </div>
