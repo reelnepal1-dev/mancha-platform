@@ -3,6 +3,7 @@ import Link from "next/link";
 import { formatDate, npr } from "@/lib/format";
 import type { Play } from "@/lib/types";
 
+import { PlayStatusBadge } from "./PlayStatusBadge";
 import { Poster } from "./Poster";
 
 export function PlayCard({ play }: { play: Play }) {
@@ -16,6 +17,7 @@ export function PlayCard({ play }: { play: Play }) {
     >
       <Poster src={play.poster_url} alt={`${play.title} poster`} />
       <div className="space-y-0.5 p-3">
+        <PlayStatusBadge start_date={play.start_date} end_date={play.end_date} status={play.status} className="mb-1" />
         <h3 className="line-clamp-1 font-semibold text-text group-hover:text-primary">{play.title}</h3>
         <p className="line-clamp-1 text-xs text-muted">{play.venue?.name ?? "Venue TBA"}</p>
         <p className="text-xs text-muted">

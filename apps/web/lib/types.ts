@@ -58,6 +58,7 @@ export type Play = {
   playwright: string | null;
   theatre_group: string | null;
   cast_members: CastMember[];
+  crew?: CastMember[] | null;
   start_date: string | null;
   end_date: string | null;
   show_times: string | null;

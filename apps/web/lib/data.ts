@@ -1,4 +1,5 @@
 import { supabase } from "./supabase";
+import { todayNPT } from "./playStatus";
 import type { EventItem, Movie, Play, Review } from "./types";
 
 // All fetchers degrade to empty results so the static build never fails
@@ -29,15 +30,16 @@ export async function getMovie(id: string): Promise<Movie | null> {
   return (data as Movie | null) ?? null;
 }
 
-const PLAY_FIELDS =
-  "id,title,title_ne,synopsis,language,director,playwright,theatre_group,cast_members,start_date,end_date,show_times,duration_minutes,status,poster_url,booking_url,community_rating,community_rating_count,hype_rating,hype_rating_count,venue:venues(id,name,address,city)";
+const PLAY_FIELDS = "*,venue:venues(id,name,address,city)"; // "*" so new columns (e.g. crew) need no code change
 
 export async function getPlays(): Promise<Play[]> {
   if (!supabase) return [];
   const { data, error } = await supabase
     .from("plays")
     .select(`${PLAY_FIELDS},play_ticket_tiers(id,tier_name,price_npr,description,sort_order)`)
-    .in("status", ["running", "upcoming"])
+    .neq("status", "cancelled")
+    // Hide runs that already ended (Kathmandu date); status itself may lag between syncs.
+    .or(`end_date.is.null,end_date.gte.${todayNPT()}`)
     .order("start_date", { ascending: true, nullsFirst: false });
   if (error) console.warn("getPlays:", error.message);
   return (data as unknown as Play[] | null) ?? [];

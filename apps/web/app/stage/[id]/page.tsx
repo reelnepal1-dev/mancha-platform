@@ -2,10 +2,11 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 
 import { BookButton } from "@/components/BookButton";
+import { PlayStatusBadge } from "@/components/PlayStatusBadge";
 import { Poster } from "@/components/Poster";
 import { Reviews } from "@/components/Reviews";
 import { getPlay, getPlays, getReviews } from "@/lib/data";
-import { formatDate, languageName, npr, STATUS_LABEL, truncate } from "@/lib/format";
+import { formatDate, languageName, npr, truncate } from "@/lib/format";
 
 export const dynamicParams = false;
 const PLACEHOLDER = "_";
@@ -39,6 +40,7 @@ export default async function PlayPage({ params }: PageProps<"/stage/[id]">) {
   const reviews = await getReviews("play", play.id);
   const tiers = [...(play.play_ticket_tiers ?? [])].sort((a, b) => a.sort_order - b.sort_order || a.price_npr - b.price_npr);
   const cast = Array.isArray(play.cast_members) ? play.cast_members : [];
+  const crew = Array.isArray(play.crew) ? play.crew : [];
 
   const jsonLd = {
     "@context": "https://schema.org",
@@ -65,9 +67,7 @@ export default async function PlayPage({ params }: PageProps<"/stage/[id]">) {
         </div>
         <div className="flex-1 space-y-4">
           <div>
-            <span className="rounded-full bg-card px-2.5 py-0.5 text-xs text-primary ring-1 ring-line">
-              {STATUS_LABEL[play.status] ?? play.status}
-            </span>
+            <PlayStatusBadge start_date={play.start_date} end_date={play.end_date} status={play.status} />
             <h1 className="mt-2 text-3xl font-bold text-text sm:text-4xl">{play.title}</h1>
             {play.title_ne && <p className="text-lg text-muted">{play.title_ne}</p>}
           </div>
@@ -136,6 +136,20 @@ export default async function PlayPage({ params }: PageProps<"/stage/[id]">) {
         <section className="space-y-2">
           <h2 className="text-xl font-bold text-text">About the play</h2>
           <p className="max-w-3xl leading-7 text-muted">{play.synopsis}</p>
+        </section>
+      )}
+
+      {crew.length > 0 && (
+        <section className="space-y-3">
+          <h2 className="text-xl font-bold text-text">Crew</h2>
+          <dl className="grid gap-x-6 gap-y-3 text-sm sm:grid-cols-2 lg:grid-cols-3">
+            {crew.map((c) => (
+              <div key={`${c.name}-${c.role ?? ""}`} className="rounded-lg bg-card px-3 py-2 ring-1 ring-line">
+                <dt className="text-xs uppercase tracking-wide text-muted">{c.role ?? "Crew"}</dt>
+                <dd className="font-medium text-text">{c.name}</dd>
+              </div>
+            ))}
+          </dl>
         </section>
       )}
 

@@ -1,0 +1,100 @@
+{
+  "_doc": "Curated Kathmandu theatre listings. scripts/sync/update_plays.py upserts these into Supabase (match: title + venue) on every sync run. Status is computed from start_date/end_date (Asia/Kathmandu); never set it by hand unless cancelled. Synopses must be spoiler-free.",
+  "venues": [
+    {"name": "Sarwanam Theatre", "name_ne": "सर्वनाम थिएटर", "address": "Kalika Marg, Kalikasthan", "city": "Kathmandu", "district": "Kathmandu", "latitude": 27.70190206924459, "longitude": 85.32525734468209},
+    {"name": "Mandala Theatre", "name_ne": "मण्डला थिएटर", "address": "Lakhechaur Marga, Thapagaun, New Baneshwor", "city": "Kathmandu", "district": "Kathmandu", "latitude": 27.693378, "longitude": 85.3327286, "website_url": "https://www.mandalatheatre.com/", "booking_url": "https://bookings.mandalatheatre.com/"},
+    {"name": "Eden Amphitheater", "name_ne": "इडेन एम्फीथिएटर", "address": "Eden, Sanepa", "city": "Lalitpur", "district": "Lalitpur", "latitude": 27.68184, "longitude": 85.305738},
+    {"name": "Kausi Theatre", "name_ne": "कौसी थिएटर", "address": "Teku", "city": "Kathmandu", "district": "Kathmandu"}
+  ],
+  "plays": [
+    {
+      "title": "Bir Ganeshman",
+      "title_ne": "वीर गणेशमान",
+      "venue": "Sarwanam Theatre",
+      "start_date": "2026-11-20",
+      "end_date": "2026-12-05",
+      "show_times": "5:15 PM daily except Thursday; extra 1:00 PM show on Saturday",
+      "duration_minutes": 120,
+      "director": "Ashesh Malla",
+      "playwright": "Ashesh Malla (concept and adaptation)",
+      "theatre_group": "Sarwanam, organised by Ganeshman Singh Foundation",
+      "crew": [
+        {"name": "Ashesh Malla", "role": "Concept, adaptation and direction"},
+        {"name": "Prof. Dr. Sabitri Kakshapati", "role": "Script editor"}
+      ],
+      "cast_members": [
+        {"name": "Abhay Raj Baral", "role": "Ganeshman Singh"},
+        {"name": "Nusha Lingden Limbu"}, {"name": "Maya Manandhar"}, {"name": "Meena Purnima"},
+        {"name": "Manish Aryal"}, {"name": "Ram Dahal"}, {"name": "Rajan Moktan"},
+        {"name": "Durlabh Singh Karki"}, {"name": "Ramesh Bajracharya"}, {"name": "Pradeep Bhatt"},
+        {"name": "Arman Shahi"}
+      ],
+      "booking_url": "https://thuprai.com/event/drama-bir-ganeshman/",
+      "tiers": [{"tier_name": "General", "price_npr": 300, "description": "Thuprai"}],
+      "sources": ["https://thuprai.com/event/drama-bir-ganeshman/", "https://risingnepaldaily.com/news/88772"]
+    },
+    {
+      "title": "Nilo Sindur",
+      "title_ne": "निलो सिन्दूर",
+      "venue": "Mandala Theatre",
+      "start_date": "2026-11-27",
+      "end_date": "2026-12-13",
+      "show_times": "5:00 PM daily except Monday; extra 1:00 PM show on Saturday",
+      "duration_minutes": 80,
+      "director": "Ram Bhajan Kamat, Pushparaj Awasthi",
+      "playwright": "Mahendra Malangia",
+      "theatre_group": "Rangasutra Nepal & Hills Home Theatre",
+      "crew": [
+        {"name": "Ram Bhajan Kamat", "role": "Director"},
+        {"name": "Pushparaj Awasthi", "role": "Director"},
+        {"name": "Mahendra Malangia", "role": "Playwright (Dehpar Kothi Khasa Diya)"},
+        {"name": "Dhirendra Premarshi", "role": "Nepali translation"}
+      ],
+      "cast_members": [
+        {"name": "Prabhakar Sharma"}, {"name": "Ram Bhajan Kamat"}, {"name": "Reena Rimal"},
+        {"name": "Rupesh Mandal"}, {"name": "Pushparaj Awasthi"}, {"name": "Birendra Singh Kushwaha"},
+        {"name": "Tripti Shrestha"}, {"name": "Chandrashekhar Rai"}, {"name": "Utsav Karki"},
+        {"name": "Rajiv Yadav"}
+      ],
+      "booking_url": "https://bookings.mandalatheatre.com/view-drama/nilo-sindur",
+      "sources": ["https://english.makalukhabar.com/nilo-sindoor-theatre-play-explores-poverty-human-dignity-right-to-die-photos/"]
+    },
+    {
+      "title": "Bishwantar",
+      "title_ne": "विश्वन्तर",
+      "venue": "Kausi Theatre",
+      "start_date": "2026-11-27",
+      "end_date": "2026-12-06",
+      "show_times": "5:15 PM daily; extra 1:00 PM show on Saturday",
+      "language": "ne",
+      "genres": ["Drama", "Mythology"],
+      "synopsis": "A stage adaptation of a Buddhist Jataka tale about generosity and the Bodhisattva path.",
+      "director": "Chandraman Munikar",
+      "playwright": "Ingihopo Koich Sunuwar (stage adaptation)",
+      "theatre_group": "Bajrakala Kunj, with Kathmandu Metropolitan City",
+      "crew": [
+        {"name": "Chandraman Munikar", "role": "Director"},
+        {"name": "Ingihopo Koich Sunuwar", "role": "Stage adaptation"}
+      ],
+      "poster_url": "https://english.onlinekhabar.com/wp-content/uploads/2026/11/bishwantar.jpg",
+      "sources": ["https://english.onlinekhabar.com/kausi-theatre-to-stage-play-bishwantar-based-on-buddhist-jataka-tale.html"]
+    },
+    {
+      "title": "4 La 4: An Original Play",
+      "venue": "Eden Amphitheater",
+      "start_date": "2026-11-26",
+      "end_date": "2026-11-29",
+      "director": "Sugam Dulal",
+      "playwright": "Sugam Dulal",
+      "theatre_group": "Vida Events",
+      "crew": [
+        {"name": "Sugam Dulal", "role": "Writer and director"},
+        {"name": "Karvika Pokharel", "role": "Creative direction"}
+      ],
+      "cast_members": [
+        {"name": "Sugam Dulal"}, {"name": "Bikash Shrestha"}, {"name": "Lumanti Maharjan"}, {"name": "Abin Thatal"}
+      ],
+      "sources": ["https://abcnews.com.np/play-4-la-4-explores-individualism-and-human-existence-in-kathmandu/"]
+    }
+  ]
+}

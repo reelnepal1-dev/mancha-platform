@@ -44,6 +44,7 @@ jobs:
           cache-dependency-path: scripts/sync/requirements.txt
 
       - name: Install dependencies
+        id: deps
         run: pip install -r scripts/sync/requirements.txt
 
       - name: Run sync
@@ -54,8 +55,15 @@ jobs:
           OMDB_API_KEY: ${{ secrets.OMDB_API_KEY }}
         run: python scripts/sync/update_movies.py
 
+      - name: Sync plays (data/plays.json + date-based status)
+        if: always() && steps.deps.outcome == 'success'
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SECRET_KEY: ${{ secrets.SUPABASE_SECRET_KEY }}
+        run: python scripts/sync/update_plays.py
+
       - name: Trigger Cloudflare Pages rebuild
-        if: success()
+        if: always() && steps.deps.outcome == 'success'
         env:
           CLOUDFLARE_DEPLOY_HOOK: ${{ secrets.CLOUDFLARE_DEPLOY_HOOK }}
         run: |
@@ -63,5 +71,11 @@ jobs:
             echo "CLOUDFLARE_DEPLOY_HOOK not set; skipping site rebuild."
             exit 0
           fi
-          curl -fsS -X POST "$CLOUDFLARE_DEPLOY_HOOK" > /dev/null
+          # Clean pasted value: strip whitespace, CR/LF and wrapping quotes.
+          HOOK="$(printf '%s' "$CLOUDFLARE_DEPLOY_HOOK" | tr -d '[:space:]' | sed -e 's/^["'"'"']//' -e 's/["'"'"']$//')"
+          case "$HOOK" in
+            https://*) ;;
+            *) echo "::warning title=Deploy hook::CLOUDFLARE_DEPLOY_HOOK must start with https:// (re-paste just the URL)."; exit 0 ;;
+          esac
+          curl -fsS -X POST "$HOOK" > /dev/null
           echo "Cloudflare Pages rebuild triggered."
