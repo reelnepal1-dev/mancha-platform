@@ -244,7 +244,7 @@
    "venue": "Mandala Theatre",
    "start_date": "2026-11-27",
    "end_date": "2026-12-13",
-   "show_times": "5:00 PM daily except Monday",
+   "show_times": "5:00 PM daily except Monday; extra 1:00 PM show on Saturday",
    "duration_minutes": 80,
    "director": "Ram Bhajan Kamat, Pushparaj Awasthi",
    "playwright": "Mahendra Malangia",
@@ -436,21 +436,16 @@
    "venue": "Mandala Theatre",
    "start_date": "2026-12-11",
    "end_date": "2026-12-13",
-   "show_times": "4:00 PM, Mandala Studio",
+   "show_times": "4:00 PM, Mandala Studio; extra 12:00 PM show on Saturday Dec 12",
    "duration_minutes": 55,
    "synopsis": "An unscripted, Armando-style improv show by artists with intellectual disabilities, where the audience's suggestions shape each performance.",
    "poster_url": "https://bookings.mandalatheatre.com/show-images/eWwmH0gUx5n3wCtsajSjBp90KzAHEmAz59jCXOdW.jpg",
    "booking_url": "https://bookings.mandalatheatre.com/view-drama/naurangi-danphe",
-   "tiers": [
-    {
-     "tier_name": "General",
-     "price_npr": 500,
-     "description": "Mandala Theatre booking site"
-    }
-   ],
+   "tiers": [],
    "sources": [
     "https://bookings.mandalatheatre.com/view-drama/naurangi-danphe"
-   ]
+   ],
+   "_note": "Mandala shows prices only after login; previous General Rs 500 could not be verified, removed 2026-12-05."
   },
   {
    "title": "Yogmaya",
@@ -564,6 +559,61 @@
    "sources": [
     "https://www.birtajyoti.com/news/2026/10/31/822.html",
     "https://www.shabdapatra.com/news/2026/10/31/14903.html"
+   ]
+  },
+  {
+   "title": "Main Tainu Phir Milangi | Main Madhubala",
+   "venue": "Shilpee Theatre",
+   "start_date": "2026-12-26",
+   "end_date": "2026-12-26",
+   "show_times": "1:00 PM and 5:00 PM (gates 12:30 PM and 4:30 PM)",
+   "director": "Ranjan Giri",
+   "synopsis": "Two intimate pieces in one sitting: a theatrical portrait of Punjabi poet Amrita Pritam, and a solo play about the woman behind Indian film star Madhubala's famous smile.",
+   "poster_url": "https://media.thuprai.com/__sized__/event/dramads_wgxV7Zu-thumbnail-960x480-70.jpg",
+   "booking_url": "https://thuprai.com/event/main-tainu-phir-milangi-main-madhubala/",
+   "tiers": [
+    {
+     "tier_name": "Premium",
+     "price_npr": 1000,
+     "description": "Pick seats on Thuprai",
+     "sort_order": 0
+    },
+    {
+     "tier_name": "Regular",
+     "price_npr": 500,
+     "description": "Pick seats on Thuprai",
+     "sort_order": 1
+    }
+   ],
+   "sources": [
+    "https://thuprai.com/event/main-tainu-phir-milangi-main-madhubala/"
+   ]
+  },
+  {
+   "title": "Planet Earth 1.3",
+   "venue": "Shilpee Theatre",
+   "start_date": "2027-04-02",
+   "end_date": "2027-04-03",
+   "show_times": "Fri Apr 2: 5:15 PM; Sat Apr 3: 1:00 PM and 5:15 PM (gates close 5:10 PM)",
+   "synopsis": "A Japanese play set in a small harbour town three years after a meteorite disaster, where a mysterious white object in the harbour stirs up the townspeople's memories and questions about life on Earth.",
+   "poster_url": "https://media.thuprai.com/__sized__/event/ohkamishownen-thumbnail-960x480-70.jpg",
+   "booking_url": "https://thuprai.com/event/planet-earth-13/",
+   "tiers": [
+    {
+     "tier_name": "Premium",
+     "price_npr": 1000,
+     "description": "Pick seats on Thuprai",
+     "sort_order": 0
+    },
+    {
+     "tier_name": "Regular",
+     "price_npr": 500,
+     "description": "Pick seats on Thuprai",
+     "sort_order": 1
+    }
+   ],
+   "sources": [
+    "https://thuprai.com/event/planet-earth-13/"
    ]
   }
  ]
