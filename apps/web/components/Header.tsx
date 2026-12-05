@@ -54,7 +54,7 @@ export function Header() {
       </header>
 
       {/* App-style bottom bar on phones */}
-      <nav className="glass fixed inset-x-3 bottom-3 z-40 flex justify-around rounded-2xl px-2 py-1.5 shadow-2xl shadow-black/60 md:hidden">
+      <nav className="glass fixed inset-x-3 bottom-3 !bg-bg/85 z-40 flex justify-around rounded-2xl px-2 py-1.5 shadow-2xl shadow-black/60 md:hidden">
         {NAV.map((n) => {
           const on = isActive(path, n.href);
           return (

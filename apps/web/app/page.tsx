@@ -32,7 +32,7 @@ export default async function Home() {
   const featured = [...running, ...(running.length < 3 ? soon : [])].slice(0, 5);
   const cities = new Set([...live.map((p) => p.venue?.city), ...events.map((e) => e.venue?.city)].filter(Boolean));
   const tiles = [
-    { href: "/stage/", emoji: "🎭", label: "Plays", sub: `${live.length} on stage`, tone: "from-violet/40" },
+    { href: "/stage/", emoji: "🎭", label: "Plays", sub: live.length ? `${live.length} on stage` : "theatre near you", tone: "from-violet/40" },
     { href: "/events/", emoji: "🎤", label: "Gigs & fests", sub: "concerts, lit fests", tone: "from-ticket/40" },
     { href: "/events/galleries/", emoji: "🖼️", label: "Art", sub: "galleries & shows", tone: "from-sunset/40" },
     { href: "/stage/learn/", emoji: "✨", label: "Learn acting", sub: "classes & courses", tone: "from-primary/30" },
@@ -43,10 +43,12 @@ export default async function Home() {
       <NowShowingBanner plays={featured} />
 
       <section className="animate-rise relative space-y-6">
+        {cities.size > 0 && (
         <span className="glass inline-flex items-center gap-2 rounded-full px-3 py-1 text-xs text-muted">
           <span className="h-2 w-2 animate-pulse rounded-full bg-primary" />
           Live in {cities.size} cities across Nepal
         </span>
+        )}
         <h1 className="max-w-3xl text-4xl font-bold leading-[0.95] tracking-tighter text-text sm:text-6xl">
           What&apos;s on in Nepal <span className="text-gradient">tonight.</span>
         </h1>
