@@ -99,12 +99,12 @@ export default async function MoviePage({ params }: PageProps<"/movies/[id]">) {
       )}
 
       <div className={`flex flex-col gap-6 sm:flex-row ${movie.backdrop_url ? "-mt-32 relative" : ""}`}>
-        <div className="w-40 shrink-0 overflow-hidden rounded-xl ring-1 ring-line sm:w-56">
+        <div className="w-40 shrink-0 overflow-hidden rounded-xl ring-1 ring-white/10 sm:w-56">
           <Poster src={movie.poster_url} alt={`${movie.title} poster`} />
         </div>
         <div className="flex-1 space-y-4">
           <div>
-            <span className="rounded-full bg-card px-2.5 py-0.5 text-xs text-primary ring-1 ring-line">
+            <span className="rounded-full bg-card px-2.5 py-0.5 text-xs text-primary ring-1 ring-white/10">
               {STATUS_LABEL[movie.status] ?? movie.status}
             </span>
             <h1 className="mt-2 text-3xl font-bold text-text sm:text-4xl">{movie.title}</h1>
@@ -151,7 +151,7 @@ export default async function MoviePage({ params }: PageProps<"/movies/[id]">) {
                 href={movie.trailer_url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center rounded-lg px-5 py-2.5 text-sm font-semibold text-text ring-1 ring-line hover:ring-primary"
+                className="inline-flex items-center rounded-lg px-5 py-2.5 text-sm font-semibold text-text ring-1 ring-white/10 hover:ring-primary"
               >
                 ▶ Watch Trailer
               </a>
@@ -162,7 +162,7 @@ export default async function MoviePage({ params }: PageProps<"/movies/[id]">) {
 
       {movie.synopsis && (
         <section className="space-y-2">
-          <h2 className="text-xl font-bold text-text">Synopsis</h2>
+          <h2 className="text-2xl font-bold text-text">Synopsis</h2>
           <p className="max-w-3xl leading-7 text-muted">{movie.synopsis}</p>
           <p className="text-xs text-muted/70">Spoiler-free.</p>
         </section>

@@ -35,7 +35,7 @@ export function StageBrowser({ plays }: { plays: Play[] }) {
     .sort((a, b) => (a.t.daysToOpen ?? 1e9) - (b.t.daysToOpen ?? 1e9));
 
   const grid = (list: typeof withTiming) => (
-    <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-5">
+    <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 lg:grid-cols-4">
       {list.map(({ p }) => (
         <PlayCard key={p.id} play={p} />
       ))}
@@ -46,17 +46,17 @@ export function StageBrowser({ plays }: { plays: Play[] }) {
     <>
       <CityChips cities={cities} value={activeCity} onChange={pickCity} />
       {running.length + upcoming.length === 0 && (
-        <p className="rounded-xl bg-card p-6 text-sm text-muted ring-1 ring-line">No plays on stage right now. Check back soon.</p>
+        <p className="glass rounded-2xl p-6 text-sm text-muted">No plays on stage right now. Check back soon.</p>
       )}
       {running.length > 0 && (
         <section className="space-y-4">
-          <h2 className="text-xl font-bold text-text">Now Showing</h2>
+          <h2 className="text-2xl font-bold text-text">Now Showing</h2>
           {grid(running)}
         </section>
       )}
       {upcoming.length > 0 && (
         <section className="space-y-4">
-          <h2 className="text-xl font-bold text-text">Opening Soon</h2>
+          <h2 className="text-2xl font-bold text-text">Opening Soon</h2>
           {grid(upcoming)}
         </section>
       )}

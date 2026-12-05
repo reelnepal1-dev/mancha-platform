@@ -3,16 +3,16 @@
 export function CityChips({ cities, value, onChange }: { cities: string[]; value: string; onChange: (c: string) => void }) {
   if (cities.length < 2) return null;
   return (
-    <div className="flex flex-wrap gap-2">
+    <div className="no-scrollbar -mx-4 flex gap-2 overflow-x-auto px-4 pb-1">
       {["All", ...cities].map((c) => (
         <button
           key={c}
           onClick={() => onChange(c)}
-          className={`rounded-full px-3 py-1.5 text-sm ring-1 transition ${
-            value === c ? "bg-primary text-bg ring-primary" : "bg-card text-muted ring-line hover:text-text"
+          className={`shrink-0 rounded-full px-4 py-2 text-sm font-medium transition active:scale-95 ${
+            value === c ? "bg-primary text-bg shadow-lg shadow-primary/20" : "glass text-muted hover:text-text"
           }`}
         >
-          {c}
+          {c === "All" ? "📍 All cities" : c}
         </button>
       ))}
     </div>

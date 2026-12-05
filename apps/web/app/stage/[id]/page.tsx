@@ -62,7 +62,7 @@ export default async function PlayPage({ params }: PageProps<"/stage/[id]">) {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
 
       <div className="flex flex-col gap-6 sm:flex-row">
-        <div className="w-40 shrink-0 overflow-hidden rounded-xl ring-1 ring-line sm:w-56">
+        <div className="w-40 shrink-0 overflow-hidden rounded-xl ring-1 ring-white/10 sm:w-56">
           <Poster src={play.poster_url} alt={`${play.title} poster`} />
         </div>
         <div className="flex-1 space-y-4">
@@ -105,11 +105,11 @@ export default async function PlayPage({ params }: PageProps<"/stage/[id]">) {
       </div>
 
       <section className="space-y-3">
-        <h2 className="text-xl font-bold text-text">Ticket prices</h2>
+        <h2 className="text-2xl font-bold text-text">Ticket prices</h2>
         {tiers.length === 0 ? (
           <p className="text-sm text-muted">Pricing not announced yet.</p>
         ) : (
-          <div className="overflow-hidden rounded-xl ring-1 ring-line">
+          <div className="overflow-hidden rounded-xl ring-1 ring-white/10">
             <table className="w-full text-left text-sm">
               <thead className="bg-card text-xs uppercase tracking-wide text-muted">
                 <tr>
@@ -134,17 +134,17 @@ export default async function PlayPage({ params }: PageProps<"/stage/[id]">) {
 
       {play.synopsis && (
         <section className="space-y-2">
-          <h2 className="text-xl font-bold text-text">About the play</h2>
+          <h2 className="text-2xl font-bold text-text">About the play</h2>
           <p className="max-w-3xl leading-7 text-muted">{play.synopsis}</p>
         </section>
       )}
 
       {crew.length > 0 && (
         <section className="space-y-3">
-          <h2 className="text-xl font-bold text-text">Crew</h2>
+          <h2 className="text-2xl font-bold text-text">Crew</h2>
           <dl className="grid gap-x-6 gap-y-3 text-sm sm:grid-cols-2 lg:grid-cols-3">
             {crew.map((c) => (
-              <div key={`${c.name}-${c.role ?? ""}`} className="rounded-lg bg-card px-3 py-2 ring-1 ring-line">
+              <div key={`${c.name}-${c.role ?? ""}`} className="rounded-lg bg-card px-3 py-2 ring-1 ring-white/10">
                 <dt className="text-xs uppercase tracking-wide text-muted">{c.role ?? "Crew"}</dt>
                 <dd className="font-medium text-text">{c.name}</dd>
               </div>
@@ -155,10 +155,10 @@ export default async function PlayPage({ params }: PageProps<"/stage/[id]">) {
 
       {cast.length > 0 && (
         <section className="space-y-3">
-          <h2 className="text-xl font-bold text-text">Cast</h2>
+          <h2 className="text-2xl font-bold text-text">Cast</h2>
           <ul className="flex flex-wrap gap-2">
             {cast.map((c) => (
-              <li key={`${c.name}-${c.role ?? ""}`} className="rounded-lg bg-card px-3 py-2 text-sm ring-1 ring-line">
+              <li key={`${c.name}-${c.role ?? ""}`} className="rounded-lg bg-card px-3 py-2 text-sm ring-1 ring-white/10">
                 <span className="font-medium text-text">{c.name}</span>
                 {c.role && <span className="text-muted"> as {c.role}</span>}
               </li>

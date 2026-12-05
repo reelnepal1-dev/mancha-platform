@@ -1,34 +1,54 @@
 import type { Metadata, Viewport } from "next";
+import { Inter, Space_Grotesk } from "next/font/google";
+import Link from "next/link";
 
 import { Header } from "@/components/Header";
 import { SITE_URL } from "@/lib/format";
 
 import "./globals.css";
 
+const inter = Inter({ subsets: ["latin"], variable: "--font-inter", display: "swap" });
+const grotesk = Space_Grotesk({ subsets: ["latin"], variable: "--font-grotesk", display: "swap" });
+
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: "Mancha (मञ्च) — Movies, Theatre & Events in Nepal",
+    default: "Mancha (मञ्च) — Theatre, Concerts & Events in Nepal",
     template: "%s | Mancha",
   },
   description:
-    "Discover what's showing in Nepal: movies now in cinemas, live theatre plays, concerts and festivals — with spoiler-free synopses, community ratings, and ticket links.",
-  keywords: ["Nepal movies", "Nepali films", "Kathmandu theatre", "Nepal events", "concerts Kathmandu", "box office Nepal"],
+    "Discover what's on in Nepal: live theatre, concerts, exhibitions, expos and festivals — with spoiler-free synopses, prices in NPR and ticket links.",
+  keywords: ["Kathmandu theatre", "Nepali natak", "Nepal events", "concerts Kathmandu", "art exhibition Kathmandu", "acting classes Nepal"],
   openGraph: { type: "website", siteName: "Mancha", locale: "en_NP" },
   twitter: { card: "summary_large_image" },
   alternates: { canonical: "/" },
 };
 
-export const viewport: Viewport = { themeColor: "#0D1117", colorScheme: "dark" };
+export const viewport: Viewport = { themeColor: "#07070A", colorScheme: "dark" };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className="h-full antialiased">
-      <body className="flex min-h-full flex-col bg-bg font-sans text-text">
+    <html lang="en" className={`h-full antialiased ${inter.variable} ${grotesk.variable}`}>
+      <body className="relative flex min-h-full flex-col overflow-x-hidden bg-bg font-sans text-text">
+        {/* ambient glow */}
+        <div aria-hidden className="pointer-events-none fixed inset-0 -z-10 overflow-hidden">
+          <div className="animate-drift absolute -left-40 -top-40 h-[28rem] w-[28rem] rounded-full bg-violet/25 blur-[120px]" />
+          <div className="animate-drift absolute -right-32 top-1/3 h-[24rem] w-[24rem] rounded-full bg-ticket/15 blur-[120px] [animation-delay:-6s]" />
+          <div className="animate-drift absolute bottom-0 left-1/3 h-[20rem] w-[20rem] rounded-full bg-primary/10 blur-[120px] [animation-delay:-12s]" />
+        </div>
         <Header />
-        <main className="mx-auto w-full max-w-6xl flex-1 px-4 py-8">{children}</main>
-        <footer className="border-t border-line py-6 text-center text-xs text-muted">
-          Mancha (मञ्च) · Nepal&apos;s entertainment hub · Movie data from TMDB &amp; OMDb
+        <main className="mx-auto w-full max-w-6xl flex-1 px-4 pb-28 pt-8 md:pb-12">{children}</main>
+        <footer className="mx-auto mb-24 w-full max-w-6xl px-4 md:mb-6">
+          <div className="glass flex flex-col items-center justify-between gap-3 rounded-2xl px-5 py-4 text-xs text-muted sm:flex-row">
+            <span>
+              <span className="font-display font-bold text-text">mancha</span> · मञ्च · what&apos;s on in Nepal
+            </span>
+            <span className="flex gap-4">
+              <Link href="/stage/theatres/" className="hover:text-text">Theatres</Link>
+              <Link href="/events/galleries/" className="hover:text-text">Galleries</Link>
+              <Link href="/stage/learn/" className="hover:text-text">Learn acting</Link>
+            </span>
+          </div>
         </footer>
       </body>
     </html>

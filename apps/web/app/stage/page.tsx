@@ -16,13 +16,13 @@ export default async function StagePage() {
   return (
     <div className="space-y-10">
       <div>
-        <h1 className="text-3xl font-bold text-text">Stage</h1>
+        <h1 className="text-4xl font-bold tracking-tight text-text sm:text-5xl">Stage</h1>
         <p className="mt-1 text-muted">Live theatre across Nepal.</p>
         <div className="mt-3 flex flex-wrap gap-2 text-sm">
-          <Link href="/stage/theatres/" className="rounded-full bg-card px-3 py-1.5 text-text ring-1 ring-line hover:ring-primary">
+          <Link href="/stage/theatres/" className="glass rounded-full px-4 py-2 font-medium text-text transition hover:bg-white/10">
             Theatres by city →
           </Link>
-          <Link href="/stage/learn/" className="rounded-full bg-card px-3 py-1.5 text-text ring-1 ring-line hover:ring-primary">
+          <Link href="/stage/learn/" className="glass rounded-full px-4 py-2 font-medium text-text transition hover:bg-white/10">
             Learn acting →
           </Link>
         </div>

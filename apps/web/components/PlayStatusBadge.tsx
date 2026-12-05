@@ -7,10 +7,10 @@ import { playTiming, type PlayTiming } from "@/lib/playStatus";
 type Props = { start_date: string | null; end_date: string | null; status?: string; className?: string };
 
 const TONE: Record<PlayTiming["phase"], string> = {
-  running: "bg-primary/15 text-primary ring-primary/40",
-  upcoming: "bg-card text-text ring-line",
-  ended: "bg-card text-muted ring-line",
-  cancelled: "bg-ticket/15 text-ticket ring-ticket/40",
+  running: "bg-primary text-bg ring-primary",
+  upcoming: "bg-black/60 text-white ring-white/20 backdrop-blur",
+  ended: "bg-black/60 text-muted ring-white/10 backdrop-blur",
+  cancelled: "bg-ticket text-white ring-ticket",
 };
 
 export function PlayStatusBadge({ start_date, end_date, status, className = "" }: Props) {
@@ -20,8 +20,8 @@ export function PlayStatusBadge({ start_date, end_date, status, className = "" }
   const urgent = t.phase === "running" && t.daysToClose != null && t.daysToClose <= 3;
   return (
     <span
-      className={`inline-block rounded-full px-2.5 py-0.5 text-xs font-semibold ring-1 ${
-        urgent ? "bg-ticket/15 text-ticket ring-ticket/40" : TONE[t.phase]
+      className={`inline-block rounded-full px-2.5 py-0.5 text-[11px] font-bold ring-1 ${
+        urgent ? "bg-ticket text-white ring-ticket animate-pulse" : TONE[t.phase]
       } ${className}`}
     >
       {t.label}

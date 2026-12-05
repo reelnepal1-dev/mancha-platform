@@ -26,10 +26,10 @@ export default function GalleriesPage() {
       </div>
       {cities.map((city) => (
         <section key={city} className="space-y-3">
-          <h2 className="text-xl font-bold text-text">{city}</h2>
+          <h2 className="text-2xl font-bold text-text">{city}</h2>
           <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
             {galleries.filter((g) => g.city === city).map((g) => (
-              <div key={g.name} className="space-y-1 rounded-xl bg-card p-4 ring-1 ring-line">
+              <div key={g.name} className="space-y-1 rounded-2xl bg-card p-4 ring-1 ring-white/10">
                 <h3 className="font-semibold text-text">{g.name}</h3>
                 {g.address && <p className="text-sm text-muted">{g.address}</p>}
                 {g.hours && <p className="text-sm text-text">{g.hours}</p>}

@@ -53,20 +53,20 @@ export default function LearnPage() {
         return (
           <section key={g.key} className="space-y-3">
             <div>
-              <h2 className="text-xl font-bold text-text">{g.title}</h2>
+              <h2 className="text-2xl font-bold text-text">{g.title}</h2>
               <p className="text-sm text-muted">{g.note}</p>
             </div>
             <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
               {list.map((c) => (
-                <article key={c.name + c.provider} className="flex flex-col overflow-hidden rounded-xl bg-card ring-1 ring-line">
+                <article key={c.name + c.provider} className="flex flex-col overflow-hidden rounded-2xl bg-card ring-1 ring-white/10">
                   {c.image_url && (
                     // eslint-disable-next-line @next/next/no-img-element
                     <img src={c.image_url} alt={c.name} loading="lazy" className="h-36 w-full object-cover" />
                   )}
                   <div className="flex flex-1 flex-col gap-2 p-4">
                     <div className="flex flex-wrap gap-1.5 text-xs">
-                      {c.type && <span className="rounded-full bg-bg px-2 py-0.5 text-primary ring-1 ring-line">{c.type}</span>}
-                      <span className="rounded-full bg-bg px-2 py-0.5 text-muted ring-1 ring-line">{c.city}</span>
+                      {c.type && <span className="rounded-full bg-bg px-2 py-0.5 text-primary ring-1 ring-white/10">{c.type}</span>}
+                      <span className="rounded-full bg-bg px-2 py-0.5 text-muted ring-1 ring-white/10">{c.city}</span>
                     </div>
                     <h3 className="font-semibold text-text">{c.name}</h3>
                     <p className="text-sm text-muted">{c.provider}</p>

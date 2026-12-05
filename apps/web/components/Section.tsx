@@ -1,19 +1,22 @@
 import Link from "next/link";
 
-type Props = { title: string; href?: string; children: React.ReactNode; empty?: boolean; emptyText?: string };
+type Props = { title: string; kicker?: string; href?: string; children: React.ReactNode; empty?: boolean; emptyText?: string };
 
-export function Section({ title, href, children, empty, emptyText = "Nothing listed yet. Check back soon." }: Props) {
+export function Section({ title, kicker, href, children, empty, emptyText = "Nothing listed yet. Check back soon." }: Props) {
   return (
-    <section className="space-y-4">
-      <div className="flex items-end justify-between">
-        <h2 className="text-xl font-bold text-text">{title}</h2>
+    <section className="animate-rise space-y-4">
+      <div className="flex items-end justify-between gap-4">
+        <div>
+          {kicker && <p className="text-xs font-semibold uppercase tracking-[0.2em] text-primary">{kicker}</p>}
+          <h2 className="text-2xl font-bold text-text sm:text-3xl">{title}</h2>
+        </div>
         {href && (
-          <Link href={href} className="text-sm text-primary hover:underline">
+          <Link href={href} className="glass shrink-0 rounded-full px-3.5 py-1.5 text-sm text-text transition hover:bg-white/10">
             See all →
           </Link>
         )}
       </div>
-      {empty ? <p className="rounded-xl bg-card p-6 text-sm text-muted ring-1 ring-line">{emptyText}</p> : children}
+      {empty ? <p className="glass rounded-2xl p-6 text-sm text-muted">{emptyText}</p> : children}
     </section>
   );
 }

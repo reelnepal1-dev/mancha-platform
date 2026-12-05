@@ -1,21 +1,75 @@
 @import "tailwindcss";
 
-@theme {
-  --color-bg: #0d1117;
-  --color-card: #161b22;
-  --color-primary: #2a9d8f;
-  --color-ticket: #e76f51;
-  --color-text: #f8f9fa;
-  --color-muted: #94a3b8;
-  --color-line: #30363d;
-  --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans Devanagari", sans-serif;
+@theme inline {
+  --color-bg: #07070a;
+  --color-card: #111116;
+  --color-primary: #c6f432;
+  --color-ticket: #ff4d8d;
+  --color-violet: #7c5cff;
+  --color-sunset: #ff9f43;
+  --color-text: #f5f5f7;
+  --color-muted: #a1a1aa;
+  --color-line: #24242c;
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, "Noto Sans Devanagari", sans-serif;
+  --font-display: var(--font-grotesk), var(--font-inter), ui-sans-serif, system-ui, sans-serif;
 }
 
 html {
   color-scheme: dark;
+  scroll-behavior: smooth;
 }
 
 body {
   background: var(--color-bg);
   color: var(--color-text);
+}
+
+h1, h2, h3 {
+  font-family: var(--font-display);
+  letter-spacing: -0.02em;
+}
+
+::selection {
+  background: var(--color-primary);
+  color: var(--color-bg);
+}
+
+@utility glass {
+  background: color-mix(in oklab, white 4%, transparent);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid color-mix(in oklab, white 9%, transparent);
+}
+
+@utility text-gradient {
+  background: linear-gradient(100deg, var(--color-violet), var(--color-ticket) 50%, var(--color-sunset));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+@utility bg-brand {
+  background: linear-gradient(120deg, var(--color-violet), var(--color-ticket) 55%, var(--color-sunset));
+}
+
+@utility no-scrollbar {
+  scrollbar-width: none;
+  &::-webkit-scrollbar { display: none; }
+}
+
+@keyframes drift {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  50% { transform: translate(40px, 30px) scale(1.1); }
+}
+
+@keyframes rise {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: none; }
+}
+
+.animate-drift { animation: drift 18s ease-in-out infinite; }
+.animate-rise { animation: rise 0.6s cubic-bezier(.2,.7,.2,1) both; }
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-drift, .animate-rise { animation: none; }
 }

@@ -46,13 +46,13 @@ export function EventsBrowser({ events }: { events: EventItem[] }) {
     <div className="space-y-4">
       <CityChips cities={cities} value={activeCity} onChange={pickCity} />
       {kinds.length > 1 && (
-        <div className="flex flex-wrap gap-2">
+        <div className="no-scrollbar -mx-4 flex gap-2 overflow-x-auto px-4 pb-1">
           {["all", ...kinds].map((k) => (
             <button
               key={k}
               onClick={() => setKind(k)}
-              className={`rounded-full px-3 py-1 text-xs font-semibold uppercase tracking-wide ring-1 transition ${
-                activeKind === k ? "bg-ticket text-bg ring-ticket" : "bg-card text-muted ring-line hover:text-text"
+              className={`shrink-0 rounded-full px-3.5 py-1.5 text-xs font-semibold uppercase tracking-wide ring-1 transition active:scale-95 ${
+                activeKind === k ? "bg-brand text-white ring-transparent" : "bg-white/5 text-muted ring-white/10 hover:text-text"
               }`}
             >
               {k === "all" ? "Everything" : (EVENT_CATEGORY_LABEL[k] ?? k)}
@@ -61,7 +61,7 @@ export function EventsBrowser({ events }: { events: EventItem[] }) {
         </div>
       )}
       {list.length === 0 ? (
-        <p className="rounded-xl bg-card p-6 text-sm text-muted ring-1 ring-line">Nothing listed here yet.</p>
+        <p className="glass rounded-2xl p-6 text-sm text-muted">Nothing listed here yet.</p>
       ) : (
         <div className="grid gap-4 md:grid-cols-2">
           {list.map((e) => (

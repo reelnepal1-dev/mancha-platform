@@ -52,9 +52,9 @@ export function MovieBrowser({ movies }: { movies: Movie[] }) {
       </div>
 
       {filtered.length === 0 ? (
-        <p className="rounded-xl bg-card p-6 text-sm text-muted ring-1 ring-line">No movies match these filters.</p>
+        <p className="glass rounded-2xl p-6 text-sm text-muted">No movies match these filters.</p>
       ) : (
-        <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-5">
+        <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 lg:grid-cols-4">
           {filtered.map((m) => (
             <MovieCard key={m.id} movie={m} />
           ))}

@@ -13,17 +13,26 @@ export function PlayCard({ play }: { play: Play }) {
   return (
     <Link
       href={`/stage/${play.id}/`}
-      className="group overflow-hidden rounded-xl bg-card ring-1 ring-line transition hover:ring-primary"
+      className="group relative block overflow-hidden rounded-3xl bg-card ring-1 ring-white/10 transition duration-300 hover:-translate-y-1 hover:shadow-2xl hover:shadow-violet/20 hover:ring-white/25"
     >
-      <Poster src={play.poster_url} alt={`${play.title} poster`} />
-      <div className="space-y-0.5 p-3">
-        <PlayStatusBadge start_date={play.start_date} end_date={play.end_date} status={play.status} className="mb-1" />
-        <h3 className="line-clamp-1 font-semibold text-text group-hover:text-primary">{play.title}</h3>
-        <p className="line-clamp-1 text-xs text-muted">{play.venue?.name ?? "Venue TBA"}</p>
-        <p className="text-xs text-muted">
-          {play.start_date ? `${formatDate(play.start_date)}${play.end_date ? ` – ${formatDate(play.end_date)}` : ""}` : "Dates TBA"}
-        </p>
-        {minPrice != null && <p className="pt-1 text-xs font-semibold text-primary">From {npr(minPrice)}</p>}
+      <div className="relative overflow-hidden">
+        <Poster src={play.poster_url} alt={`${play.title} poster`} />
+        <div className="absolute inset-x-0 bottom-0 h-2/3 bg-gradient-to-t from-black/95 via-black/50 to-transparent" />
+        <div className="absolute left-2.5 top-2.5">
+          <PlayStatusBadge start_date={play.start_date} end_date={play.end_date} status={play.status} />
+        </div>
+        {minPrice != null && (
+          <span className="absolute right-2.5 top-2.5 rounded-full bg-black/60 px-2.5 py-0.5 text-[11px] font-bold text-primary backdrop-blur">
+            {npr(minPrice)}
+          </span>
+        )}
+        <div className="absolute inset-x-0 bottom-0 space-y-0.5 p-3">
+          <h3 className="line-clamp-2 text-base font-bold leading-tight text-white">{play.title}</h3>
+          <p className="line-clamp-1 text-xs text-white/70">{play.venue?.name ?? "Venue TBA"}</p>
+          <p className="text-[11px] text-white/50">
+            {play.start_date ? `${formatDate(play.start_date)}${play.end_date ? ` – ${formatDate(play.end_date)}` : ""}` : "Dates TBA"}
+          </p>
+        </div>
       </div>
     </Link>
   );

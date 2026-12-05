@@ -54,13 +54,13 @@ export function Reviews({ kind, id, initial }: Props) {
       </div>
 
       {list.length === 0 ? (
-        <p className="rounded-xl bg-card p-6 text-sm text-muted ring-1 ring-line">
+        <p className="glass rounded-2xl p-6 text-sm text-muted">
           {tab === "post" ? "No audience reviews yet. Be the first on the Mancha app." : "No hype ratings yet."}
         </p>
       ) : (
         <ul className="space-y-3">
           {list.map((r) => (
-            <li key={r.id} className="space-y-2 rounded-xl bg-card p-4 ring-1 ring-line">
+            <li key={r.id} className="space-y-2 rounded-2xl bg-card p-4 ring-1 ring-white/10">
               <div className="flex items-center justify-between gap-3">
                 <span className="text-sm font-semibold text-text">
                   {r.profiles?.display_name || r.profiles?.username || "Mancha member"}

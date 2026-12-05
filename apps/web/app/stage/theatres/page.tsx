@@ -29,12 +29,12 @@ export default async function TheatresPage() {
       </div>
       {cities.map((city) => (
         <section key={city} className="space-y-3">
-          <h2 className="text-xl font-bold text-text">{city}</h2>
+          <h2 className="text-2xl font-bold text-text">{city}</h2>
           <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
             {byCity.get(city)!.map((t) => {
               const on = plays.filter((p) => p.venue?.id === t.id);
               return (
-                <div key={t.id} className="space-y-2 rounded-xl bg-card p-4 ring-1 ring-line">
+                <div key={t.id} className="space-y-2 rounded-2xl bg-card p-4 ring-1 ring-white/10">
                   <div>
                     <h3 className="font-semibold text-text">{t.name}</h3>
                     {t.name_ne && <p className="text-sm text-muted">{t.name_ne}</p>}

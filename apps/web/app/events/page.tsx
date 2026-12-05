@@ -42,10 +42,10 @@ export default async function EventsPage() {
     <div className="space-y-6">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <div>
-        <h1 className="text-3xl font-bold text-text">Events</h1>
+        <h1 className="text-4xl font-bold tracking-tight text-text sm:text-5xl">Events</h1>
         <p className="mt-1 text-muted">Concerts, exhibitions, expos and festivals across Nepal.</p>
         <div className="mt-3 flex flex-wrap gap-2 text-sm">
-          <Link href="/events/galleries/" className="rounded-full bg-card px-3 py-1.5 text-text ring-1 ring-line hover:ring-primary">
+          <Link href="/events/galleries/" className="glass rounded-full px-4 py-2 font-medium text-text transition hover:bg-white/10">
             Art galleries & museums →
           </Link>
         </div>
