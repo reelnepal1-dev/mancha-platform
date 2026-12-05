@@ -32,9 +32,16 @@ export function Submissions({ log }: { log: (a: string, e: string, id?: string) 
 
   const approve = async (s: Sub) => {
     const c = sb()!;
-    const venue_id = await findVenue(s.venue as string, s.city as string);
+    const isBook = s.kind === "book";
+    const venue_id = isBook ? null : await findVenue(s.venue as string, s.city as string);
     let res;
-    if (s.kind === "play") {
+    if (isBook) {
+      res = await c
+        .from("books")
+        .insert({ title: s.title, author: s.author, publisher: s.publisher, isbn: s.isbn, language: (s.book_language as string) || "ne", genres: s.genre ? [s.genre] : [], description: s.details, cover_url: s.poster_url, price_npr: s.price_npr, is_published: false, stock: 0 })
+        .select("id")
+        .single();
+    } else if (s.kind === "play") {
       res = await c
         .from("plays")
         .insert({ title: s.title, theatre_group: s.organizer, synopsis: s.details, venue_id, start_date: s.start_date, end_date: s.end_date, show_times: s.show_times, poster_url: s.poster_url, booking_url: s.booking_url, is_published: false, managed_by: "admin" })
@@ -48,9 +55,9 @@ export function Submissions({ log }: { log: (a: string, e: string, id?: string) 
         .single();
     }
     if (res.error) return setMsg(res.error.message);
-    await c.from("submissions").update({ status: "approved", admin_note: `Draft ${s.kind === "play" ? "play" : "event"} ${res.data.id}` }).eq("id", s.id);
+    await c.from("submissions").update({ status: "approved", admin_note: `Draft ${isBook ? "book" : s.kind === "play" ? "play" : "event"} ${res.data.id}` }).eq("id", s.id);
     log("approve", "submissions", s.id);
-    setMsg(`Approved ✓ Draft created in ${s.kind === "play" ? "Plays" : "Events"} — open it, check details, switch Published on, then Publish.`);
+    setMsg(`Approved ✓ Draft created in ${isBook ? "Books" : s.kind === "play" ? "Plays" : "Events"} — open it, check details, switch Published on, then Publish.`);
     load();
   };
   const reject = async (s: Sub) => {
@@ -79,7 +86,7 @@ export function Submissions({ log }: { log: (a: string, e: string, id?: string) 
           </div>
           <h3 className="text-lg font-bold">{s.title}</h3>
           <p className="text-sm text-muted">
-            {[s.organizer, s.venue, s.city].filter(Boolean).join(" · ")}
+            {[s.author, s.publisher, s.organizer, s.venue, s.city, s.price_npr ? `Rs ${s.price_npr}` : null].filter(Boolean).join(" · ")}
             {s.start_date ? ` · ${s.start_date}${s.end_date ? ` → ${s.end_date}` : ""}` : ""}
             {s.show_times ? ` · ${s.show_times}` : ""}
             {s.price_text ? ` · ${s.price_text}` : ""}

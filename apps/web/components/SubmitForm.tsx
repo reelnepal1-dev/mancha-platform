@@ -1,19 +1,25 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
 import { sb } from "@/lib/supabaseBrowser";
 
 import { T, useLang } from "./i18n";
 import { Btn, Card, Field, inputCls } from "./admin/ui";
 
-const KINDS = ["play", "event", "course", "other"] as const;
+const KINDS = ["play", "event", "course", "book", "other"] as const;
+const NUM = ["price_npr", "pages"];
 
 export function SubmitForm() {
   const { t } = useLang();
   const [f, setF] = useState<Record<string, string | boolean>>({ kind: "play" });
   const [state, setState] = useState<"idle" | "busy" | "ok" | "err">("idle");
   const [err, setErr] = useState("");
+  useEffect(() => {
+    const k = new URLSearchParams(window.location.search).get("type");
+    if (k && (KINDS as readonly string[]).includes(k)) setF((x) => ({ ...x, kind: k }));
+  }, []);
+  const isBook = f.kind === "book";
   const set = (k: string, v: string | boolean) => setF((x) => ({ ...x, [k]: v }));
   const txt = (k: string, label: string, type = "text", wide = false) => (
     <Field label={label} wide={wide}>
@@ -31,6 +37,11 @@ export function SubmitForm() {
     );
 
   return (
+    <div className="space-y-6">
+      <div className="animate-rise">
+        <h1 className="text-4xl font-bold tracking-tight sm:text-5xl"><T k={isBook ? "submit.h1Book" : "submit.h1"} /></h1>
+        <p className="mt-1 text-muted"><T k={isBook ? "submit.subBook" : "submit.sub"} /></p>
+      </div>
     <form
       className="space-y-4"
       onSubmit={async (e) => {
@@ -40,7 +51,9 @@ export function SubmitForm() {
           return setState("err");
         }
         setState("busy");
-        const row = Object.fromEntries(Object.entries(f).map(([k, v]) => [k, v === "" ? null : v]));
+        const row = Object.fromEntries(
+          Object.entries(f).map(([k, v]) => [k, v === "" ? null : NUM.includes(k) ? parseInt(String(v).replace(/[^0-9]/g, ""), 10) || null : v]),
+        );
         const { error } = await sb()!.from("submissions").insert(row);
         if (error) {
           setErr(error.message);
@@ -58,17 +71,41 @@ export function SubmitForm() {
       </div>
       <Card>
         <div className="grid gap-4 sm:grid-cols-2">
-          {txt("title", t("submit.title") + " *", "text", true)}
-          {txt("organizer", t("submit.organizer"))}
-          {txt("venue", t("submit.venue"))}
-          {txt("city", t("submit.city"))}
-          {txt("show_times", t("submit.times"))}
-          {txt("start_date", t("submit.start"), "date")}
-          {txt("end_date", t("submit.end"), "date")}
-          {txt("price_text", t("submit.price"))}
-          {txt("booking_url", t("submit.booking"), "url")}
-          {txt("poster_url", t("submit.poster"), "url", true)}
-          <Field label={t("submit.details")} wide>
+          {isBook ? (
+            <>
+              {txt("title", t("submit.bookTitle") + " *", "text", true)}
+              {txt("author", t("submit.author"))}
+              {txt("publisher", t("submit.publisher"))}
+              <Field label={t("submit.bookLang")}>
+                <select className={inputCls} value={String(f.book_language ?? "")} onChange={(e) => set("book_language", e.target.value)}>
+                  <option value="">—</option>
+                  <option value="ne">नेपाली</option>
+                  <option value="en">English</option>
+                  <option value="both">नेपाली + English</option>
+                  <option value="other">Other</option>
+                </select>
+              </Field>
+              {txt("genre", t("submit.genre"))}
+              {txt("price_npr", t("submit.bookPrice"), "number")}
+              {txt("pages", t("submit.pages"), "number")}
+              {txt("isbn", t("submit.isbn"), "text", true)}
+              {txt("poster_url", t("submit.cover"), "url", true)}
+            </>
+          ) : (
+            <>
+              {txt("title", t("submit.title") + " *", "text", true)}
+              {txt("organizer", t("submit.organizer"))}
+              {txt("venue", t("submit.venue"))}
+              {txt("city", t("submit.city"))}
+              {txt("show_times", t("submit.times"))}
+              {txt("start_date", t("submit.start"), "date")}
+              {txt("end_date", t("submit.end"), "date")}
+              {txt("price_text", t("submit.price"))}
+              {txt("booking_url", t("submit.booking"), "url")}
+              {txt("poster_url", t("submit.poster"), "url", true)}
+            </>
+          )}
+          <Field label={t(isBook ? "submit.about" : "submit.details")} wide>
             <textarea rows={4} className={inputCls} value={String(f.details ?? "")} onChange={(e) => set("details", e.target.value)} />
           </Field>
           {txt("contact_name", t("submit.contactName"))}
@@ -79,7 +116,7 @@ export function SubmitForm() {
       <button type="button" onClick={() => set("wants_featured", !f.wants_featured)} className={`flex w-full items-center gap-3 rounded-2xl p-4 text-left ring-1 ${f.wants_featured ? "bg-brand/20 ring-ticket/50" : "glass"}`}>
         <span className="text-2xl">★</span>
         <span className="flex-1">
-          <span className="block font-semibold"><T k="submit.featured" /></span>
+          <span className="block font-semibold"><T k={isBook ? "submit.featuredBook" : "submit.featured"} /></span>
           <span className="block text-xs text-muted"><T k="submit.featuredSub" /></span>
         </span>
         <span className={`h-5 w-9 rounded-full p-0.5 ${f.wants_featured ? "bg-primary" : "bg-white/15"}`}>
@@ -91,5 +128,6 @@ export function SubmitForm() {
         {state === "busy" ? "…" : <T k="submit.send" />}
       </Btn>
     </form>
+    </div>
   );
 }

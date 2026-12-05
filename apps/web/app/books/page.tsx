@@ -28,7 +28,7 @@ export default async function BooksPage() {
             <span className="text-5xl">📚</span>
             <h2 className="text-3xl font-bold sm:text-4xl"><T k="books.soonTitle" /></h2>
             <p className="text-muted"><T k="books.soonSub" /></p>
-            <Link href="/submit/" className="inline-block rounded-full bg-brand px-5 py-2.5 text-sm font-bold text-white shadow-lg shadow-ticket/30">
+            <Link href="/submit/?type=book" className="inline-block rounded-full bg-brand px-5 py-2.5 text-sm font-bold text-white shadow-lg shadow-ticket/30">
               <T k="books.listBook" /> →
             </Link>
           </div>

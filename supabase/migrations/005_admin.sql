@@ -46,7 +46,7 @@ end $$;
 -- ---------- submissions (theatres / organisers list their show) ----------
 create table if not exists public.submissions (
   id             uuid primary key default gen_random_uuid(),
-  kind           text not null default 'play' check (kind in ('play','event','course','other')),
+  kind           text not null default 'play' check (kind in ('play','event','course','book','other')),
   title          text not null check (char_length(title) between 2 and 200),
   organizer      text,
   contact_name   text,
@@ -61,11 +61,26 @@ create table if not exists public.submissions (
   booking_url    text,
   poster_url     text,
   details        text check (char_length(details) <= 4000),
+  author         text,
+  publisher      text,
+  book_language  text,
+  genre          text,
+  price_npr      integer check (price_npr >= 0),
+  pages          integer check (pages > 0),
+  isbn           text,
   wants_featured boolean not null default false,
   status         text not null default 'pending' check (status in ('pending','approved','rejected')),
   admin_note     text,
   created_at     timestamptz not null default now()
 );
+alter table public.submissions
+  add column if not exists author text, add column if not exists publisher text,
+  add column if not exists book_language text, add column if not exists genre text,
+  add column if not exists price_npr integer, add column if not exists pages integer,
+  add column if not exists isbn text;
+alter table public.submissions drop constraint if exists submissions_kind_check;
+alter table public.submissions add constraint submissions_kind_check check (kind in ('play','event','course','book','other'));
+
 alter table public.submissions enable row level security;
 drop policy if exists "anyone can submit" on public.submissions;
 create policy "anyone can submit" on public.submissions for insert to anon, authenticated with check (status = 'pending');

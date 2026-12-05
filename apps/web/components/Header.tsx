@@ -56,7 +56,7 @@ export function Header() {
   return (
     <>
       <header className="sticky top-0 z-40 px-3 pt-3">
-        <div className="glass mx-auto flex max-w-6xl items-center justify-between gap-3 rounded-2xl px-3 py-2 shadow-2xl shadow-black/40">
+        <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 rounded-2xl bg-bg/90 px-3 py-2 shadow-2xl shadow-black/40 ring-1 ring-white/10 backdrop-blur-xl">
           <Link href="/" className="flex shrink-0 items-center gap-2.5" aria-label="Mancha home">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src="/logo-mark.svg" alt="" width={34} height={34} className="h-[34px] w-[34px]" />
