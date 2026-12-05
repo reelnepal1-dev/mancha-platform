@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 
 import { EventCard } from "@/components/EventCard";
+import { NowShowingBanner } from "@/components/NowShowingBanner";
 import { MovieCard } from "@/components/MovieCard";
 import { PlayCard } from "@/components/PlayCard";
 import { Section } from "@/components/Section";
@@ -22,6 +23,13 @@ export default async function Home() {
     const ph = playTiming(p).phase;
     return ph === "running" || ph === "upcoming";
   });
+  const timed = live.map((p) => ({ p, t: playTiming(p) }));
+  const running = timed
+    .filter((x) => x.t.phase === "running")
+    .sort((a, b) => Number(!!b.p.poster_url) - Number(!!a.p.poster_url) || (a.t.daysToClose ?? 1e9) - (b.t.daysToClose ?? 1e9))
+    .map((x) => x.p);
+  const soon = timed.filter((x) => x.t.phase === "upcoming").sort((a, b) => (a.t.daysToOpen ?? 1e9) - (b.t.daysToOpen ?? 1e9)).map((x) => x.p);
+  const featured = [...running, ...(running.length < 3 ? soon : [])].slice(0, 5);
   const cities = new Set([...live.map((p) => p.venue?.city), ...events.map((e) => e.venue?.city)].filter(Boolean));
   const tiles = [
     { href: "/stage/", emoji: "🎭", label: "Plays", sub: `${live.length} on stage`, tone: "from-violet/40" },
@@ -32,12 +40,14 @@ export default async function Home() {
 
   return (
     <div className="space-y-14">
-      <section className="animate-rise relative space-y-6 pt-4 sm:pt-10">
+      <NowShowingBanner plays={featured} />
+
+      <section className="animate-rise relative space-y-6">
         <span className="glass inline-flex items-center gap-2 rounded-full px-3 py-1 text-xs text-muted">
           <span className="h-2 w-2 animate-pulse rounded-full bg-primary" />
           Live in {cities.size} cities across Nepal
         </span>
-        <h1 className="max-w-3xl text-5xl font-bold leading-[0.95] tracking-tighter text-text sm:text-7xl">
+        <h1 className="max-w-3xl text-4xl font-bold leading-[0.95] tracking-tighter text-text sm:text-6xl">
           What&apos;s on in Nepal <span className="text-gradient">tonight.</span>
         </h1>
         <p className="max-w-xl text-base text-muted sm:text-lg">
