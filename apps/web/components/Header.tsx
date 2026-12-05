@@ -1,7 +1,9 @@
 import Link from "next/link";
 
+import { SHOW_MOVIES } from "@/lib/features";
+
 const NAV = [
-  { href: "/movies/", label: "Movies" },
+  ...(SHOW_MOVIES ? [{ href: "/movies/", label: "Movies" }] : []),
   { href: "/stage/", label: "Stage" },
   { href: "/events/", label: "Events" },
 ];

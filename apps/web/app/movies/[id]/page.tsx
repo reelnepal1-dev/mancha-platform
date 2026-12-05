@@ -9,10 +9,13 @@ import { getMovie, getMovies, getReviews } from "@/lib/data";
 import { formatDate, languageName, nprCompact, STATUS_LABEL, truncate } from "@/lib/format";
 import type { ExternalRating } from "@/lib/types";
 
+import { SHOW_MOVIES } from "@/lib/features";
+
 export const dynamicParams = false;
 const PLACEHOLDER = "_";
 
 export async function generateStaticParams() {
+  if (!SHOW_MOVIES) return [{ id: PLACEHOLDER }];
   const movies = await getMovies(1000);
   return movies.length ? movies.map((m) => ({ id: m.id })) : [{ id: PLACEHOLDER }];
 }

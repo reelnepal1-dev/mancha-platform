@@ -5,14 +5,15 @@ import { MovieCard } from "@/components/MovieCard";
 import { PlayCard } from "@/components/PlayCard";
 import { Section } from "@/components/Section";
 import { getMovies, getPlays, getUpcomingEvents } from "@/lib/data";
+import { SHOW_MOVIES } from "@/lib/features";
 
 export const metadata: Metadata = {
-  title: { absolute: "Mancha (मञ्च) — What's On in Nepal: Movies, Theatre & Events" },
+  title: { absolute: "Mancha (मञ्च) — What's On in Nepal: Theatre & Events" },
   alternates: { canonical: "/" },
 };
 
 export default async function Home() {
-  const [movies, plays, events] = await Promise.all([getMovies(), getPlays(), getUpcomingEvents(6)]);
+  const [movies, plays, events] = await Promise.all([SHOW_MOVIES ? getMovies() : Promise.resolve([]), getPlays(), getUpcomingEvents(6)]);
   const nowShowing = movies.filter((m) => m.status === "now_showing").slice(0, 10);
 
   return (
@@ -22,11 +23,12 @@ export default async function Home() {
           What&apos;s on in Nepal <span className="text-primary">tonight</span>
         </h1>
         <p className="max-w-2xl text-muted">
-          Movies in cinemas, live theatre, and the concerts and festivals worth leaving the house for. Spoiler-free,
+          Live theatre, and the concerts, exhibitions and festivals worth leaving the house for. Spoiler-free,
           rated by the community.
         </p>
       </div>
 
+      {SHOW_MOVIES && (
       <Section title="Now Showing" href="/movies/" empty={nowShowing.length === 0}>
         <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-5">
           {nowShowing.map((m) => (
@@ -34,6 +36,7 @@ export default async function Home() {
           ))}
         </div>
       </Section>
+      )}
 
       <Section title="Live Theatre" href="/stage/" empty={plays.length === 0}>
         <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-5">
