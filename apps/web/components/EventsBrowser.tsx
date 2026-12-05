@@ -7,6 +7,7 @@ import type { EventItem } from "@/lib/types";
 
 import { CityChips } from "./CityChips";
 import { EventCard } from "./EventCard";
+import { T } from "./i18n";
 
 // Fallback categories (before migration 004) still show under the right chip by keyword.
 const kindOf = (e: EventItem) => {
@@ -55,13 +56,13 @@ export function EventsBrowser({ events }: { events: EventItem[] }) {
                 activeKind === k ? "bg-brand text-white ring-transparent" : "bg-white/5 text-muted ring-white/10 hover:text-text"
               }`}
             >
-              {k === "all" ? "Everything" : (EVENT_CATEGORY_LABEL[k] ?? k)}
+              {k === "all" ? <T k="everything" /> : EVENT_CATEGORY_LABEL[k] ? <T k={`cat.${k}`} /> : k}
             </button>
           ))}
         </div>
       )}
       {list.length === 0 ? (
-        <p className="glass rounded-2xl p-6 text-sm text-muted">Nothing listed here yet.</p>
+        <p className="glass rounded-2xl p-6 text-sm text-muted"><T k="empty" /></p>
       ) : (
         <div className="grid gap-4 md:grid-cols-2">
           {list.map((e) => (

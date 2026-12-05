@@ -67,10 +67,20 @@ def status_for(start: str | None, end: str | None, today: date) -> str:
     return "upcoming"
 
 
+PLAY_KEYS = "id"
+
+
 def main() -> None:
+    global PLAY_KEYS
     sb = create_client(base_url(env("SUPABASE_URL")), env("SUPABASE_SECRET_KEY"))
     data = json.loads(DATA.read_text(encoding="utf-8"))
     today = today_npt()
+
+    try:  # migration 005: rows edited in admin are left alone
+        sb.table("plays").select("managed_by").limit(1).execute()
+        PLAY_KEYS = "id,managed_by"
+    except Exception:  # noqa: BLE001
+        log.warning("migration 005 not run yet: admin edits are not protected from the sync")
 
     # Does plays.crew exist yet (migration 003)?
     try:
@@ -104,8 +114,11 @@ def main() -> None:
             row["status"] = status_for(p.get("start_date"), p.get("end_date"), today)
 
         existing = (
-            sb.table("plays").select("id").eq("title", p["title"]).eq("venue_id", vid).limit(1).execute().data
+            sb.table("plays").select(PLAY_KEYS).eq("title", p["title"]).eq("venue_id", vid).limit(1).execute().data
         )
+        if existing and existing[0].get("managed_by") == "admin":
+            log.info("Skip %s: edited in admin", p["title"])
+            continue
         if existing:
             play_id = existing[0]["id"]
             sb.table("plays").update(row).eq("id", play_id).execute()

@@ -61,6 +61,9 @@ export type CastMember = { name: string; role?: string };
 
 export type Play = {
   id: string;
+  is_featured?: boolean;
+  featured_until?: string | null;
+  is_published?: boolean;
   title: string;
   title_ne: string | null;
   synopsis: string | null;
@@ -87,6 +90,9 @@ export type Play = {
 
 export type EventItem = {
   id: string;
+  is_featured?: boolean;
+  featured_until?: string | null;
+  is_published?: boolean;
   title: string;
   category: string;
   organizer?: string | null;
@@ -111,4 +117,20 @@ export type Review = {
   is_pre_release: boolean;
   created_at: string;
   profiles: { username: string | null; display_name: string | null } | null;
+};
+
+export type Book = {
+  id: string;
+  title: string;
+  title_ne: string | null;
+  author: string | null;
+  publisher: string | null;
+  language: string;
+  genres: string[];
+  description: string | null;
+  cover_url: string | null;
+  price_npr: number | null;
+  compare_at_npr: number | null;
+  stock: number;
+  is_featured: boolean;
 };

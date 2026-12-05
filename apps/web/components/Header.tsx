@@ -5,28 +5,63 @@ import { usePathname } from "next/navigation";
 
 import { SHOW_MOVIES } from "@/lib/features";
 
+import { LangToggle, T } from "./i18n";
+
+const ICON: Record<string, string> = {
+  home: "M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z",
+  stage: "M4 20V10a4 4 0 0 1 8 0v10M12 10a4 4 0 0 1 8 0v10M2.5 20h19",
+  events: "M3 8a3 3 0 0 1 3-3h12a3 3 0 0 1 3 3v10a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3zM3 10h18M8 3v4M16 3v4",
+  books: "M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5zM4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5",
+  learn: "M22 10 12 5 2 10l10 5 10-5zM6 12v5c3 2 9 2 12 0v-5",
+  movies: "M4 5h16v14H4zM8 5v14M16 5v14M4 9h4M4 15h4M16 9h4M16 15h4",
+};
+
 const NAV = [
-  { href: "/", label: "Home", icon: "⌂" },
-  ...(SHOW_MOVIES ? [{ href: "/movies/", label: "Movies", icon: "🎬" }] : []),
-  { href: "/stage/", label: "Stage", icon: "🎭" },
-  { href: "/events/", label: "Events", icon: "✦" },
-  { href: "/stage/learn/", label: "Learn", icon: "✎" },
+  { href: "/", k: "nav.home", icon: "home" },
+  { href: "/stage/", k: "nav.stage", icon: "stage" },
+  { href: "/events/", k: "nav.events", icon: "events" },
+  ...(SHOW_MOVIES ? [{ href: "/movies/", k: "nav.movies", icon: "movies" }] : []),
+  { href: "/books/", k: "nav.books", icon: "books" },
+  { href: "/stage/learn/", k: "nav.learn", icon: "learn" },
 ];
 
 const isActive = (path: string, href: string) =>
   href === "/" ? path === "/" : href === "/stage/" ? path.startsWith("/stage") && !path.startsWith("/stage/learn") : path.startsWith(href);
 
+function Icon({ name, className = "" }: { name: string; className?: string }) {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.9} strokeLinecap="round" strokeLinejoin="round" className={className} aria-hidden>
+      <path d={ICON[name]} />
+    </svg>
+  );
+}
+
 export function Header() {
   const path = usePathname() || "/";
+  if (path.startsWith("/admin")) {
+    return (
+      <header className="sticky top-0 z-40 px-3 pt-3">
+        <div className="glass mx-auto flex max-w-6xl items-center justify-between rounded-2xl px-3 py-2">
+          <Link href="/" className="flex items-center gap-2.5">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src="/logo-mark.svg" alt="" width={30} height={30} />
+            <span className="font-display text-lg font-bold">mancha</span>
+            <span className="rounded-full bg-primary/15 px-2 py-0.5 text-xs font-bold text-primary">admin</span>
+          </Link>
+          <Link href="/" className="text-sm text-muted hover:text-text">View site ↗</Link>
+        </div>
+      </header>
+    );
+  }
   return (
     <>
       <header className="sticky top-0 z-40 px-3 pt-3">
-        <div className="glass mx-auto flex max-w-6xl items-center justify-between gap-4 rounded-2xl px-3 py-2 shadow-2xl shadow-black/40">
-          <Link href="/" className="flex items-center gap-2.5" aria-label="Mancha home">
+        <div className="glass mx-auto flex max-w-6xl items-center justify-between gap-3 rounded-2xl px-3 py-2 shadow-2xl shadow-black/40">
+          <Link href="/" className="flex shrink-0 items-center gap-2.5" aria-label="Mancha home">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src="/logo-mark.svg" alt="" width={34} height={34} className="h-[34px] w-[34px]" />
             <span className="font-display text-xl font-bold tracking-tight text-text">mancha</span>
-            <span className="hidden rounded-full bg-white/5 px-2 py-0.5 text-xs text-muted sm:inline">मञ्च</span>
+            <span className="hidden rounded-full bg-white/5 px-2 py-0.5 text-xs text-muted lg:inline">मञ्च</span>
           </Link>
           <nav className="hidden gap-1 text-sm md:flex">
             {NAV.map((n) => {
@@ -35,38 +70,36 @@ export function Header() {
                 <Link
                   key={n.href}
                   href={n.href}
-                  className={`rounded-xl px-3.5 py-2 font-medium transition ${
-                    on ? "bg-primary text-bg" : "text-muted hover:bg-white/5 hover:text-text"
-                  }`}
+                  className={`flex items-center gap-1.5 rounded-xl px-3 py-2 font-medium transition ${on ? "bg-primary text-bg" : "text-muted hover:bg-white/5 hover:text-text"}`}
                 >
-                  {n.label}
+                  <Icon name={n.icon} className="h-4 w-4" />
+                  <T k={n.k} />
                 </Link>
               );
             })}
           </nav>
-          <Link
-            href="/events/"
-            className="rounded-xl bg-brand px-3.5 py-2 text-sm font-semibold text-white shadow-lg shadow-ticket/25 transition hover:brightness-110 md:hidden"
-          >
-            This week ✦
-          </Link>
+          <div className="flex items-center gap-2">
+            <Link href="/submit/" className="hidden rounded-xl bg-brand px-3.5 py-2 text-sm font-semibold text-white shadow-lg shadow-ticket/25 transition hover:brightness-110 lg:inline-block">
+              + <T k="nav.list" />
+            </Link>
+            <LangToggle />
+          </div>
         </div>
       </header>
 
-      {/* App-style bottom bar on phones */}
-      <nav className="glass fixed inset-x-3 bottom-3 !bg-bg/85 z-40 flex justify-around rounded-2xl px-2 py-1.5 shadow-2xl shadow-black/60 md:hidden">
+      {/* App-style bottom bar on phones: max 5 tabs, icon + label */}
+      <nav className="fixed inset-x-3 bottom-3 z-40 flex justify-around rounded-2xl bg-bg/90 px-1.5 py-1.5 shadow-2xl shadow-black/60 ring-1 ring-white/10 backdrop-blur-xl md:hidden" aria-label="Main">
         {NAV.map((n) => {
           const on = isActive(path, n.href);
           return (
             <Link
               key={n.href}
               href={n.href}
-              className={`flex flex-1 flex-col items-center gap-0.5 rounded-xl py-1.5 text-[11px] font-medium transition ${
-                on ? "bg-primary/15 text-primary" : "text-muted"
-              }`}
+              aria-current={on ? "page" : undefined}
+              className={`flex flex-1 flex-col items-center gap-1 rounded-xl py-1.5 text-[11px] font-semibold transition ${on ? "bg-primary/15 text-primary" : "text-muted"}`}
             >
-              <span className="text-lg leading-none">{n.icon}</span>
-              {n.label}
+              <Icon name={n.icon} className="h-[22px] w-[22px]" />
+              <T k={n.k} />
             </Link>
           );
         })}

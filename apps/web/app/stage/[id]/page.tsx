@@ -93,7 +93,7 @@ export default async function PlayPage({ params }: PageProps<"/stage/[id]">) {
           </dl>
 
           <div className="flex flex-wrap items-center gap-4">
-            <BookButton href={play.booking_url} label="Book Seats" />
+            <BookButton href={play.booking_url} />
             {play.community_rating != null && (
               <span className="text-sm text-muted">
                 <span className="font-bold text-primary">★ {play.community_rating.toFixed(1)}/10</span> from{" "}

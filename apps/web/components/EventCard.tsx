@@ -4,6 +4,7 @@ import type { EventItem } from "@/lib/types";
 import { BookButton } from "./BookButton";
 import { Poster } from "./Poster";
 import { PriceBadge } from "./PriceBadge";
+import { L, T } from "./i18n";
 
 export function EventCard({ event }: { event: EventItem }) {
   return (
@@ -14,11 +15,12 @@ export function EventCard({ event }: { event: EventItem }) {
       <div className="flex min-w-0 flex-1 flex-col gap-1.5 py-0.5">
         <div className="flex flex-wrap items-center gap-2">
           <span className="rounded-full bg-white/5 px-2.5 py-0.5 text-[11px] font-semibold uppercase tracking-wider text-text/80">
-            {EVENT_CATEGORY_LABEL[event.category] ?? event.category}
+            {EVENT_CATEGORY_LABEL[event.category] ? <T k={`cat.${event.category}`} /> : event.category}
           </span>
+          {event.is_featured && <span className="rounded-full bg-brand px-2.5 py-0.5 text-[11px] font-bold text-white"><T k="featured" /></span>}
           <PriceBadge isFree={event.is_free} min={event.price_min_npr} max={event.price_max_npr} />
         </div>
-        <h3 className="text-lg font-bold leading-snug text-text">{event.title}</h3>
+        <h3 className="text-lg font-bold leading-snug text-text"><L en={event.title} ne={(event as { title_ne?: string | null }).title_ne} /></h3>
         <p className="text-xs font-medium text-primary">{formatEventWhen(event.starts_at, event.ends_at)}</p>
         {event.venue && (
           <p className="text-xs text-muted">
@@ -37,9 +39,9 @@ export function EventCard({ event }: { event: EventItem }) {
         )}
         <div className="mt-auto pt-1.5">
           {event.is_free && !event.booking_url ? (
-            <span className="text-xs text-muted">Free entry · just show up ✌️</span>
+            <span className="text-xs text-muted"><T k="freeEntry" /></span>
           ) : (
-            <BookButton href={event.booking_url} label={event.is_free ? "Register" : "Get Tickets"} className="!px-4 !py-2 !text-xs" />
+            <BookButton href={event.booking_url} labelKey={event.is_free ? "btn.register" : "btn.getTickets"} className="!px-4 !py-2 !text-xs" />
           )}
         </div>
       </div>

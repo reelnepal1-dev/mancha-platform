@@ -5,6 +5,7 @@ import type { Play } from "@/lib/types";
 
 import { PlayStatusBadge } from "./PlayStatusBadge";
 import { Poster } from "./Poster";
+import { L, T } from "./i18n";
 
 export function PlayCard({ play }: { play: Play }) {
   const minPrice = play.play_ticket_tiers?.length
@@ -18,7 +19,8 @@ export function PlayCard({ play }: { play: Play }) {
       <div className="relative overflow-hidden">
         <Poster src={play.poster_url} alt={`${play.title} poster`} />
         <div className="absolute inset-x-0 bottom-0 h-2/3 bg-gradient-to-t from-black/95 via-black/50 to-transparent" />
-        <div className="absolute left-2.5 top-2.5">
+        <div className="absolute left-2.5 top-2.5 flex flex-col items-start gap-1">
+          {play.is_featured && <span className="rounded-full bg-brand px-2 py-0.5 text-[10px] font-bold text-white"><T k="featured" /></span>}
           <PlayStatusBadge start_date={play.start_date} end_date={play.end_date} status={play.status} />
         </div>
         {minPrice != null && (
@@ -27,10 +29,10 @@ export function PlayCard({ play }: { play: Play }) {
           </span>
         )}
         <div className="absolute inset-x-0 bottom-0 space-y-0.5 p-3">
-          <h3 className="line-clamp-2 text-base font-bold leading-tight text-white">{play.title}</h3>
-          <p className="line-clamp-1 text-xs text-white/70">{play.venue?.name ?? "Venue TBA"}</p>
+          <h3 className="line-clamp-2 text-base font-bold leading-tight text-white"><L en={play.title} ne={play.title_ne} /></h3>
+          <p className="line-clamp-1 text-xs text-white/70">{play.venue?.name ?? <T k="venueTba" />}</p>
           <p className="text-[11px] text-white/50">
-            {play.start_date ? `${formatDate(play.start_date)}${play.end_date ? ` – ${formatDate(play.end_date)}` : ""}` : "Dates TBA"}
+            {play.start_date ? `${formatDate(play.start_date)}${play.end_date ? ` – ${formatDate(play.end_date)}` : ""}` : <T k="datesTba" />}
           </p>
         </div>
       </div>

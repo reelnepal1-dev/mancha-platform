@@ -8,6 +8,7 @@ import { formatDate, npr } from "@/lib/format";
 import type { Play } from "@/lib/types";
 
 import { PlayStatusBadge } from "./PlayStatusBadge";
+import { L, T } from "./i18n";
 
 /** Swipeable, auto-advancing hero of the plays on stage now. */
 export function NowShowingBanner({ plays }: { plays: Play[] }) {
@@ -61,11 +62,11 @@ export function NowShowingBanner({ plays }: { plays: Play[] }) {
               <div className="relative flex min-h-[23rem] items-end gap-5 px-5 pb-12 pt-8 sm:min-h-[26rem] sm:items-center sm:px-10 sm:pb-10">
                 <div className="min-w-0 flex-1 space-y-3">
                   <p className="flex items-center gap-2 text-xs font-bold uppercase tracking-[0.25em] text-primary">
-                    <span className="h-2 w-2 animate-pulse rounded-full bg-primary" /> Now showing
+                    <span className="h-2 w-2 animate-pulse rounded-full bg-primary" /> <T k="banner.now" />
                   </p>
-                  <h2 className="text-4xl font-bold leading-[0.95] tracking-tighter text-white sm:text-6xl">{p.title}</h2>
+                  <h2 className="text-4xl font-bold leading-[0.95] tracking-tighter text-white sm:text-6xl"><L en={p.title} ne={p.title_ne} /></h2>
                   <p className="text-sm text-white/80">
-                    🎭 {p.venue?.name ?? "Venue TBA"}
+                    🎭 {p.venue?.name ?? <T k="venueTba" />}
                     {p.venue?.city ? `, ${p.venue.city}` : ""}
                   </p>
                   <div className="flex flex-wrap items-center gap-2 text-xs text-white/70">
@@ -76,14 +77,14 @@ export function NowShowingBanner({ plays }: { plays: Play[] }) {
                         {p.end_date ? ` – ${formatDate(p.end_date)}` : ""}
                       </span>
                     )}
-                    {min != null && <span className="font-bold text-primary">from {npr(min)}</span>}
+                    {min != null && <span className="font-bold text-primary">{npr(min)}+</span>}
                   </div>
                   <div className="flex gap-2 pt-1">
                     <Link
                       href={`/stage/${p.id}/`}
                       className="rounded-full bg-white px-5 py-2.5 text-sm font-bold text-bg transition hover:scale-[1.03] active:scale-95"
                     >
-                      See details
+                      <T k="banner.details" />
                     </Link>
                     {p.booking_url && (
                       <a
@@ -92,7 +93,7 @@ export function NowShowingBanner({ plays }: { plays: Play[] }) {
                         rel="noopener noreferrer nofollow"
                         className="rounded-full bg-brand px-5 py-2.5 text-sm font-bold text-white shadow-lg shadow-ticket/30 transition hover:scale-[1.03] active:scale-95"
                       >
-                        🎟 Book
+                        🎟 <T k="btn.book" />
                       </a>
                     )}
                   </div>

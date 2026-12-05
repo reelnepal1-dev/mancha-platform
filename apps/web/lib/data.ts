@@ -1,9 +1,18 @@
 import { supabase } from "./supabase";
 import { todayNPT } from "./playStatus";
-import type { EventItem, Movie, Play, Review, VenueDetail } from "./types";
+import type { Book, EventItem, Movie, Play, Review, VenueDetail } from "./types";
 
 // All fetchers degrade to empty results so the static build never fails
 // when Supabase is unreachable or env vars are missing.
+
+/** Drafts (is_published=false, set in admin) stay hidden; featured items float to the top. */
+export function isFeatured(r: { is_featured?: boolean; featured_until?: string | null }, today = todayNPT()): boolean {
+  return !!r.is_featured && (!r.featured_until || r.featured_until >= today);
+}
+function visible<T extends { is_published?: boolean; is_featured?: boolean; featured_until?: string | null }>(rows: T[]): T[] {
+  const live = rows.filter((r) => r.is_published !== false);
+  return [...live.filter((r) => isFeatured(r)), ...live.filter((r) => !isFeatured(r))];
+}
 
 const MOVIE_FIELDS =
   "id,title,title_ne,original_language,languages,synopsis,genres,certification,runtime_minutes,release_date_np,status,poster_url,backdrop_url,trailer_url,booking_url,box_office_npr,community_rating,community_rating_count,hype_rating,hype_rating_count";
@@ -42,7 +51,7 @@ export async function getPlays(): Promise<Play[]> {
     .or(`end_date.is.null,end_date.gte.${todayNPT()}`)
     .order("start_date", { ascending: true, nullsFirst: false });
   if (error) console.warn("getPlays:", error.message);
-  return (data as unknown as Play[] | null) ?? [];
+  return visible((data as unknown as Play[] | null) ?? []);
 }
 
 export async function getPlay(id: string): Promise<Play | null> {
@@ -60,7 +69,7 @@ export async function getUpcomingEvents(limit = 300): Promise<EventItem[]> {
   const { data, error } = await supabase
     .from("events")
     .select(
-      "id,title,category,description,performers,organizer,starts_at,ends_at,is_free,price_min_npr,price_max_npr,poster_url,booking_url,venue:venues(id,name,address,city)",
+      "*,venue:venues(id,name,address,city)", // "*" so admin flags (is_featured, is_published) flow through
     )
     .neq("status", "cancelled")
     // Still running (ends later) or started within the last day.
@@ -68,7 +77,7 @@ export async function getUpcomingEvents(limit = 300): Promise<EventItem[]> {
     .order("starts_at", { ascending: true })
     .limit(limit);
   if (error) console.warn("getUpcomingEvents:", error.message);
-  return (data as unknown as EventItem[] | null) ?? [];
+  return visible((data as unknown as EventItem[] | null) ?? []);
 }
 
 export async function getReviews(kind: "movie" | "play" | "event", id: string): Promise<Review[]> {
@@ -93,4 +102,16 @@ export async function getTheatres(): Promise<VenueDetail[]> {
     .order("name");
   if (error) console.warn("getTheatres:", error.message);
   return (data as VenueDetail[] | null) ?? [];
+}
+
+export async function getBooks(): Promise<Book[]> {
+  if (!supabase) return [];
+  const { data, error } = await supabase
+    .from("books")
+    .select("id,title,title_ne,author,publisher,language,genres,description,cover_url,price_npr,compare_at_npr,stock,is_featured")
+    .eq("is_published", true)
+    .order("is_featured", { ascending: false })
+    .order("created_at", { ascending: false });
+  if (error) console.warn("getBooks:", error.message); // table appears with migration 005
+  return (data as Book[] | null) ?? [];
 }

@@ -1,0 +1,173 @@
+"use client";
+
+import { createContext, useCallback, useContext, useEffect, useState, type ReactNode } from "react";
+
+export type Lang = "en" | "ne";
+
+const D: Record<string, { en: string; ne: string }> = {
+  "nav.home": { en: "Home", ne: "गृह" },
+  "nav.stage": { en: "Stage", ne: "नाटक" },
+  "nav.events": { en: "Events", ne: "कार्यक्रम" },
+  "nav.books": { en: "Books", ne: "किताब" },
+  "nav.learn": { en: "Learn", ne: "सिक्नुहोस्" },
+  "nav.movies": { en: "Movies", ne: "चलचित्र" },
+  "nav.thisWeek": { en: "This week ✦", ne: "यो हप्ता ✦" },
+  "nav.list": { en: "List your show", ne: "आफ्नो शो राख्नुहोस्" },
+
+  "home.live": { en: "Live in {n} cities across Nepal", ne: "नेपालका {n} सहरमा" },
+  "home.h1a": { en: "What's on in Nepal", ne: "नेपालमा आज राति" },
+  "home.h1b": { en: "tonight.", ne: "के छ?" },
+  "home.sub": { en: "Plays, gigs, exhibitions and fests worth leaving the house for. No spoilers, prices in NPR, tickets in one tap.", ne: "नाटक, कन्सर्ट, प्रदर्शनी र महोत्सव — एकै ठाउँमा। स्पोइलर छैन, मूल्य रुपैयाँमा, टिकट एक ट्यापमा।" },
+  "home.tile.plays": { en: "Plays", ne: "नाटक" },
+  "home.tile.playsSub": { en: "{n} on stage", ne: "{n} वटा मञ्चमा" },
+  "home.tile.playsSub0": { en: "theatre near you", ne: "नजिकैको रंगमञ्च" },
+  "home.tile.gigs": { en: "Gigs & fests", ne: "कन्सर्ट र महोत्सव" },
+  "home.tile.gigsSub": { en: "concerts, lit fests", ne: "संगीत, साहित्य" },
+  "home.tile.art": { en: "Art", ne: "कला" },
+  "home.tile.artSub": { en: "galleries & shows", ne: "ग्यालरी र प्रदर्शनी" },
+  "home.tile.books": { en: "Books", ne: "किताब" },
+  "home.tile.booksSub": { en: "scripts, novels, poetry", ne: "नाटक, उपन्यास, कविता" },
+  "home.tile.learn": { en: "Learn acting", ne: "अभिनय सिक्नुहोस्" },
+  "home.tile.learnSub": { en: "classes & courses", ne: "कक्षा र कोर्स" },
+  "home.onStage": { en: "On stage", ne: "मञ्चमा" },
+  "home.liveTheatre": { en: "Live theatre", ne: "रंगमञ्च" },
+  "home.comingUp": { en: "Coming up", ne: "आउँदै" },
+  "home.events": { en: "Events near you", ne: "नजिकैका कार्यक्रम" },
+  "home.ctaTitle": { en: "Run a theatre or an event?", ne: "नाटक वा कार्यक्रम चलाउनुहुन्छ?" },
+  "home.ctaSub": { en: "List it on Mancha for free. Want more eyes? Get Featured.", ne: "Mancha मा निःशुल्क राख्नुहोस्। धेरैले हेरून् भन्ने? Featured गर्नुहोस्।" },
+
+  "banner.now": { en: "Now showing", ne: "अहिले मञ्चमा" },
+  "banner.details": { en: "See details", ne: "विवरण हेर्नुहोस्" },
+  "btn.book": { en: "Book", ne: "टिकट" },
+  "btn.bookTicket": { en: "Book Ticket", ne: "टिकट बुक गर्नुहोस्" },
+  "btn.getTickets": { en: "Get Tickets", ne: "टिकट लिनुहोस्" },
+  "btn.register": { en: "Register", ne: "दर्ता गर्नुहोस्" },
+  "btn.notOpen": { en: "Booking not open yet", ne: "बुकिङ खुलेको छैन" },
+  "btn.seeAll": { en: "See all →", ne: "सबै हेर्नुहोस् →" },
+  "free": { en: "FREE", ne: "निःशुल्क" },
+  "freeEntry": { en: "Free entry · just show up ✌️", ne: "निःशुल्क प्रवेश ✌️" },
+  "featured": { en: "★ Featured", ne: "★ विशेष" },
+  "venueTba": { en: "Venue TBA", ne: "स्थान तय हुन बाँकी" },
+  "datesTba": { en: "Dates TBA", ne: "मिति तय हुन बाँकी" },
+  "from": { en: "from", ne: "देखि" },
+  "allCities": { en: "📍 All cities", ne: "📍 सबै सहर" },
+  "everything": { en: "Everything", ne: "सबै" },
+  "empty": { en: "Nothing listed yet. Check back soon.", ne: "अहिलेसम्म केही छैन। छिट्टै फेरि हेर्नुहोस्।" },
+
+  "stage.title": { en: "Stage", ne: "नाटक" },
+  "stage.sub": { en: "Live theatre across Nepal.", ne: "नेपालभरिका रंगमञ्च।" },
+  "stage.theatres": { en: "Theatres by city →", ne: "सहर अनुसार रंगमञ्च →" },
+  "stage.learn": { en: "Learn acting →", ne: "अभिनय सिक्नुहोस् →" },
+  "stage.now": { en: "Now Showing", ne: "अहिले मञ्चमा" },
+  "stage.soon": { en: "Opening Soon", ne: "छिट्टै आउँदै" },
+  "stage.none": { en: "No plays on stage right now. Check back soon.", ne: "अहिले कुनै नाटक छैन। छिट्टै फेरि हेर्नुहोस्।" },
+
+  "events.title": { en: "Events", ne: "कार्यक्रम" },
+  "events.sub": { en: "Concerts, exhibitions, expos and festivals across Nepal.", ne: "नेपालभरिका कन्सर्ट, प्रदर्शनी, एक्स्पो र महोत्सव।" },
+  "events.galleries": { en: "Art galleries & museums →", ne: "कला ग्यालरी र संग्रहालय →" },
+
+  "books.title": { en: "Books", ne: "किताब" },
+  "books.sub": { en: "Play scripts, Nepali literature and books on theatre, art and film.", ne: "नाटकका स्क्रिप्ट, नेपाली साहित्य र कला-रंगमञ्चका किताब।" },
+  "books.soonTitle": { en: "The Mancha bookshelf opens soon", ne: "Mancha किताब पसल छिट्टै खुल्दैछ" },
+  "books.soonSub": { en: "Play scripts, poetry, novels and theatre books, delivered across Nepal. Publishers and writers, list your book with us.", ne: "नाटक, कविता, उपन्यास र रंगमञ्चका किताब — नेपालभर डेलिभरी। प्रकाशक र लेखक, आफ्नो किताब राख्नुहोस्।" },
+  "books.order": { en: "Order soon", ne: "छिट्टै अर्डर" },
+  "books.out": { en: "Out of stock", ne: "स्टकमा छैन" },
+  "books.listBook": { en: "List your book", ne: "किताब राख्नुहोस्" },
+
+  "submit.title": { en: "Title", ne: "शीर्षक" },
+  "submit.h1": { en: "List your show", ne: "आफ्नो शो राख्नुहोस्" },
+  "submit.sub": { en: "Plays, events, classes and books — free to list. We check every submission before it goes live.", ne: "नाटक, कार्यक्रम, कक्षा — निःशुल्क। प्रकाशित गर्नु अघि हामी जाँच गर्छौं।" },
+  "submit.kind.play": { en: "🎭 Play", ne: "🎭 नाटक" },
+  "submit.kind.event": { en: "✦ Event", ne: "✦ कार्यक्रम" },
+  "submit.kind.course": { en: "✎ Class / course", ne: "✎ कक्षा / कोर्स" },
+  "submit.kind.other": { en: "📚 Book / other", ne: "📚 किताब / अन्य" },
+  "submit.organizer": { en: "Group / organizer", ne: "समूह / आयोजक" },
+  "submit.venue": { en: "Venue", ne: "स्थान" },
+  "submit.city": { en: "City", ne: "सहर" },
+  "submit.times": { en: "Show times", ne: "शो समय" },
+  "submit.start": { en: "Start date", ne: "सुरु मिति" },
+  "submit.end": { en: "End date", ne: "अन्तिम मिति" },
+  "submit.price": { en: "Ticket price (NPR)", ne: "टिकट मूल्य (रु.)" },
+  "submit.booking": { en: "Booking link", ne: "बुकिङ लिंक" },
+  "submit.poster": { en: "Poster link", ne: "पोस्टर लिंक" },
+  "submit.details": { en: "Details (no spoilers please)", ne: "विवरण (स्पोइलर नराख्नुहोस्)" },
+  "submit.contactName": { en: "Your name", ne: "तपाईंको नाम" },
+  "submit.phone": { en: "Phone / WhatsApp", ne: "फोन / ह्वाट्सएप" },
+  "submit.email": { en: "Email", ne: "इमेल" },
+  "submit.featured": { en: "I want a Featured spot", ne: "मलाई Featured स्थान चाहियो" },
+  "submit.featuredSub": { en: "Top of the list + Home banner. We'll call you with the price.", ne: "सूचीको माथि + गृह ब्यानरमा। मूल्यका लागि हामी सम्पर्क गर्छौं।" },
+  "submit.send": { en: "Send for review", ne: "समीक्षाका लागि पठाउनुहोस्" },
+  "submit.required": { en: "Add a title and a phone or email.", ne: "शीर्षक र फोन वा इमेल राख्नुहोस्।" },
+  "submit.thanks": { en: "Got it, thank you!", ne: "प्राप्त भयो, धन्यवाद!" },
+  "submit.thanksSub": { en: "We'll review it and usually publish within a day.", ne: "हामी जाँच गरेर प्रायः एक दिनभित्र प्रकाशित गर्छौं।" },
+
+  "footer.tag": { en: "what's on in Nepal", ne: "नेपालमा के छ" },
+  "footer.theatres": { en: "Theatres", ne: "रंगमञ्च" },
+  "footer.galleries": { en: "Galleries", ne: "ग्यालरी" },
+  "footer.learn": { en: "Learn acting", ne: "अभिनय सिक्नुहोस्" },
+
+  "cat.concert": { en: "Concert", ne: "कन्सर्ट" },
+  "cat.festival": { en: "Festival", ne: "महोत्सव" },
+  "cat.comedy": { en: "Comedy", ne: "कमेडी" },
+  "cat.cultural": { en: "Culture", ne: "सांस्कृतिक" },
+  "cat.sports": { en: "Sports", ne: "खेलकुद" },
+  "cat.workshop": { en: "Workshop", ne: "कार्यशाला" },
+  "cat.exhibition": { en: "Exhibition", ne: "प्रदर्शनी" },
+  "cat.expo": { en: "Expo", ne: "एक्स्पो" },
+  "cat.literature": { en: "Literature", ne: "साहित्य" },
+  "cat.book_fair": { en: "Book fair", ne: "पुस्तक मेला" },
+  "cat.other": { en: "Other", ne: "अन्य" },
+};
+
+type Ctx = { lang: Lang; setLang: (l: Lang) => void; t: (k: string, vars?: Record<string, string | number>) => string };
+const LangCtx = createContext<Ctx>({ lang: "en", setLang: () => {}, t: (k) => D[k]?.en ?? k });
+
+export function LangProvider({ children }: { children: ReactNode }) {
+  const [lang, setLangState] = useState<Lang>("en");
+  useEffect(() => {
+    const saved = localStorage.getItem("mancha.lang");
+    if (saved === "ne" || saved === "en") setLangState(saved);
+  }, []);
+  useEffect(() => {
+    document.documentElement.lang = lang === "ne" ? "ne" : "en";
+  }, [lang]);
+  const setLang = (l: Lang) => {
+    setLangState(l);
+    localStorage.setItem("mancha.lang", l);
+  };
+  const t = useCallback(
+    (k: string, vars?: Record<string, string | number>) => {
+      let s = D[k]?.[lang] ?? D[k]?.en ?? k;
+      for (const [v, x] of Object.entries(vars ?? {})) s = s.replace(`{${v}}`, String(x));
+      return s;
+    },
+    [lang],
+  );
+  return <LangCtx.Provider value={{ lang, setLang, t }}>{children}</LangCtx.Provider>;
+}
+
+export const useLang = () => useContext(LangCtx);
+
+/** Translated UI string; safe to use inside server components. */
+export function T({ k, vars }: { k: string; vars?: Record<string, string | number> }) {
+  return <>{useLang().t(k, vars)}</>;
+}
+
+/** Content text with an optional Nepali version (e.g. title / title_ne). */
+export function L({ en, ne }: { en: string; ne?: string | null }) {
+  const { lang } = useLang();
+  return <>{lang === "ne" && ne ? ne : en}</>;
+}
+
+export function LangToggle() {
+  const { lang, setLang } = useLang();
+  return (
+    <div className="flex rounded-xl bg-white/5 p-0.5 text-xs font-bold ring-1 ring-white/10" role="group" aria-label="Language">
+      {(["en", "ne"] as const).map((l) => (
+        <button key={l} onClick={() => setLang(l)} aria-pressed={lang === l} className={`rounded-lg px-2.5 py-1.5 transition ${lang === l ? "bg-primary text-bg" : "text-muted"}`}>
+          {l === "en" ? "EN" : "ने"}
+        </button>
+      ))}
+    </div>
+  );
+}

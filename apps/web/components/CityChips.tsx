@@ -1,5 +1,7 @@
 "use client";
 
+import { T } from "./i18n";
+
 export function CityChips({ cities, value, onChange }: { cities: string[]; value: string; onChange: (c: string) => void }) {
   if (cities.length < 2) return null;
   return (
@@ -12,7 +14,7 @@ export function CityChips({ cities, value, onChange }: { cities: string[]; value
             value === c ? "bg-primary text-bg shadow-lg shadow-primary/20" : "glass text-muted hover:text-text"
           }`}
         >
-          {c === "All" ? "📍 All cities" : c}
+          {c === "All" ? <T k="allCities" /> : c}
         </button>
       ))}
     </div>

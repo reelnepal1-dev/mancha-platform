@@ -4,6 +4,7 @@ import Link from "next/link";
 
 import { EventsBrowser } from "@/components/EventsBrowser";
 import { getUpcomingEvents } from "@/lib/data";
+import { T } from "@/components/i18n";
 
 export const metadata: Metadata = {
   title: "Concerts, Exhibitions, Expos & Festivals in Nepal",
@@ -42,11 +43,11 @@ export default async function EventsPage() {
     <div className="space-y-6">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <div>
-        <h1 className="text-4xl font-bold tracking-tight text-text sm:text-5xl">Events</h1>
-        <p className="mt-1 text-muted">Concerts, exhibitions, expos and festivals across Nepal.</p>
+        <h1 className="text-4xl font-bold tracking-tight text-text sm:text-5xl"><T k="events.title" /></h1>
+        <p className="mt-1 text-muted"><T k="events.sub" /></p>
         <div className="mt-3 flex flex-wrap gap-2 text-sm">
           <Link href="/events/galleries/" className="glass rounded-full px-4 py-2 font-medium text-text transition hover:bg-white/10">
-            Art galleries & museums →
+            <T k="events.galleries" />
           </Link>
         </div>
       </div>

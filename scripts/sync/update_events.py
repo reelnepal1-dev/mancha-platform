@@ -59,11 +59,20 @@ def status_for(start: datetime, end: datetime | None, now: datetime) -> str:
     return "upcoming"
 
 
+EVENT_KEYS = "id"
+
+
 def main() -> None:
+    global EVENT_KEYS
     sb = create_client(base_url(env("SUPABASE_URL")), env("SUPABASE_SECRET_KEY"))
     events = json.loads((ROOT / "data" / "events.json").read_text(encoding="utf-8"))["events"]
     now = datetime.now(NPT)
     venue_cache: dict[tuple[str, str], str] = {}
+    try:  # migration 005: rows edited in admin are left alone
+        sb.table("events").select("managed_by").limit(1).execute()
+        EVENT_KEYS = "id,managed_by"
+    except Exception:  # noqa: BLE001
+        log.warning("migration 005 not run yet: admin edits are not protected from the sync")
     ok = 0
 
     for e in events:
@@ -86,9 +95,13 @@ def main() -> None:
 
         day = start.date().isoformat()
         existing = (
-            sb.table("events").select("id").eq("title", e["title"])
+            sb.table("events").select(EVENT_KEYS).eq("title", e["title"])
             .gte("starts_at", f"{day}T00:00:00+05:45").lte("starts_at", f"{day}T23:59:59+05:45").limit(1).execute().data
         )
+
+        if existing and existing[0].get("managed_by") == "admin":
+            log.info("Skip %s: edited in admin", e["title"])
+            continue
 
         def write(r: dict) -> None:
             if existing:

@@ -3,6 +3,7 @@ import { Inter, Space_Grotesk } from "next/font/google";
 import Link from "next/link";
 
 import { Header } from "@/components/Header";
+import { LangProvider, T } from "@/components/i18n";
 import { SITE_URL } from "@/lib/format";
 
 import "./globals.css";
@@ -36,20 +37,23 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           <div className="animate-drift absolute -right-32 top-1/3 h-[24rem] w-[24rem] rounded-full bg-ticket/15 blur-[120px] [animation-delay:-6s]" />
           <div className="animate-drift absolute bottom-0 left-1/3 h-[20rem] w-[20rem] rounded-full bg-primary/10 blur-[120px] [animation-delay:-12s]" />
         </div>
+        <LangProvider>
         <Header />
         <main className="mx-auto w-full max-w-6xl flex-1 px-4 pb-28 pt-8 md:pb-12">{children}</main>
         <footer className="mx-auto mb-24 w-full max-w-6xl px-4 md:mb-6">
           <div className="glass flex flex-col items-center justify-between gap-3 rounded-2xl px-5 py-4 text-xs text-muted sm:flex-row">
             <span>
-              <span className="font-display font-bold text-text">mancha</span> · मञ्च · what&apos;s on in Nepal
+              <span className="font-display font-bold text-text">mancha</span> · मञ्च · <T k="footer.tag" />
             </span>
-            <span className="flex gap-4">
-              <Link href="/stage/theatres/" className="hover:text-text">Theatres</Link>
-              <Link href="/events/galleries/" className="hover:text-text">Galleries</Link>
-              <Link href="/stage/learn/" className="hover:text-text">Learn acting</Link>
+            <span className="flex flex-wrap justify-center gap-4">
+              <Link href="/stage/theatres/" className="hover:text-text"><T k="footer.theatres" /></Link>
+              <Link href="/events/galleries/" className="hover:text-text"><T k="footer.galleries" /></Link>
+              <Link href="/books/" className="hover:text-text"><T k="nav.books" /></Link>
+              <Link href="/submit/" className="font-semibold text-primary hover:underline"><T k="nav.list" /></Link>
             </span>
           </div>
         </footer>
+        </LangProvider>
       </body>
     </html>
   );

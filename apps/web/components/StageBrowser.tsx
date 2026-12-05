@@ -7,6 +7,7 @@ import type { Play } from "@/lib/types";
 
 import { CityChips } from "./CityChips";
 import { PlayCard } from "./PlayCard";
+import { T } from "./i18n";
 
 export function StageBrowser({ plays }: { plays: Play[] }) {
   const [today, setToday] = useState(() => todayNPT());
@@ -46,17 +47,17 @@ export function StageBrowser({ plays }: { plays: Play[] }) {
     <>
       <CityChips cities={cities} value={activeCity} onChange={pickCity} />
       {running.length + upcoming.length === 0 && (
-        <p className="glass rounded-2xl p-6 text-sm text-muted">No plays on stage right now. Check back soon.</p>
+        <p className="glass rounded-2xl p-6 text-sm text-muted"><T k="stage.none" /></p>
       )}
       {running.length > 0 && (
         <section className="space-y-4">
-          <h2 className="text-2xl font-bold text-text">Now Showing</h2>
+          <h2 className="text-2xl font-bold text-text"><T k="stage.now" /></h2>
           {grid(running)}
         </section>
       )}
       {upcoming.length > 0 && (
         <section className="space-y-4">
-          <h2 className="text-2xl font-bold text-text">Opening Soon</h2>
+          <h2 className="text-2xl font-bold text-text"><T k="stage.soon" /></h2>
           {grid(upcoming)}
         </section>
       )}
