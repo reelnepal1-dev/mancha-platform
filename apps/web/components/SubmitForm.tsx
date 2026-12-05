@@ -39,7 +39,7 @@ export function SubmitForm() {
   return (
     <div className="space-y-6">
       <div className="animate-rise">
-        <h1 className="text-4xl font-bold tracking-tight sm:text-5xl"><T k={isBook ? "submit.h1Book" : "submit.h1"} /></h1>
+        <h1 className="text-4xl font-bold tracking-tight sm:text-5xl"><T k={`submit.h1.${String(f.kind)}`} /></h1>
         <p className="mt-1 text-muted"><T k={isBook ? "submit.subBook" : "submit.sub"} /></p>
       </div>
     <form

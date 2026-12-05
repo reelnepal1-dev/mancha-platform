@@ -12,7 +12,7 @@ const D: Record<string, { en: string; ne: string }> = {
   "nav.learn": { en: "Learn", ne: "सिक्नुहोस्" },
   "nav.movies": { en: "Movies", ne: "चलचित्र" },
   "nav.thisWeek": { en: "This week ✦", ne: "यो हप्ता ✦" },
-  "nav.list": { en: "List your show", ne: "आफ्नो शो राख्नुहोस्" },
+  "nav.list": { en: "List on Mancha", ne: "Mancha मा राख्नुहोस्" },
 
   "home.live": { en: "Live in {n} cities across Nepal", ne: "नेपालका {n} सहरमा" },
   "home.h1a": { en: "What's on in Nepal", ne: "नेपालमा आज राति" },
@@ -75,8 +75,12 @@ const D: Record<string, { en: string; ne: string }> = {
   "books.listBook": { en: "List your book", ne: "किताब राख्नुहोस्" },
 
   "submit.title": { en: "Title", ne: "शीर्षक" },
-  "submit.h1": { en: "List your show", ne: "आफ्नो शो राख्नुहोस्" },
-  "submit.sub": { en: "Plays, events and classes — free to list. We check every submission before it goes live.", ne: "नाटक, कार्यक्रम, कक्षा — निःशुल्क। प्रकाशित गर्नु अघि हामी जाँच गर्छौं।" },
+  "submit.h1.play": { en: "List your play", ne: "आफ्नो नाटक राख्नुहोस्" },
+  "submit.h1.event": { en: "List your event", ne: "आफ्नो कार्यक्रम राख्नुहोस्" },
+  "submit.h1.course": { en: "List your class", ne: "आफ्नो कक्षा राख्नुहोस्" },
+  "submit.h1.book": { en: "List your book", ne: "आफ्नो किताब राख्नुहोस्" },
+  "submit.h1.other": { en: "List on Mancha", ne: "Mancha मा राख्नुहोस्" },
+  "submit.sub": { en: "Plays, events, classes and books — free to list. Pick a type below. We check every listing before it goes live.", ne: "नाटक, कार्यक्रम, कक्षा र किताब — निःशुल्क। तल प्रकार छान्नुहोस्। प्रकाशित गर्नु अघि हामी जाँच गर्छौं।" },
   "submit.kind.play": { en: "🎭 Play", ne: "🎭 नाटक" },
   "submit.kind.event": { en: "✦ Event", ne: "✦ कार्यक्रम" },
   "submit.kind.course": { en: "✎ Class / course", ne: "✎ कक्षा / कोर्स" },
