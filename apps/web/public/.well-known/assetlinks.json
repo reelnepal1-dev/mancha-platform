@@ -1,0 +1,8 @@
+[{
+      "relation": ["delegate_permission/common.handle_all_urls"],
+      "target": {
+        "namespace": "android_app",
+        "package_name": "dev.pages.mancha_platform.twa",
+        "sha256_cert_fingerprints": ["4B:72:B1:6F:85:5C:D2:32:64:12:BA:D8:A0:1B:4C:25:56:77:41:D2:9C:BB:36:EA:18:86:01:32:BA:DC:1B:E6"]
+      }
+    }]
