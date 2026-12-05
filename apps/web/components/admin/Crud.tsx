@@ -34,11 +34,30 @@ type Props = {
   log: (action: string, entity: string, id?: string) => void;
 };
 
+// Shrinks every image before upload (max 1200px, WebP ~80%) so posters stay ~100–200 KB and storage lasts.
+async function shrink(file: File): Promise<Blob> {
+  try {
+    const bmp = await createImageBitmap(file);
+    const scale = Math.min(1, 1200 / Math.max(bmp.width, bmp.height));
+    const cv = document.createElement("canvas");
+    cv.width = Math.round(bmp.width * scale);
+    cv.height = Math.round(bmp.height * scale);
+    cv.getContext("2d")!.drawImage(bmp, 0, 0, cv.width, cv.height);
+    const out = await new Promise<Blob | null>((r) => cv.toBlob(r, "image/webp", 0.8));
+    return out && out.size < file.size ? out : file;
+  } catch {
+    return file;
+  }
+}
+
 export async function uploadImage(file: File): Promise<string> {
   const c = sb()!;
   const { data: u } = await c.auth.getUser();
-  const path = `${u.user!.id}/catalog/${Date.now()}-${file.name.replace(/[^a-zA-Z0-9.]+/g, "-").toLowerCase()}`;
-  const { error } = await c.storage.from("media").upload(path, file, { upsert: false, contentType: file.type });
+  const blob = await shrink(file);
+  const ext = blob.type === "image/webp" ? "webp" : (file.name.split(".").pop() || "jpg").toLowerCase();
+  const base = file.name.replace(/\.[^.]+$/, "").replace(/[^a-zA-Z0-9]+/g, "-").toLowerCase().slice(0, 40);
+  const path = `${u.user!.id}/catalog/${Date.now()}-${base}.${ext}`;
+  const { error } = await c.storage.from("media").upload(path, blob, { upsert: false, contentType: blob.type || file.type });
   if (error) throw error;
   return c.storage.from("media").getPublicUrl(path).data.publicUrl;
 }

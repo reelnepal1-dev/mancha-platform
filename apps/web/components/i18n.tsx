@@ -94,6 +94,8 @@ const D: Record<string, { en: string; ne: string }> = {
   "submit.isbn": { en: "ISBN (optional)", ne: "ISBN (ऐच्छिक)" },
   "submit.cover": { en: "Cover image link", ne: "आवरण तस्बिर लिंक" },
   "submit.about": { en: "About the book", ne: "किताबको बारेमा" },
+  "submit.photoNote": { en: "No need to upload a poster. After we review, our team will contact you on WhatsApp or email for the poster and photos.", ne: "पोस्टर अपलोड गर्नु पर्दैन। जाँचपछि हाम्रो टोलीले पोस्टर र फोटोका लागि ह्वाट्सएप वा इमेलमा सम्पर्क गर्नेछ।" },
+  "submit.photoNoteBook": { en: "No need to upload a cover. After we review, our team will contact you on WhatsApp or email for the cover photo.", ne: "आवरण अपलोड गर्नु पर्दैन। जाँचपछि हाम्रो टोलीले आवरण फोटोका लागि ह्वाट्सएप वा इमेलमा सम्पर्क गर्नेछ।" },
   "submit.featuredBook": { en: "I want my book featured", ne: "मेरो किताब Featured गर्नुहोस्" },
   "submit.organizer": { en: "Group / organizer", ne: "समूह / आयोजक" },
   "submit.venue": { en: "Venue", ne: "स्थान" },

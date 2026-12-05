@@ -89,7 +89,6 @@ export function SubmitForm() {
               {txt("price_npr", t("submit.bookPrice"), "number")}
               {txt("pages", t("submit.pages"), "number")}
               {txt("isbn", t("submit.isbn"), "text", true)}
-              {txt("poster_url", t("submit.cover"), "url", true)}
             </>
           ) : (
             <>
@@ -102,7 +101,6 @@ export function SubmitForm() {
               {txt("end_date", t("submit.end"), "date")}
               {txt("price_text", t("submit.price"))}
               {txt("booking_url", t("submit.booking"), "url")}
-              {txt("poster_url", t("submit.poster"), "url", true)}
             </>
           )}
           <Field label={t(isBook ? "submit.about" : "submit.details")} wide>
@@ -113,6 +111,7 @@ export function SubmitForm() {
           {txt("contact_email", t("submit.email"), "email", true)}
         </div>
       </Card>
+      <p className="glass rounded-2xl p-4 text-sm text-muted">📷 <T k={isBook ? "submit.photoNoteBook" : "submit.photoNote"} /></p>
       <button type="button" onClick={() => set("wants_featured", !f.wants_featured)} className={`flex w-full items-center gap-3 rounded-2xl p-4 text-left ring-1 ${f.wants_featured ? "bg-brand/20 ring-ticket/50" : "glass"}`}>
         <span className="text-2xl">★</span>
         <span className="flex-1">
