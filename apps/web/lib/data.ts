@@ -54,6 +54,21 @@ export async function getPlays(): Promise<Play[]> {
   return visible((data as unknown as Play[] | null) ?? []);
 }
 
+/** Plays that ended in the last `days` days, newest first — still open for post-show ratings. */
+export async function getRecentlyEndedPlays(days = 60): Promise<Play[]> {
+  if (!supabase) return [];
+  const since = new Date(Date.now() - days * 86400000).toISOString().slice(0, 10);
+  const { data, error } = await supabase
+    .from("plays")
+    .select(PLAY_FIELDS)
+    .neq("status", "cancelled")
+    .lt("end_date", todayNPT())
+    .gte("end_date", since)
+    .order("end_date", { ascending: false });
+  if (error) console.warn("getRecentlyEndedPlays:", error.message);
+  return visible((data as unknown as Play[] | null) ?? []);
+}
+
 export async function getPlay(id: string): Promise<Play | null> {
   if (!supabase) return null;
   const { data } = await supabase

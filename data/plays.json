@@ -160,8 +160,8 @@
    "title_ne": "वीर गणेशमान",
    "venue": "Sarwanam Theatre",
    "start_date": "2026-11-20",
-   "end_date": "2026-12-05",
-   "show_times": "5:15 PM daily except Thursday; extra 1:00 PM show on Saturday",
+   "end_date": "2026-12-19",
+   "show_times": "5:15 PM daily except Thursday (gate opens 5:00 PM); extra 1:00 PM show on Saturday",
    "duration_minutes": 120,
    "director": "Ashesh Malla",
    "playwright": "Ashesh Malla (concept and adaptation)",
@@ -215,9 +215,22 @@
    "booking_url": "https://thuprai.com/event/drama-bir-ganeshman/",
    "tiers": [
     {
-     "tier_name": "General",
+     "tier_name": "Premium",
+     "price_npr": 1000,
+     "description": "Pick seats on Thuprai",
+     "sort_order": 0
+    },
+    {
+     "tier_name": "Regular",
+     "price_npr": 500,
+     "description": "Pick seats on Thuprai",
+     "sort_order": 1
+    },
+    {
+     "tier_name": "Student",
      "price_npr": 300,
-     "description": "Thuprai"
+     "description": "Valid student ID required at entry",
+     "sort_order": 2
     }
    ],
    "sources": [

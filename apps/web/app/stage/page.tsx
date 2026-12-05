@@ -20,6 +20,9 @@ export default async function StagePage() {
         <h1 className="text-4xl font-bold tracking-tight text-text sm:text-5xl"><T k="stage.title" /></h1>
         <p className="mt-1 text-muted"><T k="stage.sub" /></p>
         <div className="mt-3 flex flex-wrap gap-2 text-sm">
+          <Link href="/rate/" className="rounded-full bg-primary px-4 py-2 font-semibold text-bg transition hover:brightness-110">
+            <T k="stage.rate" />
+          </Link>
           <Link href="/stage/theatres/" className="glass rounded-full px-4 py-2 font-medium text-text transition hover:bg-white/10">
             <T k="stage.theatres" />
           </Link>

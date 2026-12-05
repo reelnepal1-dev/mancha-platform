@@ -48,6 +48,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             <span className="flex flex-wrap justify-center gap-4">
               <Link href="/stage/theatres/" className="hover:text-text"><T k="footer.theatres" /></Link>
               <Link href="/events/galleries/" className="hover:text-text"><T k="footer.galleries" /></Link>
+              <Link href="/rate/" className="hover:text-text"><T k="rate.title" /></Link>
               <Link href="/books/" className="hover:text-text"><T k="nav.books" /></Link>
               <Link href="/submit/" className="font-semibold text-primary hover:underline"><T k="nav.list" /></Link>
             </span>

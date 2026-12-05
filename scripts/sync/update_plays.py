@@ -132,6 +132,12 @@ def main() -> None:
                  "description": t.get("description"), "sort_order": t.get("sort_order", i)},
                 on_conflict="play_id,tier_name",
             ).execute()
+        if p.get("tiers"):
+            # The JSON is the full price list: drop tiers that are no longer in it.
+            keep = {t["tier_name"] for t in p["tiers"]}
+            for old in sb.table("play_ticket_tiers").select("id,tier_name").eq("play_id", play_id).execute().data:
+                if old["tier_name"] not in keep:
+                    sb.table("play_ticket_tiers").delete().eq("id", old["id"]).execute()
         ok += 1
         log.info("Upserted %s (%s)", p["title"], row["status"])
 

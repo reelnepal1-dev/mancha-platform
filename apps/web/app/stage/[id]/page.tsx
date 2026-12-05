@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { BookButton } from "@/components/BookButton";
 import { PlayStatusBadge } from "@/components/PlayStatusBadge";
 import { Poster } from "@/components/Poster";
+import { PlayRatingBox } from "@/components/RateBrowser";
 import { Reviews } from "@/components/Reviews";
 import { getPlay, getPlays, getReviews } from "@/lib/data";
 import { formatDate, languageName, npr, truncate } from "@/lib/format";
@@ -167,6 +168,7 @@ export default async function PlayPage({ params }: PageProps<"/stage/[id]">) {
         </section>
       )}
 
+      <PlayRatingBox play={{ id: play.id, start_date: play.start_date }} />
       <Reviews kind="play" id={play.id} initial={reviews} />
     </article>
   );
