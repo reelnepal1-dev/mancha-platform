@@ -6,6 +6,7 @@ import { usePathname } from "next/navigation";
 import { SHOW_MOVIES } from "@/lib/features";
 
 import { LangToggle, T } from "./i18n";
+import { NotifyBell } from "./NotifyBell";
 
 const ICON: Record<string, string> = {
   home: "M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z",
@@ -82,6 +83,7 @@ export function Header() {
             <Link href="/submit/" className="hidden rounded-xl bg-brand px-3.5 py-2 text-sm font-semibold text-white shadow-lg shadow-ticket/25 transition hover:brightness-110 lg:inline-block">
               + <T k="nav.list" />
             </Link>
+            <NotifyBell />
             <LangToggle />
           </div>
         </div>
