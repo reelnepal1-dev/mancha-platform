@@ -8,11 +8,12 @@ import { EVENT_CATEGORY_LABEL } from "@/lib/format";
 import { sb } from "@/lib/supabaseBrowser";
 
 import { Crud, type FieldDef } from "./Crud";
+import { PartnersAdmin } from "./PartnersAdmin";
 import { Submissions } from "./Submissions";
 import { TiersEditor } from "./TiersEditor";
 import { Btn, Card, Field, inputCls, Pill } from "./ui";
 
-type Tab = "home" | "plays" | "events" | "venues" | "inbox" | "books" | "orders" | "settings";
+type Tab = "home" | "plays" | "events" | "venues" | "inbox" | "books" | "orders" | "partners" | "settings";
 const TABS: { id: Tab; label: string; icon: string }[] = [
   { id: "home", label: "Dashboard", icon: "◎" },
   { id: "inbox", label: "Inbox", icon: "✉" },
@@ -21,6 +22,7 @@ const TABS: { id: Tab; label: string; icon: string }[] = [
   { id: "venues", label: "Venues", icon: "📍" },
   { id: "books", label: "Books", icon: "📚" },
   { id: "orders", label: "Orders", icon: "🧾" },
+  { id: "partners", label: "Partners", icon: "☕" },
   { id: "settings", label: "Settings", icon: "⚙" },
 ];
 
@@ -350,6 +352,7 @@ export function AdminApp() {
           )}
         />
       )}
+      {tab === "partners" && <PartnersAdmin />}
       {tab === "settings" && <Settings log={log} />}
     </div>
   );

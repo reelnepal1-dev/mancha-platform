@@ -15,15 +15,20 @@ const ICON: Record<string, string> = {
   books: "M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5zM4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5",
   learn: "M22 10 12 5 2 10l10 5 10-5zM6 12v5c3 2 9 2 12 0v-5",
   movies: "M4 5h16v14H4zM8 5v14M16 5v14M4 9h4M4 15h4M16 9h4M16 15h4",
+  partners: "M3 9 4.5 4h15L21 9M3 9v11h18V9M3 9h18M3 9a3 3 0 0 0 6 0 3 3 0 0 0 6 0 3 3 0 0 0 6 0M9 20v-5h6v5",
 };
 
-const NAV = [
+type NavItem = { href: string; k: string; icon: string; desktopOnly?: boolean };
+
+const NAV: NavItem[] = [
   { href: "/", k: "nav.home", icon: "home" },
   { href: "/stage/", k: "nav.stage", icon: "stage" },
   { href: "/events/", k: "nav.events", icon: "events" },
   ...(SHOW_MOVIES ? [{ href: "/movies/", k: "nav.movies", icon: "movies" }] : []),
   { href: "/books/", k: "nav.books", icon: "books" },
   { href: "/stage/learn/", k: "nav.learn", icon: "learn" },
+  // Phones keep a 5-tab bottom bar; Partners is reachable there from the footer.
+  { href: "/partners/", k: "nav.partners", icon: "partners", desktopOnly: true },
 ];
 
 const isActive = (path: string, href: string) =>
@@ -91,7 +96,7 @@ export function Header() {
 
       {/* App-style bottom bar on phones: max 5 tabs, icon + label */}
       <nav className="fixed inset-x-3 bottom-3 z-40 flex justify-around rounded-2xl bg-bg/90 px-1.5 py-1.5 shadow-2xl shadow-black/60 ring-1 ring-white/10 backdrop-blur-xl md:hidden" aria-label="Main">
-        {NAV.map((n) => {
+        {NAV.filter((n) => !n.desktopOnly).map((n) => {
           const on = isActive(path, n.href);
           return (
             <Link

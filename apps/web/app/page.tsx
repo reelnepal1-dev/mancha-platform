@@ -5,10 +5,12 @@ import { EventCard } from "@/components/EventCard";
 import { NowShowingBanner } from "@/components/NowShowingBanner";
 import { T } from "@/components/i18n";
 import { MovieCard } from "@/components/MovieCard";
+import { PartnersStrip } from "@/components/PartnersStrip";
 import { PlayCard } from "@/components/PlayCard";
 import { Section } from "@/components/Section";
 import { getMovies, getPlays, getUpcomingEvents, isFeatured } from "@/lib/data";
 import { SHOW_MOVIES } from "@/lib/features";
+import { getPartners } from "@/lib/partners";
 import { playTiming } from "@/lib/playStatus";
 
 export const metadata: Metadata = {
@@ -98,6 +100,8 @@ export default async function Home() {
           ))}
         </div>
       </Section>
+
+      <PartnersStrip partners={getPartners()} />
 
       <Link href="/submit/" className="group relative block overflow-hidden rounded-[2rem] p-6 ring-1 ring-white/10 sm:p-10">
         <div className="absolute inset-0 bg-gradient-to-br from-violet/35 via-ticket/15 to-sunset/10" />
