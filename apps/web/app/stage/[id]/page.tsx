@@ -8,6 +8,7 @@ import { PlayRatingBox } from "@/components/RateBrowser";
 import { Reviews } from "@/components/Reviews";
 import { getPlay, getPlays, getReviews } from "@/lib/data";
 import { formatDate, languageName, npr, truncate } from "@/lib/format";
+import "./playbill.css";
 
 export const dynamicParams = false;
 const PLACEHOLDER = "_";
@@ -134,42 +135,50 @@ export default async function PlayPage({ params }: PageProps<"/stage/[id]">) {
       </section>
 
       {play.synopsis && (
-        <section className="space-y-2">
-          <h2 className="text-2xl font-bold text-text">About the play</h2>
-          <p className="max-w-3xl leading-7 text-muted">{play.synopsis}</p>
+        <section className="pb-story">
+          <div className="pb-divider" aria-hidden />
+          <h2>The story</h2>
+          <p>{play.synopsis}</p>
         </section>
       )}
 
-      {crew.length > 0 && (
-        <section className="space-y-3">
-          <h2 className="text-2xl font-bold text-text">Crew</h2>
-          <dl className="grid gap-x-6 gap-y-3 text-sm sm:grid-cols-2 lg:grid-cols-3">
-            {crew.map((c) => (
-              <div key={`${c.name}-${c.role ?? ""}`} className="rounded-lg bg-card px-3 py-2 ring-1 ring-white/10">
-                <dt className="text-xs uppercase tracking-wide text-muted">{c.role ?? "Crew"}</dt>
-                <dd className="font-medium text-text">{c.name}</dd>
-              </div>
-            ))}
-          </dl>
-        </section>
-      )}
-
-      {cast.length > 0 && (
-        <section className="space-y-3">
-          <h2 className="text-2xl font-bold text-text">Cast</h2>
-          <ul className="flex flex-wrap gap-2">
-            {cast.map((c) => (
-              <li key={`${c.name}-${c.role ?? ""}`} className="rounded-lg bg-card px-3 py-2 text-sm ring-1 ring-white/10">
-                <span className="font-medium text-text">{c.name}</span>
-                {c.role && <span className="text-muted"> as {c.role}</span>}
-              </li>
-            ))}
+      {(play.playwright || play.director || play.language || crew.length > 0 || cast.length > 0) && (
+        <section className="pb-playbill" aria-label="Playbill">
+          <p className="pb-kicker">Playbill</p>
+          <h2 className="pb-title">{play.title}</h2>
+          {play.theatre_group && <p className="pb-sub">{play.theatre_group}</p>}
+          <ul>
+            {play.playwright && <PbLine k="Playwright" v={play.playwright} />}
+            {play.director && <PbLine k="Director" v={play.director} />}
+            {play.language && <PbLine k="Language" v={languageName(play.language) ?? play.language} />}
           </ul>
+          {crew.length > 0 && (
+            <>
+              <h3>Crew</h3>
+              <ul>{crew.map((c) => <PbLine key={`${c.name}-${c.role ?? ""}`} k={c.role ?? "Crew"} v={c.name} />)}</ul>
+            </>
+          )}
+          {cast.length > 0 && (
+            <>
+              <h3>Cast</h3>
+              <ul>{cast.map((c) => <PbLine key={`${c.name}-${c.role ?? ""}`} k={c.role || "—"} v={c.name} />)}</ul>
+            </>
+          )}
         </section>
       )}
 
       <PlayRatingBox play={{ id: play.id, start_date: play.start_date }} />
       <Reviews kind="play" id={play.id} initial={reviews} />
     </article>
+  );
+}
+
+function PbLine({ k, v }: { k: string; v: string }) {
+  return (
+    <li className="pb-line">
+      <span>{k}</span>
+      <i aria-hidden />
+      <span>{v}</span>
+    </li>
   );
 }
