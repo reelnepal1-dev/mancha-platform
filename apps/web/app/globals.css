@@ -1,6 +1,6 @@
 @import "tailwindcss";
 
-@theme inline {
+@theme {
   --color-bg: #07070a;
   --color-card: #111116;
   --color-primary: #c6f432;
@@ -10,6 +10,10 @@
   --color-text: #f5f5f7;
   --color-muted: #a1a1aa;
   --color-line: #24242c;
+}
+
+@theme inline {
+  --font-logo: var(--font-rozha), "Noto Sans Devanagari", serif;
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, "Noto Sans Devanagari", sans-serif;
   --font-display: var(--font-grotesk), var(--font-inter), ui-sans-serif, system-ui, sans-serif;
 }
@@ -79,3 +83,39 @@ html[lang="ne"] *, :lang(ne) {
   letter-spacing: 0 !important;
 }
 html[lang="ne"] h1 { line-height: 1.15 !important; }
+
+/* ---------- Paper (light) mode: Nepali lokta paper ---------- */
+html[data-theme="paper"] {
+  color-scheme: light;
+  --color-bg: #efe3c8;
+  --color-card: #f8f0dc;
+  --color-primary: #4f7a0a;
+  --color-ticket: #c2185b;
+  --color-violet: #5b3fd6;
+  --color-sunset: #c25a00;
+  --color-text: #22180f;
+  --color-muted: #6b5a49;
+  --color-line: #d6c49d;
+  --color-white: #3a2a18;
+  --color-black: #5a4630;
+}
+html[data-theme="paper"] body {
+  background-color: #efe3c8;
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .34 0 0 0 0 .2 0 0 0 .16 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),
+    repeating-linear-gradient(97deg, transparent 0 38px, rgb(150 110 60 / .05) 38px 39px, transparent 39px 83px);
+}
+html[data-theme="paper"] .text-white,
+html[data-theme="paper"] .bg-brand { color: #fff; }
+html[data-theme="paper"] .bg-brand .text-white { color: #fff; }
+html[data-theme="paper"] .glass {
+  background: rgb(255 250 238 / .7);
+  border-color: #d6c49d;
+}
+html[data-theme="paper"] [aria-hidden].-z-10 { opacity: .35; }
+html[data-theme="paper"] img { filter: none; }
+
+/* ---------- Side menu ---------- */
+@keyframes slide-in { from { transform: translateX(100%); } to { transform: none; } }
+.side-panel { animation: slide-in .25s cubic-bezier(.2,.7,.2,1) both; }
+@media (prefers-reduced-motion: reduce) { .side-panel { animation: none; } }

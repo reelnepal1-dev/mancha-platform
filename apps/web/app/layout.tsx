@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Inter, Space_Grotesk } from "next/font/google";
+import { Inter, Rozha_One, Space_Grotesk } from "next/font/google";
 import Link from "next/link";
 
 import { Header } from "@/components/Header";
@@ -11,6 +11,10 @@ import "./globals.css";
 
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter", display: "swap" });
 const grotesk = Space_Grotesk({ subsets: ["latin"], variable: "--font-grotesk", display: "swap" });
+const rozha = Rozha_One({ weight: "400", subsets: ["devanagari"], variable: "--font-rozha", display: "swap" });
+
+/** Applies the saved dark/paper theme before paint. */
+const THEME_BOOT = `try{var t=localStorage.getItem("mancha.theme");if(t==="paper")document.documentElement.dataset.theme="paper"}catch(e){}`;
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -30,7 +34,10 @@ export const viewport: Viewport = { themeColor: "#07070A", colorScheme: "dark" }
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`h-full antialiased ${inter.variable} ${grotesk.variable}`}>
+    <html lang="en" suppressHydrationWarning className={`h-full antialiased ${inter.variable} ${grotesk.variable} ${rozha.variable}`}>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: THEME_BOOT }} />
+      </head>
       <body className="relative flex min-h-full flex-col overflow-x-hidden bg-bg font-sans text-text">
         {/* ambient glow */}
         <div aria-hidden className="pointer-events-none fixed inset-0 -z-10 overflow-hidden">
@@ -45,7 +52,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <footer className="mx-auto mb-24 w-full max-w-6xl px-4 md:mb-6">
           <div className="glass flex flex-col items-center justify-between gap-3 rounded-2xl px-5 py-4 text-xs text-muted sm:flex-row">
             <span>
-              <span className="font-display font-bold text-text">mancha</span> · मञ्च · <T k="footer.tag" />
+              <span className="font-logo text-base text-ticket">मञ्च</span> <span className="font-display font-bold text-text">mancha</span> · <T k="footer.tag" />
             </span>
             <span className="flex flex-wrap justify-center gap-4">
               <Link href="/stage/theatres/" className="hover:text-text"><T k="footer.theatres" /></Link>

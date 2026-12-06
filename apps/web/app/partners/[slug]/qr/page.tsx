@@ -55,7 +55,7 @@ export default async function PartnerQrPage({ params }: PageProps<"/partners/[sl
       {/* A6 stand: 105 × 148 mm */}
       <div
         id="qr-stand"
-        className="mx-auto flex flex-col overflow-hidden rounded-xl bg-white text-[#07070A] shadow-2xl shadow-black/60"
+        className="mx-auto flex flex-col overflow-hidden rounded-xl bg-[#ffffff] text-[#07070A] shadow-2xl shadow-black/60"
         style={{ width: "105mm", height: "148mm" }}
       >
         <div className="bg-brand flex items-center gap-[3mm] px-[7mm] py-[5mm] text-white">
