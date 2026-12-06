@@ -111,7 +111,7 @@ export function SubmitForm() {
           {txt("contact_email", t("submit.email"), "email", true)}
         </div>
       </Card>
-      <p className="glass rounded-2xl p-4 text-sm text-muted">📷 <T k={isBook ? "submit.photoNoteBook" : "submit.photoNote"} /></p>
+      <p className="glass rounded-2xl p-4 text-sm text-muted"><T k={isBook ? "submit.photoNoteBook" : "submit.photoNote"} /></p>
       <button type="button" onClick={() => set("wants_featured", !f.wants_featured)} className={`flex w-full items-center gap-3 rounded-2xl p-4 text-left ring-1 ${f.wants_featured ? "bg-brand/20 ring-ticket/50" : "glass"}`}>
         <span className="text-2xl">★</span>
         <span className="flex-1">
