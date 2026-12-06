@@ -44,6 +44,8 @@ function Icon({ name, className = "" }: { name: string; className?: string }) {
 
 export function Header() {
   const path = usePathname() || "/";
+  // The Living Stage preview (/preview/) draws its own proposed navigation.
+  if (path.startsWith("/preview")) return null;
   if (path.startsWith("/admin")) {
     return (
       <header className="sticky top-0 z-40 px-3 pt-3">
