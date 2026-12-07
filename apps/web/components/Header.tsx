@@ -66,7 +66,7 @@ function useTheme() {
     else delete document.documentElement.dataset.theme;
     try { localStorage.setItem("mancha.theme", next ? "paper" : "dark"); } catch {}
     const meta = document.querySelector('meta[name="theme-color"]');
-    if (meta) meta.setAttribute("content", next ? "#efe3c8" : "#07070A");
+    if (meta) meta.setAttribute("content", next ? "#f4ecdd" : "#07070A");
   };
   return { paper, toggle };
 }
