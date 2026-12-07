@@ -25,6 +25,8 @@ const ICON: Record<string, string> = {
   theatres: "M3 21V8l9-5 9 5v13M3 21h18M8 21v-6h8v6",
   galleries: "M4 4h16v16H4zM4 15l5-5 5 5 2-2 4 4",
   submit: "M12 5v14M5 12h14",
+  shop: "M5 8h14l-1 12H6zM9 8V6a3 3 0 0 1 6 0v2",
+  reading: "M9 2h6l3 7H6zM12 9v9M8 22h8M12 18v4",
   partners: "M3 9 4.5 4h15L21 9M3 9v11h18V9M3 9h18M3 9a3 3 0 0 0 6 0 3 3 0 0 0 6 0 3 3 0 0 0 6 0M9 20v-5h6v5",
 };
 
@@ -49,6 +51,8 @@ const ALL: { href: string; k: string; icon: string }[] = [
   ...(SHOW_MOVIES ? [{ href: "/movies/", k: "nav.movies", icon: "movies" }] : []),
   { href: "/rate/", k: "rate.title", icon: "rate" },
   { href: "/books/", k: "nav.books", icon: "books" },
+  { href: "/reading/", k: "nav.reading", icon: "reading" },
+  { href: "/shop/", k: "nav.shop", icon: "shop" },
   { href: "/stage/learn/", k: "footer.learn", icon: "learn" },
   { href: "/stage/theatres/", k: "footer.theatres", icon: "theatres" },
   { href: "/events/galleries/", k: "footer.galleries", icon: "galleries" },

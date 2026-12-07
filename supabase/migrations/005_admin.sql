@@ -46,7 +46,7 @@ end $$;
 -- ---------- submissions (theatres / organisers list their show) ----------
 create table if not exists public.submissions (
   id             uuid primary key default gen_random_uuid(),
-  kind           text not null default 'play' check (kind in ('play','event','course','book','other')),
+  kind           text not null default 'play' check (kind in ('play','event','course','book','place','product','other')),
   title          text not null check (char_length(title) between 2 and 200),
   organizer      text,
   contact_name   text,
@@ -79,7 +79,7 @@ alter table public.submissions
   add column if not exists price_npr integer, add column if not exists pages integer,
   add column if not exists isbn text;
 alter table public.submissions drop constraint if exists submissions_kind_check;
-alter table public.submissions add constraint submissions_kind_check check (kind in ('play','event','course','book','other'));
+alter table public.submissions add constraint submissions_kind_check check (kind in ('play','event','course','book','place','product','other'));
 
 alter table public.submissions enable row level security;
 drop policy if exists "anyone can submit" on public.submissions;

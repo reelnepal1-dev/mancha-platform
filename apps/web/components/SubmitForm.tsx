@@ -7,7 +7,7 @@ import { sb } from "@/lib/supabaseBrowser";
 import { T, useLang } from "./i18n";
 import { Btn, Card, Field, inputCls } from "./admin/ui";
 
-const KINDS = ["play", "event", "course", "book", "other"] as const;
+const KINDS = ["play", "event", "course", "book", "place", "product", "other"] as const;
 const NUM = ["price_npr", "pages"];
 
 export function SubmitForm() {
@@ -20,6 +20,8 @@ export function SubmitForm() {
     if (k && (KINDS as readonly string[]).includes(k)) setF((x) => ({ ...x, kind: k }));
   }, []);
   const isBook = f.kind === "book";
+  const isPlace = f.kind === "place";
+  const isProduct = f.kind === "product";
   const set = (k: string, v: string | boolean) => setF((x) => ({ ...x, [k]: v }));
   const txt = (k: string, label: string, type = "text", wide = false) => (
     <Field label={label} wide={wide}>
@@ -40,7 +42,7 @@ export function SubmitForm() {
     <div className="space-y-6">
       <div className="animate-rise">
         <h1 className="text-4xl font-bold tracking-tight sm:text-5xl"><T k={`submit.h1.${String(f.kind)}`} /></h1>
-        <p className="mt-1 text-muted"><T k={isBook ? "submit.subBook" : "submit.sub"} /></p>
+        <p className="mt-1 text-muted"><T k={isBook ? "submit.subBook" : isPlace ? "submit.subPlace" : isProduct ? "submit.subProduct" : "submit.sub"} /></p>
       </div>
     <form
       className="space-y-4"
@@ -71,7 +73,25 @@ export function SubmitForm() {
       </div>
       <Card>
         <div className="grid gap-4 sm:grid-cols-2">
-          {isBook ? (
+          {isPlace ? (
+            <>
+              {txt("title", t("submit.placeName") + " *", "text", true)}
+              {txt("venue", t("submit.address"))}
+              {txt("city", t("submit.city"))}
+              {txt("show_times", t("submit.hours"))}
+              {txt("price_text", t("submit.seatFee"))}
+              {txt("booking_url", t("submit.placeLink"), "url", true)}
+            </>
+          ) : isProduct ? (
+            <>
+              {txt("title", t("submit.productName") + " *", "text", true)}
+              {txt("organizer", t("submit.seller"))}
+              {txt("genre", t("submit.category"))}
+              {txt("price_npr", t("submit.bookPrice"), "number")}
+              {txt("city", t("submit.city"))}
+              {txt("booking_url", t("submit.placeLink"), "url")}
+            </>
+          ) : isBook ? (
             <>
               {txt("title", t("submit.bookTitle") + " *", "text", true)}
               {txt("author", t("submit.author"))}
@@ -103,7 +123,7 @@ export function SubmitForm() {
               {txt("booking_url", t("submit.booking"), "url")}
             </>
           )}
-          <Field label={t(isBook ? "submit.about" : "submit.details")} wide>
+          <Field label={t(isBook ? "submit.about" : isPlace ? "submit.placeAbout" : isProduct ? "submit.productAbout" : "submit.details")} wide>
             <textarea rows={4} className={inputCls} value={String(f.details ?? "")} onChange={(e) => set("details", e.target.value)} />
           </Field>
           {txt("contact_name", t("submit.contactName"))}
