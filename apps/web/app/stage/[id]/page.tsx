@@ -134,6 +134,7 @@ export default async function PlayPage({ params }: PageProps<"/stage/[id]">) {
         )}
       </section>
 
+      <div className="grid items-start gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,520px)]">
       {play.synopsis && (
         <section className="pb-story">
           <div className="pb-divider" aria-hidden />
@@ -166,6 +167,7 @@ export default async function PlayPage({ params }: PageProps<"/stage/[id]">) {
           )}
         </section>
       )}
+      </div>
 
       <PlayRatingBox play={{ id: play.id, start_date: play.start_date }} />
       <Reviews kind="play" id={play.id} initial={reviews} />

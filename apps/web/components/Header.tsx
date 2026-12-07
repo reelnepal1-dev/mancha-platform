@@ -108,7 +108,7 @@ export function Header() {
   if (path.startsWith("/admin")) {
     return (
       <header className="sticky top-0 z-40 px-3 pt-3">
-        <div className="glass mx-auto flex max-w-6xl items-center justify-between rounded-2xl px-3 py-2">
+        <div className="glass mx-auto flex max-w-7xl items-center justify-between rounded-2xl px-3 py-2">
           <Link href="/" className="flex items-center gap-2.5">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src="/logo-mark.svg" alt="" width={30} height={30} />
@@ -123,7 +123,7 @@ export function Header() {
   return (
     <>
       <header className="sticky top-0 z-40 px-3 pt-3">
-        <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 rounded-2xl bg-bg/90 px-3 py-2 shadow-2xl shadow-black/40 ring-1 ring-white/10 backdrop-blur-xl">
+        <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 rounded-2xl bg-bg/90 px-3 py-2 shadow-2xl shadow-black/40 ring-1 ring-white/10 backdrop-blur-xl">
           <Link href="/" className="flex min-h-11 shrink-0 items-center" aria-label="Mancha home">
             <Logo />
           </Link>

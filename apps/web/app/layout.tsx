@@ -48,8 +48,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <LangProvider>
         <RefTracker />
         <Header />
-        <main className="mx-auto w-full max-w-6xl flex-1 px-4 pb-28 pt-8 md:pb-12">{children}</main>
-        <footer className="mx-auto mb-24 w-full max-w-6xl px-4 md:mb-6">
+        <main className="mx-auto w-full max-w-7xl flex-1 px-4 pb-28 lg:px-8 pt-8 md:pb-12">{children}</main>
+        <footer className="mx-auto mb-24 w-full max-w-7xl px-4 md:mb-6">
           <div className="glass flex flex-col items-center justify-between gap-3 rounded-2xl px-5 py-4 text-xs text-muted sm:flex-row">
             <span>
               <span className="font-logo text-base text-ticket">मञ्च</span> <span className="font-display font-bold text-text">mancha</span> · <T k="footer.tag" />
