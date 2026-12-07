@@ -64,12 +64,12 @@ export function NowShowingBanner({ plays }: { plays: Play[] }) {
                   <p className="flex items-center gap-2 text-xs font-bold uppercase tracking-[0.25em] text-primary">
                     <span className="h-2 w-2 animate-pulse rounded-full bg-primary" /> <T k="banner.now" />
                   </p>
-                  <h2 className="text-4xl font-bold leading-[0.95] tracking-tighter text-white sm:text-6xl"><L en={p.title} ne={p.title_ne} /></h2>
-                  <p className="text-sm text-white/80">
+                  <h2 className="text-4xl font-bold leading-[0.95] tracking-tighter text-text sm:text-6xl"><L en={p.title} ne={p.title_ne} /></h2>
+                  <p className="text-sm text-text/80">
                     🎭 {p.venue?.name ?? <T k="venueTba" />}
                     {p.venue?.city ? `, ${p.venue.city}` : ""}
                   </p>
-                  <div className="flex flex-wrap items-center gap-2 text-xs text-white/70">
+                  <div className="flex flex-wrap items-center gap-2 text-xs text-text/70">
                     <PlayStatusBadge start_date={p.start_date} end_date={p.end_date} status={p.status} />
                     {p.start_date && (
                       <span>
