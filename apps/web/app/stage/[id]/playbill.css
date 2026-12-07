@@ -1,8 +1,8 @@
 /* Story + playbill credits for play pages (from the Living Stage preview) */
 .pb-story { display: grid; gap: 12px; }
 .pb-divider { height: 10px; width: 100%; max-width: 560px; background: repeating-linear-gradient(90deg, #FF9F43 0 14px, transparent 14px 20px, #FF4D8D 20px 34px, transparent 34px 40px, #7C5CFF 40px 54px, transparent 54px 60px, #C6F432 60px 74px, transparent 74px 80px); opacity: .85; border-radius: 2px; }
-.pb-story h2 { font-family: Georgia, "Times New Roman", serif; font-size: clamp(28px, 7.5vw, 40px); font-weight: 700; color: #F5F5F7; }
-.pb-story p { font-size: 18px; line-height: 1.75; max-width: 62ch; color: #d4d4d8; }
+.pb-story h2 { font-family: Georgia, "Times New Roman", serif; font-size: clamp(28px, 7.5vw, 40px); font-weight: 700; color: var(--color-text); }
+.pb-story p { font-size: 18px; line-height: 1.75; max-width: 62ch; color: color-mix(in oklab, var(--color-text) 86%, var(--color-bg)); }
 
 .pb-playbill {
   margin-left: auto; margin-right: auto; width: min(100%, 560px);
