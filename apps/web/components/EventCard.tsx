@@ -1,3 +1,5 @@
+import Link from "next/link";
+
 import { EVENT_CATEGORY_LABEL, formatEventWhen, npr } from "@/lib/format";
 import type { EventItem } from "@/lib/types";
 
@@ -21,7 +23,7 @@ export function EventCard({ event }: { event: EventItem }) {
           {event.is_featured && <span className="rounded-full bg-brand px-2.5 py-0.5 text-[11px] font-bold text-white"><T k="featured" /></span>}
           <PriceBadge isFree={event.is_free} min={event.price_min_npr} max={event.price_max_npr} />
         </div>
-        <h3 className="text-lg font-bold leading-snug text-text"><L en={event.title} ne={(event as { title_ne?: string | null }).title_ne} /></h3>
+        <h3 className="text-lg font-bold leading-snug text-text"><Link href={`/events/${event.id}/`} className="hover:underline"><L en={event.title} ne={(event as { title_ne?: string | null }).title_ne} /></Link></h3>
         <p className="text-xs font-medium text-primary">{formatEventWhen(event.starts_at, event.ends_at)}</p>
         {event.venue && (
           <p className="text-xs text-muted">
@@ -48,7 +50,7 @@ export function EventCard({ event }: { event: EventItem }) {
             className="[&>button]:!px-3 [&>button]:!py-2 [&>button]:!text-xs"
             emoji={event.category === "concert" ? "🎶" : event.category === "exhibition" ? "🎨" : event.category === "literature" || event.category === "book_fair" ? "📚" : "✨"}
             title={event.title}
-            path="/events/"
+            path={`/events/${event.id}/`}
             lines={[
               `📅 ${formatEventWhen(event.starts_at, event.ends_at)}`,
               event.venue ? `📍 ${event.venue.name}, ${event.venue.city}` : null,
