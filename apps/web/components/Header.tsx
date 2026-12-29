@@ -27,6 +27,7 @@ const ICON: Record<string, string> = {
   submit: "M12 5v14M5 12h14",
   shop: "M5 8h14l-1 12H6zM9 8V6a3 3 0 0 1 6 0v2",
   reading: "M9 2h6l3 7H6zM12 9v9M8 22h8M12 18v4",
+  admin: "M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6l8-3zM9 12l2 2 4-4",
   partners: "M3 9 4.5 4h15L21 9M3 9v11h18V9M3 9h18M3 9a3 3 0 0 0 6 0 3 3 0 0 0 6 0 3 3 0 0 0 6 0M9 20v-5h6v5",
 };
 
@@ -58,6 +59,7 @@ const ALL: { href: string; k: string; icon: string }[] = [
   { href: "/events/galleries/", k: "footer.galleries", icon: "galleries" },
   { href: "/partners/", k: "footer.partners", icon: "partners" },
   { href: "/submit/", k: "nav.list", icon: "submit" },
+  { href: "/admin/", k: "nav.admin", icon: "admin" },
 ];
 
 function useTheme() {
