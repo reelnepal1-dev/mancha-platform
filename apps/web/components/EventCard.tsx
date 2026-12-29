@@ -44,7 +44,7 @@ export function EventCard({ event }: { event: EventItem }) {
           {event.is_free && !event.booking_url ? (
             <span className="text-xs text-muted"><T k="freeEntry" /></span>
           ) : (
-            <BookButton href={event.booking_url} labelKey={event.is_free ? "btn.register" : "btn.getTickets"} className="!px-4 !py-2 !text-xs" />
+            <BookButton href={event.booking_url} track={{ kind: "event", id: event.id, title: event.title }} promoCode={(event as { promo_code?: string | null }).promo_code} labelKey={event.is_free ? "btn.register" : "btn.getTickets"} className="!px-4 !py-2 !text-xs" />
           )}
           <ShareButton
             className="[&>button]:!px-3 [&>button]:!py-2 [&>button]:!text-xs"

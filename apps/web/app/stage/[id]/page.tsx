@@ -96,7 +96,7 @@ export default async function PlayPage({ params }: PageProps<"/stage/[id]">) {
           </dl>
 
           <div className="flex flex-wrap items-center gap-4">
-            <BookButton href={play.booking_url} />
+            <BookButton href={play.booking_url} track={{ kind: "play", id: play.id, title: play.title }} promoCode={(play as { promo_code?: string | null }).promo_code} />
             <ShareButton
               title={play.title_ne ? `${play.title} (${play.title_ne})` : play.title}
               lines={[

@@ -13,7 +13,7 @@ import { Submissions } from "./Submissions";
 import { TiersEditor } from "./TiersEditor";
 import { Btn, Card, Field, inputCls, Pill } from "./ui";
 
-type Tab = "home" | "plays" | "events" | "venues" | "inbox" | "books" | "orders" | "partners" | "settings";
+type Tab = "home" | "plays" | "events" | "venues" | "inbox" | "books" | "orders" | "partners" | "clicks" | "settings";
 const TABS: { id: Tab; label: string; icon: string }[] = [
   { id: "home", label: "Dashboard", icon: "◎" },
   { id: "inbox", label: "Inbox", icon: "✉" },
@@ -23,6 +23,7 @@ const TABS: { id: Tab; label: string; icon: string }[] = [
   { id: "books", label: "Books", icon: "📚" },
   { id: "orders", label: "Orders", icon: "🧾" },
   { id: "partners", label: "Partners", icon: "☕" },
+  { id: "clicks", label: "Referrals", icon: "📈" },
   { id: "settings", label: "Settings", icon: "⚙" },
 ];
 
@@ -51,6 +52,7 @@ const PLAY_FIELDS: FieldDef[] = [
   { key: "crew", label: "Crew", type: "people", hint: "Name — Role, one per line (needs migration 003)" },
   { key: "poster_url", label: "Poster", type: "image" },
   { key: "booking_url", label: "Booking link", type: "url" },
+  { key: "promo_code", label: "Partner promo code", type: "text", hint: "Shown next to Book, e.g. MANCHA. Sales with it are your commission" },
   { key: "status", label: "Status", type: "select", options: ["upcoming", "running", "ended", "cancelled"].map((v) => ({ value: v, label: v })), hint: "Dates update this automatically; use Cancelled to hide" },
   ...featuredFields,
 ];
@@ -70,6 +72,7 @@ const EVENT_FIELDS: FieldDef[] = [
   { key: "description", label: "Description (no spoilers)", type: "textarea" },
   { key: "poster_url", label: "Poster", type: "image" },
   { key: "booking_url", label: "Tickets / register link", type: "url" },
+  { key: "promo_code", label: "Partner promo code", type: "text", hint: "Shown next to Book, e.g. MANCHA. Sales with it are your commission" },
   { key: "status", label: "Status", type: "select", options: ["upcoming", "ongoing", "ended", "cancelled"].map((v) => ({ value: v, label: v })) },
   ...featuredFields,
 ];
@@ -230,6 +233,7 @@ export function AdminApp() {
 
       {tab === "home" && <Dashboard go={go} />}
       {tab === "inbox" && <Submissions log={log} />}
+      {tab === "clicks" && <Clicks />}
       {tab === "plays" && (
         <Crud
           table="plays"
@@ -473,6 +477,61 @@ function Alerts({ go }: { go: (t: Tab) => void }) {
         </div>
       )}
     </Card>
+  );
+}
+
+type Click = { created_at: string; kind: string; item_id: string | null; item_title: string | null; partner: string | null; visitor: string | null };
+
+/** Referral report: who Mancha sent where. Use it to agree commission with theatres and publishers. */
+function Clicks() {
+  const [days, setDays] = useState(30);
+  const [rows, setRows] = useState<Click[] | null>(null);
+  const [err, setErr] = useState("");
+  useEffect(() => {
+    const since = new Date(Date.now() - days * 864e5).toISOString();
+    sb()!.from("outbound_clicks").select("created_at,kind,item_id,item_title,partner,visitor").gte("created_at", since).order("created_at", { ascending: false }).limit(10000)
+      .then(({ data, error }) => { setErr(error?.message ?? ""); setRows((data as Click[]) ?? []); });
+  }, [days]);
+  const group = (key: (c: Click) => string) => {
+    const m = new Map<string, { clicks: number; people: Set<string> }>();
+    for (const c of rows ?? []) {
+      const k = key(c) || "—";
+      const g = m.get(k) ?? { clicks: 0, people: new Set() };
+      g.clicks++;
+      if (c.visitor) g.people.add(c.visitor);
+      m.set(k, g);
+    }
+    return [...m.entries()].map(([k, g]) => ({ k, clicks: g.clicks, people: g.people.size })).sort((a, b) => b.clicks - a.clicks);
+  };
+  const Table = ({ title, data }: { title: string; data: { k: string; clicks: number; people: number }[] }) => (
+    <Card className="space-y-2">
+      <p className="font-semibold">{title}</p>
+      {data.length ? (
+        <table className="w-full text-sm">
+          <thead><tr className="text-left text-xs text-muted"><th className="py-1">Name</th><th className="text-right">Clicks</th><th className="text-right">People</th></tr></thead>
+          <tbody>{data.slice(0, 20).map((r) => (<tr key={r.k} className="border-t border-white/5"><td className="py-1.5 pr-2">{r.k}</td><td className="text-right font-semibold">{r.clicks}</td><td className="text-right text-muted">{r.people}</td></tr>))}</tbody>
+        </table>
+      ) : <p className="text-sm text-muted">No clicks yet.</p>}
+    </Card>
+  );
+  const total = rows?.length ?? 0;
+  const people = new Set((rows ?? []).map((r) => r.visitor).filter(Boolean)).size;
+  return (
+    <div className="space-y-4">
+      <div className="flex flex-wrap gap-2">
+        {[7, 30, 90].map((d) => (
+          <button key={d} onClick={() => setDays(d)} className={`rounded-full px-3 py-1.5 text-xs font-semibold ${days === d ? "bg-primary text-bg" : "bg-white/5 text-muted"}`}>Last {d} days</button>
+        ))}
+      </div>
+      {err && <Card className="text-sm text-ticket">{err.includes("outbound_clicks") ? "Run migration 009 (in the SQL file) to start counting." : err}</Card>}
+      <div className="grid grid-cols-2 gap-3">
+        <Card><span className="block font-display text-4xl font-bold">{rows ? total : "…"}</span><span className="text-xs text-muted">Book clicks sent</span></Card>
+        <Card><span className="block font-display text-4xl font-bold">{rows ? people : "…"}</span><span className="text-xs text-muted">Different people</span></Card>
+      </div>
+      <Table title="By partner site" data={group((c) => c.partner ?? "")} />
+      <Table title="By show or event" data={group((c) => c.item_title ?? "")} />
+      <p className="text-xs text-muted">Every Book button adds utm_source=mancha to the partner's link, so they can also see your traffic in their own analytics.</p>
+    </div>
   );
 }
 

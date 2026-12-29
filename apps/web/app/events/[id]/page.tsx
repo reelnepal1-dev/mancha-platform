@@ -97,7 +97,7 @@ export default async function EventPage({ params }: { params: Promise<{ id: stri
           </dl>
 
           <div className="flex flex-wrap items-center gap-3">
-            {(e.booking_url || !e.is_free) && <BookButton href={e.booking_url} labelKey={e.is_free ? "btn.register" : "btn.getTickets"} />}
+            {(e.booking_url || !e.is_free) && <BookButton href={e.booking_url} track={{ kind: "event", id: e.id, title: e.title }} promoCode={(e as { promo_code?: string | null }).promo_code} labelKey={e.is_free ? "btn.register" : "btn.getTickets"} />}
             <ShareButton
               emoji={emojiFor(e.category)}
               title={e.title}
