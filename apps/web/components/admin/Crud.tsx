@@ -239,6 +239,35 @@ export function Crud({ table, title, select = "*", order, fields, summary, defau
           </div>
         );
       default:
+        if (d.key === "featured_until") {
+          const addDays = (n: number) => {
+            const todayNPT = new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Kathmandu" }).format(new Date());
+            const cur = String(v ?? "");
+            const base = cur && cur > todayNPT ? cur : todayNPT;
+            const dt = new Date(`${base}T00:00:00Z`);
+            dt.setUTCDate(dt.getUTCDate() + n);
+            set("is_featured", true);
+            set(d.key, dt.toISOString().slice(0, 10));
+          };
+          return (
+            <div className="space-y-2">
+              <div className="flex flex-wrap gap-2">
+                {[7, 15, 30].map((n) => (
+                  <button key={n} type="button" onClick={() => addDays(n)} className="rounded-full bg-brand/20 px-3 py-1.5 text-xs font-bold text-text ring-1 ring-ticket/40 hover:bg-brand/30">
+                    ★ +{n} days
+                  </button>
+                ))}
+                {v ? (
+                  <button type="button" onClick={() => { set(d.key, ""); set("is_featured", false); }} className="rounded-full bg-white/5 px-3 py-1.5 text-xs text-muted ring-1 ring-white/10">
+                    Stop featuring
+                  </button>
+                ) : null}
+              </div>
+              <input className={inputCls} type="date" value={String(v ?? "")} onChange={(e) => set(d.key, e.target.value)} />
+              <p className="text-xs text-muted">Packages add days from today, or from the current end date when renewing. It switches off by itself after this date.</p>
+            </div>
+          );
+        }
         return (
           <input
             className={inputCls}

@@ -152,6 +152,12 @@ export function AdminApp() {
     [client, session],
   );
 
+  const [pending, setPending] = useState(0);
+  useEffect(() => {
+    if (!isAdmin || !client) return;
+    client.from("submissions").select("id", { count: "exact", head: true }).eq("status", "pending").then(({ count }) => setPending(count ?? 0));
+  }, [isAdmin, client, tab]);
+
   const go = (t: Tab) => {
     setTab(t);
     history.replaceState(null, "", `#${t}`);
@@ -217,6 +223,7 @@ export function AdminApp() {
         {TABS.map((t) => (
           <button key={t.id} onClick={() => go(t.id)} className={`shrink-0 rounded-xl px-3.5 py-2 text-sm font-semibold transition ${tab === t.id ? "bg-primary text-bg" : "bg-white/5 text-muted hover:text-text"}`}>
             {t.icon} {t.label}
+            {t.id === "inbox" && pending > 0 && <span className="ml-1.5 rounded-full bg-ticket px-1.5 text-[10px] font-bold text-white">{pending}</span>}
           </button>
         ))}
       </nav>
@@ -387,6 +394,7 @@ function Dashboard({ go }: { go: (t: Tab) => void }) {
   ];
   return (
     <div className="space-y-6">
+      <Alerts go={go} />
       <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
         {tiles.map((t) => (
           <button key={t.k} onClick={() => go(t.tab)} className={`rounded-2xl bg-gradient-to-br ${t.tone} to-transparent p-4 text-left ring-1 ring-white/10 transition hover:-translate-y-0.5`}>
@@ -403,6 +411,68 @@ function Dashboard({ go }: { go: (t: Tab) => void }) {
         <p>4. Tap <b className="text-text">Publish</b> to rebuild the site (about 2 minutes).</p>
       </Card>
     </div>
+  );
+}
+
+type AlertRow = { id: string; title: string; featured_until: string; kind: "play" | "event" };
+
+/** What needs Reel today: new queries and paid Featured spots that end soon. */
+function Alerts({ go }: { go: (t: Tab) => void }) {
+  const [subs, setSubs] = useState<{ id: string; title: string; contact_name: string | null; contact_phone: string | null; wants_featured: boolean }[]>([]);
+  const [ending, setEnding] = useState<AlertRow[]>([]);
+  useEffect(() => {
+    const c = sb()!;
+    const t = today();
+    const d = new Date(`${t}T00:00:00Z`);
+    d.setUTCDate(d.getUTCDate() + 3);
+    const soon = d.toISOString().slice(0, 10);
+    c.from("submissions").select("id,title,contact_name,contact_phone,wants_featured").eq("status", "pending").order("created_at", { ascending: false }).limit(5)
+      .then(({ data }) => setSubs((data as typeof subs) ?? []));
+    Promise.all(
+      (["plays", "events"] as const).map((tb) =>
+        c.from(tb).select("id,title,featured_until").eq("is_featured", true).not("featured_until", "is", null).lte("featured_until", soon)
+          .then(({ data }) => ((data as AlertRow[]) ?? []).map((r) => ({ ...r, kind: tb === "plays" ? "play" : "event" }) as AlertRow)),
+      ),
+    ).then((a) => setEnding(a.flat().sort((x, y) => x.featured_until.localeCompare(y.featured_until))));
+  }, []);
+  if (!subs.length && !ending.length) return null;
+  const t = today();
+  const daysLeft = (dt: string) => Math.round((Date.parse(`${dt}T00:00:00Z`) - Date.parse(`${t}T00:00:00Z`)) / 864e5);
+  return (
+    <Card className="space-y-4 ring-1 ring-ticket/40">
+      <p className="font-display text-lg font-bold">🔔 Needs you</p>
+      {subs.length > 0 && (
+        <div className="space-y-2">
+          <p className="text-xs font-semibold uppercase tracking-wide text-muted">New queries</p>
+          {subs.map((s) => (
+            <div key={s.id} className="flex flex-wrap items-center justify-between gap-2 rounded-xl bg-white/5 px-3 py-2 text-sm">
+              <button onClick={() => go("inbox")} className="min-w-0 text-left">
+                <span className="font-semibold">{s.title}</span>
+                {s.wants_featured && <span className="ml-2 text-xs text-ticket">★ wants Featured</span>}
+                <span className="block text-xs text-muted">{[s.contact_name, s.contact_phone].filter(Boolean).join(" · ")}</span>
+              </button>
+              {s.contact_phone && <a href={`tel:${s.contact_phone}`} className="rounded-lg bg-white/10 px-3 py-1 text-xs font-semibold">Call</a>}
+            </div>
+          ))}
+        </div>
+      )}
+      {ending.length > 0 && (
+        <div className="space-y-2">
+          <p className="text-xs font-semibold uppercase tracking-wide text-muted">Featured ending</p>
+          {ending.map((r) => {
+            const n = daysLeft(r.featured_until);
+            return (
+              <button key={r.kind + r.id} onClick={() => go(r.kind === "play" ? "plays" : "events")} className="flex w-full items-center justify-between gap-2 rounded-xl bg-white/5 px-3 py-2 text-left text-sm">
+                <span className="font-semibold">{r.title}</span>
+                <span className={`shrink-0 text-xs font-bold ${n < 0 ? "text-muted" : "text-sunset"}`}>
+                  {n < 0 ? "ended — renew?" : n === 0 ? "ends today" : `${n} day${n > 1 ? "s" : ""} left`}
+                </span>
+              </button>
+            );
+          })}
+        </div>
+      )}
+    </Card>
   );
 }
 
