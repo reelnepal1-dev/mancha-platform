@@ -42,6 +42,7 @@ const D: Record<string, { en: string; ne: string }> = {
   "btn.bookTicket": { en: "Book Ticket", ne: "टिकट बुक गर्नुहोस्" },
   "btn.getTickets": { en: "Get Tickets", ne: "टिकट लिनुहोस्" },
   "btn.register": { en: "Register", ne: "दर्ता गर्नुहोस्" },
+  "btn.share": { en: "Share", ne: "सेयर" },
   "btn.notOpen": { en: "Booking not open yet", ne: "बुकिङ खुलेको छैन" },
   "btn.seeAll": { en: "See all →", ne: "सबै हेर्नुहोस् →" },
   "free": { en: "FREE", ne: "निःशुल्क" },

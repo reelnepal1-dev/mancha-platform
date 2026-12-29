@@ -6,6 +6,7 @@ import { PlayStatusBadge } from "@/components/PlayStatusBadge";
 import { Poster } from "@/components/Poster";
 import { PlayRatingBox } from "@/components/RateBrowser";
 import { Reviews } from "@/components/Reviews";
+import { ShareButton } from "@/components/ShareButton";
 import { getPlay, getPlays, getReviews } from "@/lib/data";
 import { formatDate, languageName, npr, truncate } from "@/lib/format";
 import "./playbill.css";
@@ -96,6 +97,15 @@ export default async function PlayPage({ params }: PageProps<"/stage/[id]">) {
 
           <div className="flex flex-wrap items-center gap-4">
             <BookButton href={play.booking_url} />
+            <ShareButton
+              title={play.title_ne ? `${play.title} (${play.title_ne})` : play.title}
+              lines={[
+                play.venue ? `📍 ${play.venue.name}, ${play.venue.city}` : null,
+                play.start_date ? `📅 ${formatDate(play.start_date)}${play.end_date ? ` – ${formatDate(play.end_date)}` : ""}` : null,
+                play.show_times ? `⏰ ${play.show_times}` : null,
+                tiers.length ? `🎟 From ${npr(Math.min(...tiers.map((t) => t.price_npr)))}` : null,
+              ]}
+            />
             {play.community_rating != null && (
               <span className="text-sm text-muted">
                 <span className="font-bold text-primary">★ {play.community_rating.toFixed(1)}/10</span> from{" "}

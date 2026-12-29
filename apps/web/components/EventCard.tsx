@@ -1,7 +1,8 @@
-import { EVENT_CATEGORY_LABEL, formatEventWhen } from "@/lib/format";
+import { EVENT_CATEGORY_LABEL, formatEventWhen, npr } from "@/lib/format";
 import type { EventItem } from "@/lib/types";
 
 import { BookButton } from "./BookButton";
+import { ShareButton } from "./ShareButton";
 import { Poster } from "./Poster";
 import { PriceBadge } from "./PriceBadge";
 import { L, T } from "./i18n";
@@ -37,12 +38,23 @@ export function EventCard({ event }: { event: EventItem }) {
             ))}
           </ul>
         )}
-        <div className="mt-auto pt-1.5">
+        <div className="mt-auto flex flex-wrap items-center gap-2 pt-1.5">
           {event.is_free && !event.booking_url ? (
             <span className="text-xs text-muted"><T k="freeEntry" /></span>
           ) : (
             <BookButton href={event.booking_url} labelKey={event.is_free ? "btn.register" : "btn.getTickets"} className="!px-4 !py-2 !text-xs" />
           )}
+          <ShareButton
+            className="[&>button]:!px-3 [&>button]:!py-2 [&>button]:!text-xs"
+            emoji={event.category === "concert" ? "🎶" : event.category === "exhibition" ? "🎨" : event.category === "literature" || event.category === "book_fair" ? "📚" : "✨"}
+            title={event.title}
+            path="/events/"
+            lines={[
+              `📅 ${formatEventWhen(event.starts_at, event.ends_at)}`,
+              event.venue ? `📍 ${event.venue.name}, ${event.venue.city}` : null,
+              event.is_free ? "🆓 Free entry" : event.price_min_npr ? `🎟 From ${npr(event.price_min_npr)}` : null,
+            ]}
+          />
         </div>
       </div>
     </article>
