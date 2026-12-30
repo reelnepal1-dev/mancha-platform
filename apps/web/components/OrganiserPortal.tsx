@@ -7,6 +7,7 @@ import { useCallback, useEffect, useState } from "react";
 import { sb } from "@/lib/supabaseBrowser";
 
 import { SubmitForm } from "./SubmitForm";
+import { useLang } from "./i18n";
 import { Btn, Card, Field, Pill, inputCls } from "./admin/ui";
 
 type Sub = { id: string; kind: string; title: string; status: string; created_at: string; item_id: string | null; start_date: string | null };
@@ -17,6 +18,7 @@ const liveHref = (s: Sub) => (!s.item_id ? null : s.kind === "play" ? `/stage/${
 /** /organiser/: theatres, organisers and schools send listings and see their status and clicks. Admin approval still decides what goes live. */
 export function OrganiserPortal() {
   const client = sb();
+  const { t } = useLang();
   const [session, setSession] = useState<Session | null>(null);
   const [ready, setReady] = useState(false);
   const [mode, setMode] = useState<"in" | "up">("in");
@@ -42,15 +44,15 @@ export function OrganiserPortal() {
   }, [client, session]);
   useEffect(() => { void load(); }, [load]);
 
-  if (!client) return <Card>Sign-in is not available right now.</Card>;
-  if (!ready) return <Card className="text-muted">Loading…</Card>;
+  if (!client) return <Card>{t("org.unavailable")}</Card>;
+  if (!ready) return <Card className="text-muted">{t("org.loading")}</Card>;
 
   if (!session)
     return (
       <Card className="mx-auto max-w-md space-y-4">
         <div>
-          <h1 className="text-3xl font-bold">For organisers</h1>
-          <p className="mt-1 text-sm text-muted">Theatres, organisers, schools and publishers: list your shows, classes and books on Mancha, and see how many people tap Book.</p>
+          <h1 className="text-3xl font-bold">{t("org.title")}</h1>
+          <p className="mt-1 text-sm text-muted">{t("org.sub")}</p>
         </div>
         <form
           className="space-y-3"
@@ -64,16 +66,16 @@ export function OrganiserPortal() {
               : await client.auth.signUp({ email, password, options: { emailRedirectTo: `${window.location.origin}/organiser/` } });
             setBusy(false);
             if (res.error) return setMsg(res.error.message);
-            if (mode === "up" && !res.data.session) setMsg("Check your email and tap the link to confirm your account, then sign in here.");
+            if (mode === "up" && !res.data.session) setMsg(t("org.confirm"));
           }}
         >
-          <Field label="Email"><input name="email" type="email" required className={inputCls} /></Field>
-          <Field label="Password"><input name="password" type="password" required minLength={8} className={inputCls} /></Field>
+          <Field label={t("org.email")}><input name="email" type="email" required className={inputCls} /></Field>
+          <Field label={t("org.password")}><input name="password" type="password" required minLength={8} className={inputCls} /></Field>
           {msg && <p className="text-sm text-ticket">{msg}</p>}
-          <Btn type="submit" tone="primary" disabled={busy}>{busy ? "Please wait…" : mode === "in" ? "Sign in" : "Create account"}</Btn>
+          <Btn type="submit" tone="primary" disabled={busy}>{busy ? t("org.wait") : mode === "in" ? t("org.signIn") : t("org.create")}</Btn>
         </form>
         <button type="button" className="text-sm text-primary" onClick={() => { setMode(mode === "in" ? "up" : "in"); setMsg(""); }}>
-          {mode === "in" ? "New here? Create an organiser account" : "Already have an account? Sign in"}
+          {mode === "in" ? t("org.toUp") : t("org.toIn")}
         </button>
       </Card>
     );
@@ -82,16 +84,16 @@ export function OrganiserPortal() {
     <div className="space-y-6">
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div>
-          <h1 className="text-3xl font-bold">Your listings</h1>
-          <p className="text-sm text-muted">Signed in as {session.user.email}. New listings go live after a quick check by Mancha.</p>
+          <h1 className="text-3xl font-bold">{t("org.yours")}</h1>
+          <p className="text-sm text-muted">{t("org.signedIn", { email: session.user.email ?? "" })}</p>
         </div>
         <div className="flex gap-2">
-          <Btn tone="primary" onClick={() => setAdding(!adding)}>{adding ? "Close" : "+ Add a listing"}</Btn>
-          <Btn onClick={() => client.auth.signOut()}>Sign out</Btn>
+          <Btn tone="primary" onClick={() => setAdding(!adding)}>{adding ? t("org.close") : t("org.add")}</Btn>
+          <Btn onClick={() => client.auth.signOut()}>{t("org.signOut")}</Btn>
         </div>
       </div>
       {adding && <SubmitForm compact onDone={() => void load()} />}
-      {rows.length === 0 && !adding && <Card className="text-sm text-muted">No listings yet. Tap “Add a listing” to send your first show, class or book.</Card>}
+      {rows.length === 0 && !adding && <Card className="text-sm text-muted">{t("org.empty")}</Card>}
       <div className="grid gap-3 md:grid-cols-2">
         {rows.map((s) => {
           const st = s.item_id ? stats[s.item_id] : undefined;
@@ -99,18 +101,18 @@ export function OrganiserPortal() {
           return (
             <Card key={s.id} className="space-y-2 text-sm">
               <div className="flex flex-wrap items-center gap-2">
-                <Pill tone={s.status === "approved" ? "lime" : s.status === "rejected" ? "muted" : "pink"}>{s.status === "approved" ? "accepted" : s.status === "pending" ? "in review" : "not accepted"}</Pill>
+                <Pill tone={s.status === "approved" ? "lime" : s.status === "rejected" ? "muted" : "pink"}>{s.status === "approved" ? t("org.accepted") : s.status === "pending" ? t("org.review") : t("org.rejected")}</Pill>
                 <span className="text-muted">{s.kind}</span>
               </div>
               <p className="font-semibold text-text">{s.title}</p>
-              {s.start_date && <p className="text-muted">Starts {s.start_date}</p>}
-              {st && <p className="text-text">Book taps: <b>{st.clicks}</b> · people: <b>{st.people}</b> · last 30 days: <b>{st.last_30_days}</b></p>}
-              {href && s.status === "approved" && <Link href={href} className="text-primary">View on Mancha →</Link>}
+              {s.start_date && <p className="text-muted">{t("org.starts", { date: s.start_date })}</p>}
+              {st && <p className="text-text">{t("org.stats", { clicks: st.clicks, people: st.people, d30: st.last_30_days })}</p>}
+              {href && s.status === "approved" && <Link href={href} className="text-primary">{t("org.view")}</Link>}
             </Card>
           );
         })}
       </div>
-      <Card className="text-sm text-muted">Want more people to see your show? Ask Mancha about Featured placement and partner promo codes.</Card>
+      <Card className="text-sm text-muted">{t("org.more")}</Card>
     </div>
   );
 }
