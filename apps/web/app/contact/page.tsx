@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 
 import { ContactForm } from "@/components/ContactForm";
+import { T } from "@/components/i18n";
 
 export const metadata: Metadata = {
   title: "Contact Mancha — partners, featured listings, classes",
@@ -12,8 +13,8 @@ export default function ContactPage() {
   return (
     <div className="mx-auto max-w-2xl space-y-6">
       <div className="animate-rise">
-        <h1 className="text-4xl font-bold tracking-tight sm:text-5xl">Contact Mancha</h1>
-        <p className="mt-1 text-muted">Partners, featured listings, classes or anything else. Leave your details and we will reply.</p>
+        <h1 className="text-4xl font-bold tracking-tight sm:text-5xl"><T k="contact.title" /></h1>
+        <p className="mt-1 text-muted"><T k="contact.sub" /></p>
       </div>
       <ContactForm />
     </div>
