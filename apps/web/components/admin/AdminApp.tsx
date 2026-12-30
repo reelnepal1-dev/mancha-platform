@@ -10,11 +10,12 @@ import { sb } from "@/lib/supabaseBrowser";
 import { Crud, type FieldDef } from "./Crud";
 import { PartnersAdmin } from "./PartnersAdmin";
 import { Commissions } from "./Commissions";
+import { Leads } from "./Leads";
 import { Submissions } from "./Submissions";
 import { TiersEditor } from "./TiersEditor";
 import { Btn, Card, Field, inputCls, Pill } from "./ui";
 
-type Tab = "home" | "plays" | "events" | "venues" | "inbox" | "books" | "orders" | "partners" | "clicks" | "money" | "settings";
+type Tab = "home" | "plays" | "events" | "venues" | "inbox" | "books" | "orders" | "partners" | "clicks" | "leads" | "money" | "settings";
 const TABS: { id: Tab; label: string; icon: string }[] = [
   { id: "home", label: "Dashboard", icon: "◎" },
   { id: "inbox", label: "Inbox", icon: "✉" },
@@ -25,6 +26,7 @@ const TABS: { id: Tab; label: string; icon: string }[] = [
   { id: "orders", label: "Orders", icon: "🧾" },
   { id: "partners", label: "Partners", icon: "☕" },
   { id: "clicks", label: "Referrals", icon: "📈" },
+  { id: "leads", label: "Leads", icon: "🎓" },
   { id: "money", label: "Commissions", icon: "₹" },
   { id: "settings", label: "Settings", icon: "⚙" },
 ];
@@ -241,6 +243,7 @@ export function AdminApp() {
       {tab === "home" && <Dashboard go={go} />}
       {tab === "inbox" && <Submissions log={log} />}
       {tab === "clicks" && <Clicks />}
+      {tab === "leads" && <Leads log={log} />}
       {tab === "money" && <Commissions log={log} />}
       {tab === "plays" && (
         <Crud

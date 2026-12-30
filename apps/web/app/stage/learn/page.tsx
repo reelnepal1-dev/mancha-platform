@@ -3,6 +3,7 @@ import Link from "next/link";
 
 import data from "@/data/courses.json";
 import { npr } from "@/lib/format";
+import { ApplyLead } from "@/components/ApplyLead";
 
 export const metadata: Metadata = {
   title: "Learn Acting & Theatre in Nepal — Courses, Labs, Workshops",
@@ -76,9 +77,7 @@ export default function LearnPage() {
                       {c.fee_npr != null && <div><dt className="inline text-muted">Fee: </dt><dd className="inline font-semibold text-primary">{npr(c.fee_npr)}</dd></div>}
                     </dl>
                     <div className="mt-auto flex flex-wrap gap-3 pt-2 text-sm">
-                      {c.apply_url && <a href={c.apply_url} target="_blank" rel="noopener" className="rounded-full bg-primary px-3 py-1 font-semibold text-bg">Apply / details</a>}
-                      {c.phone && c.phone.replace(/[^\d]/g, "").length > 5 && <a href={`tel:${c.phone.split(/[,/]/)[0].replace(/[^\d+]/g, "")}`} className="py-1 text-primary">Call</a>}
-                      {c.email && <a href={`mailto:${c.email}`} className="py-1 text-primary">Email</a>}
+                      {c.group !== "past" && <ApplyLead course={c.name} provider={c.provider} city={c.city} />}
                     </div>
                   </div>
                 </article>
