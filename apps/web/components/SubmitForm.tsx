@@ -10,7 +10,7 @@ import { Btn, Card, Field, inputCls } from "./admin/ui";
 const KINDS = ["play", "event", "course", "book", "place", "product", "other"] as const;
 const NUM = ["price_npr", "pages"];
 
-export function SubmitForm() {
+export function SubmitForm({ onDone, compact }: { onDone?: () => void; compact?: boolean } = {}) {
   const { t } = useLang();
   const [f, setF] = useState<Record<string, string | boolean>>({ kind: "play" });
   const [state, setState] = useState<"idle" | "busy" | "ok" | "err">("idle");
@@ -40,10 +40,10 @@ export function SubmitForm() {
 
   return (
     <div className="space-y-6">
-      <div className="animate-rise">
+      {!compact && <div className="animate-rise">
         <h1 className="text-4xl font-bold tracking-tight sm:text-5xl"><T k={`submit.h1.${String(f.kind)}`} /></h1>
         <p className="mt-1 text-muted"><T k={isBook ? "submit.subBook" : isPlace ? "submit.subPlace" : isProduct ? "submit.subProduct" : "submit.sub"} /></p>
-      </div>
+      </div>}
     <form
       className="space-y-4"
       onSubmit={async (e) => {
@@ -62,6 +62,7 @@ export function SubmitForm() {
           return setState("err");
         }
         setState("ok");
+        onDone?.();
       }}
     >
       <div className="flex flex-wrap gap-2">

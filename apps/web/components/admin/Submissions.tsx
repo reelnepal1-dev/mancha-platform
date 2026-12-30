@@ -55,7 +55,7 @@ export function Submissions({ log }: { log: (a: string, e: string, id?: string) 
         .single();
     }
     if (res.error) return setMsg(res.error.message);
-    await c.from("submissions").update({ status: "approved", admin_note: `Draft ${isBook ? "book" : s.kind === "play" ? "play" : "event"} ${res.data.id}` }).eq("id", s.id);
+    await c.from("submissions").update({ status: "approved", item_id: res.data.id, admin_note: `Draft ${isBook ? "book" : s.kind === "play" ? "play" : "event"} ${res.data.id}` }).eq("id", s.id);
     log("approve", "submissions", s.id);
     setMsg(`Approved ✓ Draft created in ${isBook ? "Books" : s.kind === "play" ? "Plays" : "Events"} — open it, check details, switch Published on, then Publish.`);
     load();
