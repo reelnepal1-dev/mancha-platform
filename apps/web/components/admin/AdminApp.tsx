@@ -1,6 +1,7 @@
 "use client";
 
 /* eslint-disable @next/next/no-img-element */
+import { setAdminFlag } from "@/lib/adminFlag";
 import type { Session } from "@supabase/supabase-js";
 import { useCallback, useEffect, useState } from "react";
 
@@ -146,8 +147,15 @@ export function AdminApp() {
   }, [client]);
 
   useEffect(() => {
-    if (!session || !client) return setIsAdmin(null);
-    client.rpc("is_admin").then(({ data, error }) => setIsAdmin(error ? false : !!data));
+    if (!session || !client) {
+      if (client && !session) setAdminFlag(false);
+      return setIsAdmin(null);
+    }
+    client.rpc("is_admin").then(({ data, error }) => {
+      const ok = error ? false : !!data;
+      setIsAdmin(ok);
+      setAdminFlag(ok);
+    });
   }, [session, client]);
 
   const log = useCallback(

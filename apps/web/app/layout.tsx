@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from "next";
+import { AdminLink } from "@/components/AdminLink";
 import { Inter, Rozha_One, Space_Grotesk } from "next/font/google";
 import Link from "next/link";
 
@@ -61,7 +62,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
               <Link href="/books/" className="hover:text-text"><T k="nav.books" /></Link>
               <Link href="/partners/" className="hover:text-text"><T k="footer.partners" /></Link>
               <Link href="/submit/" className="font-semibold text-primary hover:underline"><T k="nav.list" /></Link>
-              <Link href="/admin/" className="hover:text-text"><T k="nav.admin" /></Link>
+              <AdminLink />
             </span>
           </div>
         </footer>

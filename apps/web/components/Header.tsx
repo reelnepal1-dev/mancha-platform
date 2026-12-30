@@ -4,6 +4,8 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 
+import { useAdminFlag } from "@/lib/adminFlag";
+
 import { SHOW_MOVIES } from "@/lib/features";
 
 import { LangToggle, T, useLang } from "./i18n";
@@ -102,6 +104,7 @@ export function Header() {
   const { t } = useLang();
   const theme = useTheme();
   const [open, setOpen] = useState(false);
+  const admin = useAdminFlag();
   useEffect(() => setOpen(false), [path]);
   useEffect(() => {
     if (!open) return;
@@ -180,7 +183,7 @@ export function Header() {
             </div>
             <p className="mb-2 px-2 text-xs font-semibold uppercase tracking-[0.2em] text-ticket">{t("lp.me.everything")}</p>
             <ul className="space-y-1">
-              {ALL.map((n) => {
+              {ALL.filter((n) => admin || n.href !== "/admin/").map((n) => {
                 const on = n.href === "/" ? path === "/" : path.startsWith(n.href) && !(n.href === "/stage/" && (path.startsWith("/stage/learn") || path.startsWith("/stage/theatres"))) && !(n.href === "/events/" && path.startsWith("/events/galleries"));
                 return (
                   <li key={n.href}>
