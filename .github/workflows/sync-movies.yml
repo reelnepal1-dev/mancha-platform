@@ -62,6 +62,13 @@ jobs:
           SUPABASE_SECRET_KEY: ${{ secrets.SUPABASE_SECRET_KEY }}
         run: python scripts/sync/update_plays.py
 
+      - name: Find new events and theatre shows (katajaam.com)
+        if: always() && steps.deps.outcome == 'success'
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SECRET_KEY: ${{ secrets.SUPABASE_SECRET_KEY }}
+        run: python scripts/sync/discover_events.py
+
       - name: Sync events (data/events.json + date-based status)
         if: always() && steps.deps.outcome == 'success'
         env:

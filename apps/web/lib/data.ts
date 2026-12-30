@@ -79,7 +79,7 @@ export async function getPlay(id: string): Promise<Play | null> {
   return (data as unknown as Play | null) ?? null;
 }
 
-export async function getUpcomingEvents(limit = 300): Promise<EventItem[]> {
+export async function getUpcomingEvents(limit = 1000): Promise<EventItem[]> {
   if (!supabase) return [];
   const { data, error } = await supabase
     .from("events")
