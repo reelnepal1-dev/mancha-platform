@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { notFound } from "next/navigation";
 
 import { BookButton } from "@/components/BookButton";
@@ -97,6 +98,7 @@ export default async function PlayPage({ params }: PageProps<"/stage/[id]">) {
 
           <div className="flex flex-wrap items-center gap-4">
             <BookButton href={play.booking_url} track={{ kind: "play", id: play.id, title: play.title }} promoCode={(play as { promo_code?: string | null }).promo_code} />
+            <Link href={`/contact/?topic=show&about=${encodeURIComponent(play.title)}`} className="text-sm text-primary">Ask Mancha about this →</Link>
             <ShareButton
               title={play.title_ne ? `${play.title} (${play.title_ne})` : play.title}
               lines={[

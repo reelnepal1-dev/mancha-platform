@@ -12,7 +12,6 @@ export const metadata: Metadata = {
   alternates: { canonical: "/partners/" },
 };
 
-const MAIL = "mailto:reelnepal1@gmail.com?subject=Mancha%20partner";
 
 export default function PartnersPage() {
   const partners = getPartners();
@@ -84,9 +83,9 @@ export default function PartnersPage() {
             <Link href="/submit/" className="rounded-full bg-white px-5 py-2.5 text-sm font-bold text-bg transition hover:scale-105">
               + <T k="partners.ctaList" />
             </Link>
-            <a href={MAIL} className="glass rounded-full px-5 py-2.5 text-sm font-semibold text-text transition hover:bg-white/10">
-              ✉ <T k="partners.ctaEmail" /> · reelnepal1@gmail.com
-            </a>
+            <Link href="/contact/?topic=partner" className="glass rounded-full px-5 py-2.5 text-sm font-semibold text-text transition hover:bg-white/10">
+              ✉ <T k="partners.ctaEmail" />
+            </Link>
           </div>
         </div>
       </section>

@@ -11,14 +11,16 @@ import { Crud, type FieldDef } from "./Crud";
 import { PartnersAdmin } from "./PartnersAdmin";
 import { Commissions } from "./Commissions";
 import { Leads } from "./Leads";
+import { Queries } from "./Queries";
 import { Submissions } from "./Submissions";
 import { TiersEditor } from "./TiersEditor";
 import { Btn, Card, Field, inputCls, Pill } from "./ui";
 
-type Tab = "home" | "plays" | "events" | "venues" | "inbox" | "books" | "orders" | "partners" | "clicks" | "leads" | "money" | "settings";
+type Tab = "home" | "plays" | "events" | "venues" | "inbox" | "queries" | "books" | "orders" | "partners" | "clicks" | "leads" | "money" | "settings";
 const TABS: { id: Tab; label: string; icon: string }[] = [
   { id: "home", label: "Dashboard", icon: "◎" },
   { id: "inbox", label: "Inbox", icon: "✉" },
+  { id: "queries", label: "Queries", icon: "💬" },
   { id: "plays", label: "Plays", icon: "🎭" },
   { id: "events", label: "Events", icon: "✦" },
   { id: "venues", label: "Venues", icon: "📍" },
@@ -242,6 +244,7 @@ export function AdminApp() {
 
       {tab === "home" && <Dashboard go={go} />}
       {tab === "inbox" && <Submissions log={log} />}
+      {tab === "queries" && <Queries log={log} />}
       {tab === "clicks" && <Clicks />}
       {tab === "leads" && <Leads log={log} />}
       {tab === "money" && <Commissions log={log} />}

@@ -59,6 +59,7 @@ const ALL: { href: string; k: string; icon: string }[] = [
   { href: "/events/galleries/", k: "footer.galleries", icon: "galleries" },
   { href: "/partners/", k: "footer.partners", icon: "partners" },
   { href: "/submit/", k: "nav.list", icon: "submit" },
+  { href: "/contact/", k: "nav.contact", icon: "submit" },
 ];
 
 function useTheme() {
