@@ -1,5 +1,5 @@
 {
- "as_of": "2026-11-30",
+ "as_of": "2026-12-30",
  "courses": [
   {
    "name": "Diploma in Film & Theatre Acting",
@@ -8,14 +8,14 @@
    "venue": "Kantipur Film Academy, Gairidhara, Naxal",
    "type": "Diploma",
    "duration": "12 months; 7–10 AM, Sunday–Friday; 20 seats",
-   "intake": "Classes start Dec 1, 2026 (Mangsir 15)",
+   "intake": "Current batch started Dec 1, 2026; ask for the next one",
    "fee_npr": 120000,
    "apply_url": "https://kantipurfilmacademy.com/apply?course=diploma-in-film-acting",
    "phone": "01-5245011, 9808364768 (WhatsApp)",
    "email": "kantipurfilmacademy@gmail.com",
    "image_url": "https://kantipurfilmacademy.com/storage/courses/01M6BBP0PZ67M79H6055E89WSV.jpg",
    "source": "https://kantipurfilmacademy.com/courses/diploma-in-film-acting",
-   "group": "open",
+   "group": "running",
    "year": 2026
   },
   {
@@ -296,6 +296,70 @@
    "duration": "3 months (from Apr 28, 2026)",
    "source": "https://kavreheadline.com/?p=32156 (excerpt-only)",
    "group": "past",
+   "year": 2026
+  },
+  {
+   "name": "Method acting workshop (Nepal Africa International Film Festival)",
+   "provider": "Nepal Africa International Film Festival, with Film Development Board and Nepal Academy of Music and Drama",
+   "city": "Kathmandu",
+   "venue": "Hall of the Nepal Academy of Music and Drama",
+   "type": "Workshop",
+   "duration": "4 days, 6 hours a day; 30 students; trainer Sarita Giri",
+   "intake": "Jan 14–17, 2027 (Poush 30 – Magh 3)",
+   "source": "https://english.thuloparda.com/2026/12/17/15th-nepal-africa-international-film-festival-2027-films-from-33-countries",
+   "group": "open",
+   "year": 2027
+  },
+  {
+   "name": "Free basic training for women new to film",
+   "provider": "Film Development Board Nepal",
+   "city": "Kathmandu",
+   "venue": "Film Development Board office",
+   "type": "Workshop",
+   "duration": "5 days: basic acting (Sarita Giri), acting for camera (Kala Sangraula), personality (Malvika Subba), experience sharing (Suraksha Panta), audition technique (Luniva Tuladhar)",
+   "intake": "Jan 11–15, 2027 (Poush 27 – Magh 1)",
+   "fee_note": "Free",
+   "source": "https://www.ratopati.com/story/615106/board-provides-artistic-training-to-new-female-artists",
+   "group": "open",
+   "year": 2027
+  },
+  {
+   "name": "RangFest theatre workshop",
+   "provider": "Kadam Theatre",
+   "city": "Damak",
+   "venue": "Kadam Theatre premises, Damak-9, Kadam Chowk, Jhapa",
+   "type": "Workshop",
+   "duration": "4 mornings, 7–10 AM",
+   "intake": "Jan 9–12, 2027 (Poush 25–28), during RangFest 2083",
+   "source": "https://www.kadamtheatre.org.np/news/rangfest-2083-arthat-jivan-ka-rangharu",
+   "group": "open",
+   "year": 2027
+  },
+  {
+   "name": "SAA Theatre Studio: theatre-to-cinema course for children",
+   "provider": "Sushila Arts Academy, at the Russian House in Kathmandu",
+   "city": "Kathmandu",
+   "venue": "Stage of the Russian House in Kathmandu",
+   "type": "Short course",
+   "duration": "Children learn stage and camera acting and shoot a short film at the end of January",
+   "intake": "Admissions open; classes start January 2027",
+   "phone": "+977 970-2046485",
+   "source": "https://www.facebook.com/rccnepal/posts/pfbid028rxyGETy1JFdw1Pn3588bnd69TteV5xxiqw4kQ7WD7AaTwuqQZb1bhLMWBiMGuUDl",
+   "group": "open",
+   "year": 2027
+  },
+  {
+   "name": "The Basics by Byanju: 15-day acting workshop",
+   "provider": "Theatre Mall with Mandala Theatre Nepal (A Kalakaar initiative), led by Manish Byanju",
+   "city": "Bhaktapur",
+   "venue": "Near Suryabinayak or Liwali, Bhaktapur",
+   "type": "Workshop",
+   "duration": "15 days; 7–10 AM or 4–7 PM; ages 16+; ends with a short performance",
+   "intake": "Dec 20, 2026 – Jan 3, 2027 (under way)",
+   "fee_npr": 10627,
+   "apply_url": "https://docs.google.com/forms/d/e/1FAIpQLSeo3iA9uIxDLmbXKqAkhgRdH5SDL5aPUmx8Q_Sn4j1_jl7Ejw/viewform",
+   "source": "https://english.onlinekhabar.com/theatre-mall-workshop-in-bhaktapur.html",
+   "group": "running",
    "year": 2026
   }
  ]

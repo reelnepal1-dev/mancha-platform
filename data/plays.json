@@ -628,7 +628,7 @@
       "venue": "Mandala Theatre",
       "start_date": "2026-12-26",
       "end_date": "2027-01-17",
-      "show_times": "1:15 PM and 5:15 PM (no shows Monday)",
+      "show_times": "5:15 PM daily except Monday; extra 1:15 PM show on Saturday",
       "duration_minutes": 80,
       "language": "Nepali",
       "genres": [
@@ -675,7 +675,8 @@
       ],
       "sources": [
         "https://www.mandalatheatre.com/shows/jiudo-manchhe",
-        "https://english.onlinekhabar.com/jiudo-manche-to-stage-in-kathmandu.html"
+        "https://english.onlinekhabar.com/jiudo-manche-to-stage-in-kathmandu.html",
+        "https://spottedbysattya.substack.com/p/december-25-december-31"
       ]
     },
     {
@@ -756,6 +757,59 @@
       "sources": [
         "https://english.makalukhabar.com/play-dash-ropani-set-to-premiere-at-lekhan-kunj-from-dec-31/",
         "https://sahityapost.com/post/natak-dash-ropni-manchan"
+      ]
+    },
+    {
+      "title": "Taukako Mol",
+      "title_ne": "टाउकाको मोल",
+      "venue": "Aarohan Gurukul Biratnagar (Sushila Koirala Natak Ghar)",
+      "start_date": "2026-12-22",
+      "end_date": "2026-12-30",
+      "show_times": "4:15 PM daily",
+      "language": "Nepali",
+      "genres": [
+        "Drama",
+        "Folk tale"
+      ],
+      "director": "Prabin Khatiwada",
+      "playwright": "Prabin Khatiwada (adapted from the folk tale collected by Ghataraj Bhattarai)",
+      "theatre_group": "Aarohan Gurukul",
+      "cast_members": [
+        "Bharat Karki",
+        "Uddhav Sapkota",
+        "Divyanka Khadka",
+        "Pradip Dahal",
+        "Amisha Wagle",
+        "Nishan Chauhan Rai",
+        "Elisa Karki",
+        "Dasharath Shah",
+        "Mahesh Paswan",
+        "Manish Thakur"
+      ],
+      "synopsis": "A stage version of the Nepali folk tale 'Taukako Mol' (The Price of a Head), about how a person's worth lies in listening, understanding and speaking with thought.",
+      "tiers": [
+        {
+          "tier_name": "Premium",
+          "price_npr": 1000,
+          "description": "",
+          "sort_order": 0
+        },
+        {
+          "tier_name": "Regular",
+          "price_npr": 500,
+          "description": "",
+          "sort_order": 1
+        },
+        {
+          "tier_name": "Basic",
+          "price_npr": 300,
+          "description": "Students get 50% off",
+          "sort_order": 2
+        }
+      ],
+      "sources": [
+        "https://sangalokhabar.com/141280",
+        "https://ekantipur.com/entertainment/2026/12/23/folktale-taukako-mol-now-on-stage-06-28.html"
       ]
     }
   ]

@@ -1068,6 +1068,90 @@
       "sources": [
         "https://arkoevent.com/e/katha-dubali-2-df381068"
       ]
+    },
+    {
+      "title": "RangFest 2083: Arthat Jivan Ka Rangharu (Kadam Theatre 10th anniversary)",
+      "category": "festival",
+      "venue": "Seupakha Multicultural Theatre House, Kadam Theatre, Damak-9, Kadam Chowk",
+      "city": "Damak",
+      "starts_at": "2027-01-08T00:00:00+05:45",
+      "ends_at": "2027-01-12T23:59:00+05:45",
+      "performers": [
+        "Kadam Theatre",
+        "Sabda Theatre, Jorhat (Assam)",
+        "Theatre Mall",
+        "Madhes Art Center",
+        "Actors' Studio"
+      ],
+      "organizer": "Kadam Theatre",
+      "is_free": false,
+      "description": "Five-day theatre festival: a play every evening at 5 pm (incl. 'Guliyo Syau', 'Dhakiya Me Nagarikta', 'Kagaj Ka Haddiharu'), indigenous dances, poetry, panels and a morning theatre workshop. Opening play and outdoor programmes are free; tickets for invited plays.",
+      "booking_url": "https://www.kadamtheatre.org.np/news/rangfest-2083-arthat-jivan-ka-rangharu",
+      "sources": [
+        "https://www.kadamtheatre.org.np/news/rangfest-2083-arthat-jivan-ka-rangharu",
+        "https://ekantipur.com/entertainment/2026/12/19/discussions-are-taking-place-at-damaks-color-fest-from-drama-to-literature-and-art-50-43.html"
+      ]
+    },
+    {
+      "title": "15th Nepal Africa International Film Festival 2027",
+      "category": "festival",
+      "venue": "Film Development Board / Nepal Academy of Music and Drama",
+      "city": "Kathmandu",
+      "starts_at": "2027-01-14T00:00:00+05:45",
+      "ends_at": "2027-01-18T23:59:00+05:45",
+      "organizer": "College of Journalism and Mass Communication and Bilakshan Creation, with the Film Development Board",
+      "is_free": false,
+      "description": "Films from 33 countries. Opens with a method-acting workshop; screenings from Jan 15, formal opening Jan 16, awards on the evening of Jan 18.",
+      "poster_url": "https://english.thuloparda.com/wp-content/uploads/2026/12/naiff-2027-banner.jpg",
+      "sources": [
+        "https://english.thuloparda.com/2026/12/17/15th-nepal-africa-international-film-festival-2027-films-from-33-countries"
+      ]
+    },
+    {
+      "title": "Every Brick Tells a Story: Photo Exhibition of the Bhaktapur Development Project",
+      "category": "exhibition",
+      "venue": "Bhaktapur Durbar Square",
+      "city": "Bhaktapur",
+      "starts_at": "2027-01-20T00:00:00+05:45",
+      "ends_at": "2027-01-23T23:59:00+05:45",
+      "organizer": "GIZ (German Development Cooperation) with Bhaktapur Municipality",
+      "is_free": true,
+      "description": "Free public photo exhibition on the Nepal–Germany Bhaktapur Development Project, with free guided heritage tours.",
+      "sources": [
+        "https://ictframe.com/youth-painting-competition-ahead-of-2027"
+      ]
+    },
+    {
+      "title": "The Second Mini Print Art Fair 2026",
+      "category": "exhibition",
+      "venue": "Siddhartha Art Gallery, Baber Mahal Revisited",
+      "city": "Kathmandu",
+      "starts_at": "2026-12-04T00:00:00+05:45",
+      "ends_at": "2027-01-04T23:59:00+05:45",
+      "organizer": "Siddhartha Art Gallery and Print Making Nepal",
+      "is_free": true,
+      "description": "Small, affordable prints by 52 Nepali printmakers, from etching and woodcut to lithography and screen printing.",
+      "sources": [
+        "https://www.siddharthaartgallery.com/exhibition-event/the-second-mini-print-art-fair-2026"
+      ]
+    },
+    {
+      "title": "The Golden Bond: 108 Mugs, 108 Bonds by Sushila Singh",
+      "category": "exhibition",
+      "venue": "Gallery 108, Durbar Marg-1",
+      "city": "Kathmandu",
+      "starts_at": "2026-12-23T11:00:00+05:45",
+      "ends_at": "2027-01-24T19:00:00+05:45",
+      "performers": [
+        "Sushila Singh"
+      ],
+      "organizer": "Gallery 108",
+      "is_free": true,
+      "description": "108 handcrafted ceramic mugs exploring craft, ritual and human connection. Open 11 am–7 pm; Mondays by appointment.",
+      "sources": [
+        "https://www.instagram.com/p/DhQbkJJpzTI",
+        "https://spottedbysattya.substack.com/p/december-25-december-31"
+      ]
     }
   ],
   "retired": [
