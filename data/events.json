@@ -336,26 +336,6 @@
       ]
     },
     {
-      "title": "New Year's Eve Edition 2026 ft. Swar and Sabin Rai & The Pharaoh",
-      "category": "concert",
-      "venue": "The Malla Hotel",
-      "city": "Kathmandu",
-      "starts_at": "2026-12-31T16:00:00+05:45",
-      "performers": [
-        "Swar",
-        "Sabin Rai & The Pharaoh"
-      ],
-      "is_free": false,
-      "price_min_npr": 1000,
-      "description": "NYE concert; sold on Khalti.",
-      "poster_url": "https://res.cloudinary.com/dxcbenm3i/image/upload/c_limit,w_1600,f_auto,q_auto/v1795132838/katajaam/ingested/fwejnbxiof4rapfmppwz.jpg",
-      "booking_url": "https://katajaam.com/events/khalti_ET268Y9DHRKD",
-      "sources": [
-        "https://katajaam.com/events/concerts",
-        "https://katajaam.com/tickets"
-      ]
-    },
-    {
       "title": "New Year's Eve 2026: Rachana Dahal & VZN Live",
       "category": "concert",
       "venue": "Campachaur",
@@ -934,7 +914,7 @@
     {
       "title": "New Year's Eve Edition 2026 ft. Swar, Sabin Rai & The Pharaoh, Purna Rai, Accoustix",
       "category": "concert",
-      "venue": "The Malla Hotel, Lainchaur",
+      "venue": "The Malla Hotel",
       "city": "Kathmandu",
       "starts_at": "2026-12-31T16:00:00+05:45",
       "performers": [
@@ -949,8 +929,11 @@
       "description": "Live sets then the countdown into 2027. Gates open 4 PM; early-bird Rs 1,000 on Khalti.",
       "booking_url": "https://katajaam.com/events/khalti_ET268Y9DHRKD",
       "sources": [
-        "https://enepali.com/event/new-years-eve-edition-2026-ft-swar-sabin-rai-the-pharaoh-purna-rai-and-accoustix"
-      ]
+        "https://enepali.com/event/new-years-eve-edition-2026-ft-swar-sabin-rai-the-pharaoh-purna-rai-and-accoustix",
+        "https://katajaam.com/events/concerts",
+        "https://katajaam.com/tickets"
+      ],
+      "poster_url": "https://res.cloudinary.com/dxcbenm3i/image/upload/c_limit,w_1600,f_auto,q_auto/v1795132838/katajaam/ingested/fwejnbxiof4rapfmppwz.jpg"
     },
     {
       "title": "New Year Special Live: Wangden Sherpa & The Cowboys",
@@ -1085,6 +1068,13 @@
       "sources": [
         "https://arkoevent.com/e/katha-dubali-2-df381068"
       ]
+    }
+  ],
+  "retired": [
+    {
+      "title": "New Year's Eve Edition 2026 ft. Swar and Sabin Rai & The Pharaoh",
+      "starts_at": "2026-12-31T16:00:00+05:45",
+      "reason": "duplicate of: New Year's Eve Edition 2026 ft. Swar, Sabin Rai & The Pharaoh, Purna Rai, Accoustix"
     }
   ]
 }

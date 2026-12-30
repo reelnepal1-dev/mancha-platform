@@ -121,6 +121,24 @@ def main() -> None:
                 continue
         ok += 1
 
+    # Listings removed on purpose (duplicates, wrong entries): delete the matching row (title + same day).
+    for r in json.loads((ROOT / "data" / "events.json").read_text(encoding="utf-8")).get("retired", []):
+        day = parse(r["starts_at"]).astimezone(NPT).date().isoformat()
+        rows = (
+            sb.table("events").select(EVENT_KEYS).eq("title", r["title"])
+            .gte("starts_at", f"{day}T00:00:00+05:45").lte("starts_at", f"{day}T23:59:59+05:45").execute().data
+        )
+        for x in rows:
+            if x.get("managed_by") == "admin":
+                log.info("Keep retired %s: edited in admin", r["title"])
+                continue
+            try:
+                sb.table("events").delete().eq("id", x["id"]).execute()
+                log.info("Removed retired listing %s", r["title"])
+            except Exception as ex:  # noqa: BLE001  (e.g. linked reviews): hide it instead
+                sb.table("events").update({"status": "cancelled"}).eq("id", x["id"]).execute()
+                log.warning("Could not delete %s (%s); marked cancelled", r["title"], ex)
+
     changed = 0
     for r in sb.table("events").select("id,status,starts_at,ends_at").neq("status", "cancelled").execute().data:
         new = status_for(parse(r["starts_at"]).astimezone(NPT), parse(r["ends_at"]), now)

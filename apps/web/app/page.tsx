@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
+import { ComingUp } from "@/components/ComingUp";
 import Link from "next/link";
 
-import { EventCard } from "@/components/EventCard";
 import { NowShowingBanner } from "@/components/NowShowingBanner";
 import { T } from "@/components/i18n";
 import { MovieCard } from "@/components/MovieCard";
@@ -19,7 +19,7 @@ export const metadata: Metadata = {
 };
 
 export default async function Home() {
-  const [movies, plays, events] = await Promise.all([SHOW_MOVIES ? getMovies() : Promise.resolve([]), getPlays(), getUpcomingEvents(6)]);
+  const [movies, plays, events] = await Promise.all([SHOW_MOVIES ? getMovies() : Promise.resolve([]), getPlays(), getUpcomingEvents(300)]);
   const nowShowing = movies.filter((m) => m.status === "now_showing").slice(0, 10);
 
   const live = plays.filter((p) => {
@@ -94,11 +94,7 @@ export default async function Home() {
       </Section>
 
       <Section kicker={<T k="home.comingUp" />} title={<T k="home.events" />} href="/events/" empty={events.length === 0}>
-        <div className="grid gap-4 md:grid-cols-2">
-          {events.map((e) => (
-            <EventCard key={e.id} event={e} />
-          ))}
-        </div>
+        <ComingUp events={events} builtAt={Date.now()} />
       </Section>
 
       <PartnersStrip partners={getPartners()} />
